@@ -36,16 +36,24 @@ def query_token(received_vec: np.ndarray, prior: np.ndarray, cfg: SimConfig) -> 
     return np.concatenate([received_vec.real, received_vec.imag, prior.reshape(-1)]).astype(np.float32)
 
 
-def sample_training_batch(cfg: SimConfig, batch: int, train_pairs: int, rng: np.random.Generator):
+def sample_training_batch(
+    cfg: SimConfig,
+    batch: int,
+    train_pairs: int,
+    rng: np.random.Generator,
+    train_snr_db: float | None = None,
+    train_quant_bits: int | None = None,
+):
     const, _ = constellation(cfg.modulation)
     tokens = np.zeros((batch, 2 * train_pairs, 2 * cfg.nr + cfg.nt * cfg.modulation), dtype=np.float32)
     token_types = np.zeros((batch, 2 * train_pairs), dtype=np.int64)
     labels = np.zeros((batch, train_pairs, cfg.nt), dtype=np.int64)
     for b in range(batch):
         h = (rng.normal(size=(cfg.nr, cfg.nt)) + 1j * rng.normal(size=(cfg.nr, cfg.nt))) / np.sqrt(2.0)
-        sigma2 = 10.0 ** (-rng.uniform(0.0, 12.0) / 10.0)
+        snr_db = rng.uniform(0.0, 12.0) if train_snr_db is None else train_snr_db
+        sigma2 = 10.0 ** (-snr_db / 10.0)
         noise_scale = np.sqrt(sigma2 / 2.0)
-        qbits = int(rng.integers(2, 7))
+        qbits = int(rng.integers(2, 7)) if train_quant_bits is None else train_quant_bits
         for j in range(train_pairs):
             prior = rng.dirichlet(np.ones(cfg.modulation), size=cfg.nt)
             idx = np.array([rng.choice(cfg.modulation, p=prior[n]) for n in range(cfg.nt)])
@@ -74,7 +82,14 @@ def train(args: argparse.Namespace) -> None:
     weights = torch.log1p(0.5 * torch.arange(1, args.train_pairs + 1, device=device, dtype=torch.float32))
     weights = weights / weights.sum()
     for step in range(1, args.steps + 1):
-        tokens, token_types, labels = sample_training_batch(cfg, args.batch_size, args.train_pairs, rng)
+        tokens, token_types, labels = sample_training_batch(
+            cfg,
+            args.batch_size,
+            args.train_pairs,
+            rng,
+            train_snr_db=args.train_snr_db,
+            train_quant_bits=args.train_quant_bits,
+        )
         tokens = tokens.to(device)
         token_types = token_types.to(device)
         labels = labels.to(device)
@@ -184,6 +199,8 @@ def main() -> None:
     tr.add_argument("--layers", type=int, default=2)
     tr.add_argument("--heads", type=int, default=4)
     tr.add_argument("--max-len", type=int, default=128)
+    tr.add_argument("--train-snr-db", type=float, default=None)
+    tr.add_argument("--train-quant-bits", type=int, default=None)
     tr.add_argument("--lr", type=float, default=3e-4)
     tr.add_argument("--seed", type=int, default=7)
     tr.add_argument("--log-every", type=int, default=100)

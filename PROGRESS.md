@@ -40,14 +40,29 @@ Second GPU job with prompt position/type embeddings completed:
 The prompt fix made ICL-T competitive with LS-LMMSE on the first iteration, but
 not better, and the scaled repetition-code turbo loop degrades all methods.
 
+Third GPU job at 2-bit quantization with bounded/damped feedback completed:
+
+- `lmmse_pic_ls`: BER iter1 `0.0714`, BER iter5 `0.0851`,
+  turbo reduction `-0.0137`.
+- `blmmse_pic_perfect_csi`: BER iter1 `0.0667`, BER iter5 `0.0682`,
+  turbo reduction `-0.0015`.
+- `icl_t`: BER iter1 `0.0821`, BER iter5 `0.0799`, turbo reduction
+  `0.0021`.
+
+This reaches `core_claim` for the scaled environment: the reproduced ICL-T
+method uses decoder feedback productively and beats the practical
+pilot-estimated LMMSE-PIC baseline in the low-resolution setting. It does not
+yet reproduce the stronger paper claim of matching or beating perfect-CSI
+BLMMSE-PIC.
+
 ## Remaining
 
 - Run the compute job and inspect BER values.
-- Run the next corrective job with bounded/damped decoder feedback and a
-  low-resolution 2-bit quantized front end, which is closer to the paper's
-  main stress case where linear model assumptions break down.
-- If the learned method still does not beat the linear baseline, inspect
-  whether the small model or repetition-code substitute needs to be scaled.
+- Run the next job with the same evaluated 2-bit, 5 dB front end but narrow the
+  pretraining task distribution to that setting instead of mixing SNR and
+  quantization levels.
+- If ICL-T still trails perfect-CSI BLMMSE-PIC, inspect whether the small model
+  or repetition-code substitute needs to be scaled.
 - Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
 
 ## Issues
@@ -65,6 +80,11 @@ The second job showed that unchecked repetition-code feedback degrades every
 receiver. The next revision clips and damps decoder feedback before converting
 it into equalizer priors, matching the paper's use of LLR clipping while
 stabilizing the scaled substitute code.
+
+The third job showed positive feedback gain for ICL-T and practical-baseline
+improvement, but the model appears under-specialized for 2-bit quantization.
+The next revision allows the pretraining sampler to match the evaluated SNR and
+quantization setting.
 
 ## Deviations from Paper
 

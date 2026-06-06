@@ -14,6 +14,13 @@ STEPS="${STEPS:-1200}"
 FRAMES="${FRAMES:-128}"
 CHECKPOINT="${CHECKPOINT:-checkpoints/icl_t.pt}"
 OUTPUT="${OUTPUT:-checkpoints/icl_t_outputs.npz}"
+TRAIN_EXTRA=()
+if [ -n "${TRAIN_SNR_DB:-}" ]; then
+  TRAIN_EXTRA+=(--train-snr-db "$TRAIN_SNR_DB")
+fi
+if [ -n "${TRAIN_QUANT_BITS:-}" ]; then
+  TRAIN_EXTRA+=(--train-quant-bits "$TRAIN_QUANT_BITS")
+fi
 
 python method/turbo_icl.py train \
   --checkpoint "$CHECKPOINT" \
@@ -22,7 +29,8 @@ python method/turbo_icl.py train \
   --train-pairs "${TRAIN_PAIRS:-20}" \
   --dim "${DIM:-96}" \
   --layers "${LAYERS:-2}" \
-  --heads "${HEADS:-4}"
+  --heads "${HEADS:-4}" \
+  "${TRAIN_EXTRA[@]}"
 
 python method/turbo_icl.py evaluate \
   --checkpoint "$CHECKPOINT" \

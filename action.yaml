@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run bounded/damped turbo feedback with 2-bit quantized QPSK stress setting; retrain 3-layer ICL-T for 6000 steps and reevaluate against LS and perfect-CSI LMMSE baselines."
+milestone: core_claim
+notes: "Core scaled claim reached vs practical LS-LMMSE; submit matched 2-bit/5dB pretraining run to try closing the gap to perfect-CSI BLMMSE."

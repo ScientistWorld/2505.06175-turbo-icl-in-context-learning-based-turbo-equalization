@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -26,5 +26,13 @@
   but BER iter5 worsened to `0.0612`.
 - Since all receivers degraded across turbo iterations, added bounded/damped
   decoder feedback and queued a 2-bit quantized stress test.
+
+### [2026-06-06 13:05] - core_claim
+- Completed the 2-bit quantized stress test with bounded/damped feedback.
+- ICL-T achieved BER iter5 `0.0799`, beating the practical LS-LMMSE-PIC
+  baseline at `0.0851`, and improved from its own first iteration BER `0.0821`.
+- The stronger comparison to perfect-CSI BLMMSE-PIC is not yet reproduced
+  (`0.0799` vs `0.0682`), so the next run narrows pretraining to the evaluated
+  2-bit, 5 dB task distribution.
 
 ## Stop Justification
