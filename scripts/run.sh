@@ -20,6 +20,9 @@ export TRAIN_PAIRS="${TRAIN_PAIRS:-32}"
 export DIM="${DIM:-128}"
 export LAYERS="${LAYERS:-3}"
 export HEADS="${HEADS:-4}"
+export QUANT_BITS="${QUANT_BITS:-2}"
+export DECODER_DAMPING="${DECODER_DAMPING:-0.5}"
+export DECODER_CLIP="${DECODER_CLIP:-4.0}"
 
 bash scripts/baseline.sh lmmse_pic_ls
 bash scripts/baseline.sh blmmse_pic_perfect_csi

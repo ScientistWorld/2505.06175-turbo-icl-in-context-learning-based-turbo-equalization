@@ -29,7 +29,7 @@
       }
     },
     "scaled_qpsk_quantized_mimo": {
-      "description": "Scaled reproduction target: QPSK quantized MIMO with decoder feedback; lower BER after turbo iterations and lower BER than linear pilot-based baseline support the core claim.",
+      "description": "Scaled reproduction target: low-resolution QPSK quantized MIMO with decoder feedback; lower BER after turbo iterations and lower BER than linear pilot-based baseline support the core claim.",
       "weight": 0.20,
       "primary_metric": "ber_iter5",
       "metrics": {

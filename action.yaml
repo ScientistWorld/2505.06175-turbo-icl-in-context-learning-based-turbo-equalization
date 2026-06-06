@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Corrective Turbo-ICL run after adding prompt position/type embeddings; train larger 3-layer model for 6000 steps and reevaluate against LMMSE baselines."
+notes: "Run bounded/damped turbo feedback with 2-bit quantized QPSK stress setting; retrain 3-layer ICL-T for 6000 steps and reevaluate against LS and perfect-CSI LMMSE baselines."

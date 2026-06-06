@@ -160,7 +160,8 @@ def evaluate_method(args: argparse.Namespace) -> None:
             deint = deinterleave(ext_llr, frame["perms"])
             info_hat, dec_ext = decode_repetition(deint, cfg.repetition)
             decoded[it, f] = info_hat
-            prior_llr = interleave(dec_ext, frame["perms"])
+            feedback = np.clip(args.decoder_damping * dec_ext, -args.decoder_clip, args.decoder_clip)
+            prior_llr = interleave(feedback, frame["perms"])
         if (f + 1) % 10 == 0:
             print(f"evaluated {f + 1}/{cfg.frames} frames", flush=True)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
@@ -197,6 +198,8 @@ def main() -> None:
     ev.add_argument("--snr-db", type=float, default=5.0)
     ev.add_argument("--quant-bits", type=int, default=4)
     ev.add_argument("--turbo-iters", type=int, default=5)
+    ev.add_argument("--decoder-damping", type=float, default=0.5)
+    ev.add_argument("--decoder-clip", type=float, default=4.0)
     ev.add_argument("--seed", type=int, default=1234)
     ev.add_argument("--cpu", action="store_true")
     args = parser.parse_args()

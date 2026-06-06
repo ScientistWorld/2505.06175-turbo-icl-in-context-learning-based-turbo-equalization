@@ -19,4 +19,12 @@
 - Added a corrective implementation update for prompt position/type embeddings
   and queued a larger training run.
 
+### [2026-06-06 12:45] - method_runs
+- Completed the larger 6000-step ICL-T run with prompt position/type
+  embeddings.
+- ICL-T improved to BER iter1 `0.0342`, close to LS-LMMSE BER iter1 `0.0308`,
+  but BER iter5 worsened to `0.0612`.
+- Since all receivers degraded across turbo iterations, added bounded/damped
+  decoder feedback and queued a 2-bit quantized stress test.
+
 ## Stop Justification

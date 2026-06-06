@@ -31,6 +31,8 @@ python method/turbo_icl.py evaluate \
   --pilot-len "${PILOT_LEN:-16}" \
   --snr-db "${SNR_DB:-5}" \
   --quant-bits "${QUANT_BITS:-4}" \
-  --turbo-iters "${TURBO_ITERS:-5}"
+  --turbo-iters "${TURBO_ITERS:-5}" \
+  --decoder-damping "${DECODER_DAMPING:-0.5}" \
+  --decoder-clip "${DECODER_CLIP:-4.0}"
 
 bash scripts/evaluate.sh

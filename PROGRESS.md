@@ -28,15 +28,26 @@ end-to-end and is scored by the independent evaluator. It does not establish
 `core_claim`, because the learned ICL detector is much worse than the linear
 baselines.
 
+Second GPU job with prompt position/type embeddings completed:
+
+- `lmmse_pic_ls`: BER iter1 `0.0308`, BER iter5 `0.0465`,
+  turbo reduction `-0.0157`.
+- `blmmse_pic_perfect_csi`: BER iter1 `0.0254`, BER iter5 `0.0435`,
+  turbo reduction `-0.0182`.
+- `icl_t`: BER iter1 `0.0342`, BER iter5 `0.0612`, turbo reduction
+  `-0.0270`.
+
+The prompt fix made ICL-T competitive with LS-LMMSE on the first iteration, but
+not better, and the scaled repetition-code turbo loop degrades all methods.
+
 ## Remaining
 
 - Run the compute job and inspect BER values.
-- Run the corrective training job with prompt position/type embeddings, more
-  train pairs, larger hidden size, and more steps.
-- If the learned method still does not beat the linear baseline or does not
-  improve across turbo iterations, inspect whether the synthetic coding setup
-  or training/evaluation prior distribution is preventing useful turbo
-  feedback.
+- Run the next corrective job with bounded/damped decoder feedback and a
+  low-resolution 2-bit quantized front end, which is closer to the paper's
+  main stress case where linear model assumptions break down.
+- If the learned method still does not beat the linear baseline, inspect
+  whether the small model or repetition-code substitute needs to be scaled.
 - Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
 
 ## Issues
@@ -50,6 +61,11 @@ information, despite the paper's method relying on ordered query-answer prompts.
 The current method revision adds learned positional embeddings and query/answer
 type embeddings before resubmission.
 
+The second job showed that unchecked repetition-code feedback degrades every
+receiver. The next revision clips and damps decoder feedback before converting
+it into equalizer priors, matching the paper's use of LLR clipping while
+stabilizing the scaled substitute code.
+
 ## Deviations from Paper
 
 - The paper evaluates `Nt = Nr = 4`; this scaled reproduction starts with
@@ -61,3 +77,6 @@ type embeddings before resubmission.
 - The paper's default ICL-T has 4 layers, dimension 256, and 16.07M parameters;
   this reproduction starts with a smaller causal Transformer so training can
   complete within the available budget.
+- The scaled repetition-code decoder now uses damped and clipped decoder
+  extrinsic feedback to avoid runaway priors. This preserves the turbo
+  exchange structure while stabilizing the small substitute code.
