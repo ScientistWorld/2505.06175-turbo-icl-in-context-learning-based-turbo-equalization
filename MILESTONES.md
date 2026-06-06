@@ -16,4 +16,4 @@
 - Reproduced the core claim on two quantization settings: the same ICL-T checkpoint beats both LS LMMSE-PIC and perfect-CSI BLMMSE-PIC after turbo iterations at B=2 and B=4, while reporting model size as a constraint metric.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Remaining paper-scale expansions would require a closer LDPC stack, larger `Nt = Nr = 4`/16-QAM runs, and the SSM variant; the packaged environment already supports the central benchmark and reusable scoring.
+- Completed at milestone `core_claim_plus`.
