@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh on saved final outputs; populate split score files."
+notes: "Permuted complementary frame split; 24 train metrics, 24 test metrics; proposed final-BER gaps are -0.00891 for B=2 and +0.00018 for B=4; no null, saturated, or paper-agreement metrics."
