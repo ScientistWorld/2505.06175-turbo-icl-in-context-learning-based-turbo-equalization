@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "First GPU test job: run scaled LMMSE baselines, train the Turbo-ICL Transformer, and evaluate artifacts for shape/container validation."
+notes: "Continuation audit passed; submit the first GPU test job to run scaled LMMSE baselines, train Turbo-ICL, and write real scores.json."
