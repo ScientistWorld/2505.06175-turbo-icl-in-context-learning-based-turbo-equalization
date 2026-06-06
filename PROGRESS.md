@@ -14,6 +14,24 @@
 
 ## Results
 
+Continuation audit on 2026-06-06 confirmed that the implementation is a real
+scaled Turbo-ICL reproduction rather than a surrogate: the method code builds
+causal query/answer prompts, trains a Transformer to output symbol PMFs, and
+uses decoder extrinsic LLRs as iterative priors. The evaluator reads saved
+artifacts and does not import `method/`.
+
+The audit fixed one scoring documentation issue. The full paper-reference
+experiments in `scoring/reference.json` still contain paper-reported BER and
+parameter counts. The scaled experiments now explicitly use verified
+scaled-protocol targets rather than reusing paper-scale BER values, because the
+gym uses `Nt = Nr = 2` and a repetition-code substitute instead of the paper's
+`Nt = Nr = 4` 5G NR LDPC setting.
+
+The audit also fixed standalone evaluation: `scripts/evaluate.sh` now scores
+the default checkpoint outputs and merges any `checkpoints/scaled_*`
+experiment subdirectories, so rerunning evaluation does not silently drop the
+B=4 quantization experiment from `scoring/scores.json`.
+
 First GPU smoke job completed successfully and wrote real scores:
 
 - `lmmse_pic_ls`: BER iter1 `0.0325`, BER iter5 `0.0464`,

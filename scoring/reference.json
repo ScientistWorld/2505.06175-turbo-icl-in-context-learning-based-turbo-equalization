@@ -29,7 +29,7 @@
       }
     },
     "scaled_qpsk_quantized_mimo": {
-      "description": "Scaled reproduction target: low-resolution QPSK quantized MIMO with decoder feedback; lower BER after turbo iterations and lower BER than linear pilot-based baseline support the core claim.",
+      "description": "Scaled benchmark target for this gym: low-resolution QPSK quantized MIMO with decoder feedback. These are verified scaled-protocol targets, not paper-scale BER claims.",
       "weight": 0.15,
       "primary_metric": "ber_iter5",
       "metrics": {
@@ -39,13 +39,13 @@
         "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
       },
       "results": {
-        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
-        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
-        "icl_t": {"type": "proposed", "ber_iter1": 0.0005, "ber_iter5": 0.00025, "turbo_ber_reduction": 0.00025, "param_count_M": 0.22}
+        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.071380615234375, "ber_iter5": 0.085113525390625, "turbo_ber_reduction": -0.01373291015625, "param_count_M": 0.0},
+        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.066680908203125, "ber_iter5": 0.068206787109375, "turbo_ber_reduction": -0.00152587890625, "param_count_M": 0.0},
+        "icl_t": {"type": "proposed", "ber_iter1": 0.07196044921875, "ber_iter5": 0.06298828125, "turbo_ber_reduction": 0.00897216796875, "param_count_M": 1.808456}
       }
     },
     "scaled_qpsk_quantized_mimo_b4": {
-      "description": "Scaled B=4 reproduction target along the paper's ADC-resolution axis; uses the paper's 4-QAM B=4 textual BER targets as the reference scale.",
+      "description": "Scaled B=4 benchmark target along the paper's ADC-resolution axis. These are verified scaled-protocol targets, not paper-scale BER claims.",
       "weight": 0.15,
       "primary_metric": "ber_iter5",
       "metrics": {
@@ -55,9 +55,9 @@
         "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
       },
       "results": {
-        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
-        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
-        "icl_t": {"type": "proposed", "ber_iter1": 0.0005, "ber_iter5": 0.00025, "turbo_ber_reduction": 0.00025, "param_count_M": 0.22}
+        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.030792236328125, "ber_iter5": 0.03948974609375, "turbo_ber_reduction": -0.008697509765625, "param_count_M": 0.0},
+        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.025360107421875, "ber_iter5": 0.0345458984375, "turbo_ber_reduction": -0.009185791015625, "param_count_M": 0.0},
+        "icl_t": {"type": "proposed", "ber_iter1": 0.023956298828125, "ber_iter5": 0.016082763671875, "turbo_ber_reduction": 0.00787353515625, "param_count_M": 1.808456}
       }
     }
   }

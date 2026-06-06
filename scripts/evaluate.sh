@@ -26,23 +26,42 @@ cd /home/user
 
 mkdir -p scoring
 
+run_eval_group() {
+  local experiment="$1"
+  local merge_flag="$2"
+  shift 2
+  local outputs=("$@")
+  local extra=()
+  if [ "$merge_flag" = "1" ]; then
+    extra+=(--merge)
+  fi
+  python eval/evaluate_outputs.py \
+    --outputs "${outputs[@]}" \
+    --experiment "$experiment" \
+    --scores scoring/scores.json \
+    "${extra[@]}"
+}
+
 if [ -n "${OUTPUTS:-}" ]; then
   read -r -a OUTPUT_ARRAY <<< "$OUTPUTS"
+  if [ "${#OUTPUT_ARRAY[@]}" -eq 0 ]; then
+    echo "OUTPUTS was set but no output artifacts were parsed" >&2
+    exit 1
+  fi
+  run_eval_group "${EXPERIMENT:-scaled_qpsk_quantized_mimo}" "${MERGE_SCORES:-0}" "${OUTPUT_ARRAY[@]}"
 else
-  mapfile -t OUTPUT_ARRAY < <(find checkpoints -maxdepth 1 -name '*_outputs.npz' -type f | sort)
-fi
-if [ "${#OUTPUT_ARRAY[@]}" -eq 0 ]; then
-  echo "No output artifacts found. Set OUTPUTS or create checkpoints/*_outputs.npz" >&2
-  exit 1
-fi
+  mapfile -t ROOT_OUTPUTS < <(find checkpoints -maxdepth 1 -name '*_outputs.npz' -type f | sort)
+  if [ "${#ROOT_OUTPUTS[@]}" -eq 0 ]; then
+    echo "No output artifacts found. Set OUTPUTS or create checkpoints/*_outputs.npz" >&2
+    exit 1
+  fi
 
-EXTRA=()
-if [ "${MERGE_SCORES:-0}" = "1" ]; then
-  EXTRA+=(--merge)
-fi
+  run_eval_group "${EXPERIMENT:-scaled_qpsk_quantized_mimo}" "0" "${ROOT_OUTPUTS[@]}"
 
-python eval/evaluate_outputs.py \
-  --outputs "${OUTPUT_ARRAY[@]}" \
-  --experiment "${EXPERIMENT:-scaled_qpsk_quantized_mimo}" \
-  --scores scoring/scores.json \
-  "${EXTRA[@]}"
+  while IFS= read -r -d '' exp_dir; do
+    mapfile -t EXP_OUTPUTS < <(find "$exp_dir" -maxdepth 1 -name '*_outputs.npz' -type f | sort)
+    if [ "${#EXP_OUTPUTS[@]}" -gt 0 ]; then
+      run_eval_group "$(basename "$exp_dir")" "1" "${EXP_OUTPUTS[@]}"
+    fi
+  done < <(find checkpoints -mindepth 1 -maxdepth 1 -type d -name 'scaled_*' -print0 | sort -z)
+fi

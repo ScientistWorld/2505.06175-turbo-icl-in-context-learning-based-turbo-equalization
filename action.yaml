@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Reproduced Turbo-ICL core claim on scaled quantized MIMO at B=2 and B=4; validation passes and environment is packaged."
+notes: "CPU test job: verify standalone evaluation now preserves both scaled experiments and validate the audited scoring files inside the packaged environment."
