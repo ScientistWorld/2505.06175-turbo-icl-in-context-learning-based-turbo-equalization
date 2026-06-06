@@ -19,7 +19,7 @@ cd /home/user
 
 NAME="${1:-lmmse_pic_ls}"
 FRAMES="${FRAMES:-128}"
-OUTPUT="checkpoints/${NAME}_outputs.npz"
+OUTPUT="${OUTPUT:-checkpoints/${NAME}_outputs.npz}"
 
 EXTRA=()
 if [ "$NAME" = "blmmse_pic_perfect_csi" ]; then
@@ -37,4 +37,6 @@ python baseline/lmmse_pic.py \
   --decoder-clip "${DECODER_CLIP:-4.0}" \
   "${EXTRA[@]}"
 
-bash scripts/evaluate.sh
+if [ "${SKIP_EVALUATE:-0}" != "1" ]; then
+  bash scripts/evaluate.sh
+fi

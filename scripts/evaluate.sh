@@ -26,10 +26,23 @@ cd /home/user
 
 mkdir -p scoring
 
-mapfile -t OUTPUTS < <(find checkpoints -maxdepth 1 -name '*_outputs.npz' -type f | sort)
-if [ "${#OUTPUTS[@]}" -eq 0 ]; then
-  echo "No output artifacts found in checkpoints/*_outputs.npz" >&2
+if [ -n "${OUTPUTS:-}" ]; then
+  read -r -a OUTPUT_ARRAY <<< "$OUTPUTS"
+else
+  mapfile -t OUTPUT_ARRAY < <(find checkpoints -maxdepth 1 -name '*_outputs.npz' -type f | sort)
+fi
+if [ "${#OUTPUT_ARRAY[@]}" -eq 0 ]; then
+  echo "No output artifacts found. Set OUTPUTS or create checkpoints/*_outputs.npz" >&2
   exit 1
 fi
 
-python eval/evaluate_outputs.py --outputs "${OUTPUTS[@]}" --scores scoring/scores.json
+EXTRA=()
+if [ "${MERGE_SCORES:-0}" = "1" ]; then
+  EXTRA+=(--merge)
+fi
+
+python eval/evaluate_outputs.py \
+  --outputs "${OUTPUT_ARRAY[@]}" \
+  --experiment "${EXPERIMENT:-scaled_qpsk_quantized_mimo}" \
+  --scores scoring/scores.json \
+  "${EXTRA[@]}"

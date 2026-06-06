@@ -35,13 +35,20 @@ def main() -> None:
     p.add_argument("--outputs", nargs="+", required=True)
     p.add_argument("--experiment", default="scaled_qpsk_quantized_mimo")
     p.add_argument("--scores", default="scoring/scores.json")
+    p.add_argument("--merge", action="store_true", help="merge this experiment into an existing scores file")
     args = p.parse_args()
     results = {}
     for item in args.outputs:
         results.update(score_file(Path(item)))
-    scores = {"experiments": {args.experiment: {"results": results}}}
-    Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.scores).write_text(json.dumps(scores, indent=2) + "\n")
+    scores_path = Path(args.scores)
+    if args.merge and scores_path.exists():
+        scores = json.loads(scores_path.read_text())
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
+    scores["experiments"][args.experiment] = {"results": results}
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    scores_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
 
 

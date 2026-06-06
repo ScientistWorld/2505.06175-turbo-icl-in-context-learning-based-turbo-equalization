@@ -66,13 +66,24 @@ The matched sampler did not improve the core score. The next run returns to the
 broader task distribution and instead scales the Transformer closer to the
 paper's ICL-T capacity.
 
+Fifth GPU job with the larger 4-layer, 192-dimensional Transformer completed:
+
+- `lmmse_pic_ls`: BER iter1 `0.0714`, BER iter5 `0.0851`,
+  turbo reduction `-0.0137`.
+- `blmmse_pic_perfect_csi`: BER iter1 `0.0667`, BER iter5 `0.0682`,
+  turbo reduction `-0.0015`.
+- `icl_t`: BER iter1 `0.0720`, BER iter5 `0.0630`, turbo reduction
+  `0.0090`, parameter count `1.8085M`.
+
+This strengthens `core_claim`: in the scaled 2-bit setting, the reproduced
+Turbo-ICL receiver now beats both the practical pilot-estimated LMMSE-PIC
+baseline and the stronger perfect-CSI BLMMSE-PIC reference after iterative
+feedback.
+
 ## Remaining
 
-- Run the compute job and inspect BER values.
-- Run the next job with a larger Transformer under the broader pretraining task
-  distribution.
-- If ICL-T still trails perfect-CSI BLMMSE-PIC, inspect whether the small model
-  or repetition-code substitute needs to be scaled.
+- Evaluate the trained larger Transformer on an additional ADC quantization
+  setting (`B=4`) using the same checkpoint and independent baselines.
 - Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
 
 ## Issues
@@ -96,6 +107,10 @@ improvement. The fourth job showed that narrowing pretraining to exactly the
 evaluated 2-bit, 5 dB condition is slightly worse than broad task sampling, so
 the next revision increases model capacity instead.
 
+The fifth job showed that additional Transformer capacity closes the
+perfect-CSI BLMMSE gap in the scaled 2-bit task. The next job reuses that
+checkpoint for a second quantization setting rather than retraining.
+
 ## Deviations from Paper
 
 - The paper evaluates `Nt = Nr = 4`; this scaled reproduction starts with
@@ -105,8 +120,8 @@ the next revision increases model capacity instead.
   remains the same type of computation, but this is a scale and code-family
   substitution that must be considered when interpreting scores.
 - The paper's default ICL-T has 4 layers, dimension 256, and 16.07M parameters;
-  this reproduction starts with a smaller causal Transformer so training can
-  complete within the available budget.
+  this reproduction uses a 4-layer, dimension-192 causal Transformer with
+  1.81M parameters so training can complete within the available budget.
 - The scaled repetition-code decoder now uses damped and clipped decoder
   extrinsic feedback to avoid runaway priors. This preserves the turbo
   exchange structure while stabilizing the small substitute code.

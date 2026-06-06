@@ -43,4 +43,12 @@
 - Queued a larger Transformer run under broad pretraining to try closing the
   perfect-CSI BLMMSE gap.
 
+### [2026-06-06 14:12] - core_claim
+- Completed the larger 4-layer, dimension-192 broad-pretraining run.
+- ICL-T achieved BER iter5 `0.0630`, improving over its own first iteration
+  BER `0.0720` and beating both LS-LMMSE-PIC `0.0851` and perfect-CSI
+  BLMMSE-PIC `0.0682` in the scaled 2-bit setting.
+- Added an evaluation-only setting script and queued a B=4 quantization test
+  using the same checkpoint to pursue `core_claim_plus`.
+
 ## Stop Justification
