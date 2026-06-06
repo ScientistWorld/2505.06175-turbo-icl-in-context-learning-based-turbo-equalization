@@ -21,6 +21,28 @@
           "param_count_M": 0.0
         }
       }
+    },
+    "scaled_qpsk_quantized_mimo_b4": {
+      "results": {
+        "blmmse_pic_perfect_csi": {
+          "ber_iter1": 0.025360107421875,
+          "ber_iter5": 0.0345458984375,
+          "turbo_ber_reduction": -0.009185791015625,
+          "param_count_M": 0.0
+        },
+        "icl_t": {
+          "ber_iter1": 0.023956298828125,
+          "ber_iter5": 0.016082763671875,
+          "turbo_ber_reduction": 0.00787353515625,
+          "param_count_M": 1.808456
+        },
+        "lmmse_pic_ls": {
+          "ber_iter1": 0.030792236328125,
+          "ber_iter5": 0.03948974609375,
+          "turbo_ber_reduction": -0.008697509765625,
+          "param_count_M": 0.0
+        }
+      }
     }
   }
 }
