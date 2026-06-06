@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
-test: false
-milestone: core_claim
-notes: ""
+action: done
+gpus: 0
+test: true
+milestone: core_claim_plus
+notes: "Continuation audit passed: Turbo-ICL implementation and fixed-label artifact evaluator validated in container; scaled B=2 and B=4 experiments support core_claim_plus."
