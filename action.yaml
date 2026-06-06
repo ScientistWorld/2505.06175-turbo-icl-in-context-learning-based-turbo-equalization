@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Final verification complete: gym is ready at core_claim_plus with cleaned method-agnostic docs and scoring weights."
+milestone: method_runs
+notes: "Run scaled LDPC/BP Turbo-ICL experiment: train a separate ICL-T checkpoint, compare against LMMSE-PIC baselines, and write candidate LDPC scores without overwriting existing repetition-code scores."
