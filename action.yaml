@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: "Matched pretraining regressed slightly; submit larger 4-layer/192-dim ICL-T with broad pretraining on the 2-bit quantized evaluation to strengthen core_claim toward perfect-CSI BLMMSE."
+notes: "Evaluate the trained larger ICL-T checkpoint on a second B=4 quantization setting with matched baselines, merging the result into scores.json to pursue core_claim_plus."
