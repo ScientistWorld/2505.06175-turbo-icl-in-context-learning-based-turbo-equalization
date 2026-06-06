@@ -3,21 +3,21 @@
     "scaled_qpsk_quantized_mimo": {
       "results": {
         "blmmse_pic_perfect_csi": {
-          "ber_iter1": 0.02569580078125,
-          "ber_iter5": 0.04248046875,
-          "turbo_ber_reduction": -0.01678466796875,
+          "ber_iter1": 0.025360107421875,
+          "ber_iter5": 0.043548583984375,
+          "turbo_ber_reduction": -0.0181884765625,
           "param_count_M": 0.0
         },
         "icl_t": {
-          "ber_iter1": 0.23553466796875,
-          "ber_iter5": 0.2396240234375,
-          "turbo_ber_reduction": -0.00408935546875,
-          "param_count_M": 0.225704
+          "ber_iter1": 0.034210205078125,
+          "ber_iter5": 0.061248779296875,
+          "turbo_ber_reduction": -0.02703857421875,
+          "param_count_M": 0.614152
         },
         "lmmse_pic_ls": {
-          "ber_iter1": 0.03253173828125,
-          "ber_iter5": 0.04638671875,
-          "turbo_ber_reduction": -0.01385498046875,
+          "ber_iter1": 0.030792236328125,
+          "ber_iter5": 0.0465087890625,
+          "turbo_ber_reduction": -0.015716552734375,
           "param_count_M": 0.0
         }
       }
