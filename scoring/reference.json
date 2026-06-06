@@ -5,8 +5,16 @@
       "weight": 0.40,
       "primary_metric": "ber_iter1",
       "metrics": {
-        "ber_iter1": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+        "ber_iter1": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "First-iteration bit error rate for the quantized MIMO receiver."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+        }
       },
       "results": {
         "rls_lmmse_pic": {"type": "baseline", "ber_iter1": 0.004, "param_count_M": 0.0},
@@ -19,8 +27,16 @@
       "weight": 0.30,
       "primary_metric": "ber_iter1",
       "metrics": {
-        "ber_iter1": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+        "ber_iter1": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "First-iteration bit error rate for the quantized MIMO receiver."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+        }
       },
       "results": {
         "rls_lmmse_pic": {"type": "baseline", "ber_iter1": 0.02, "param_count_M": 0.0},
@@ -33,10 +49,26 @@
       "weight": 0.15,
       "primary_metric": "ber_iter5",
       "metrics": {
-        "ber_iter1": {"higher_is_better": false, "coefficient": -0.6},
-        "ber_iter5": {"higher_is_better": false, "coefficient": -1.0},
-        "turbo_ber_reduction": {"higher_is_better": true, "coefficient": 0.5},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+        "ber_iter1": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "First-iteration bit error rate before iterative decoder feedback has accumulated."
+        },
+        "ber_iter5": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Final-iteration bit error rate after five equalizer-decoder feedback iterations."
+        },
+        "turbo_ber_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Reduction in bit error rate from iteration 1 to iteration 5."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+        }
       },
       "results": {
         "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.071380615234375, "ber_iter5": 0.085113525390625, "turbo_ber_reduction": -0.01373291015625, "param_count_M": 0.0},
@@ -49,10 +81,26 @@
       "weight": 0.15,
       "primary_metric": "ber_iter5",
       "metrics": {
-        "ber_iter1": {"higher_is_better": false, "coefficient": -0.6},
-        "ber_iter5": {"higher_is_better": false, "coefficient": -1.0},
-        "turbo_ber_reduction": {"higher_is_better": true, "coefficient": 0.5},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+        "ber_iter1": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "First-iteration bit error rate before iterative decoder feedback has accumulated."
+        },
+        "ber_iter5": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Final-iteration bit error rate after five equalizer-decoder feedback iterations."
+        },
+        "turbo_ber_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Reduction in bit error rate from iteration 1 to iteration 5."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+        }
       },
       "results": {
         "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.030792236328125, "ber_iter5": 0.03948974609375, "turbo_ber_reduction": -0.008697509765625, "param_count_M": 0.0},

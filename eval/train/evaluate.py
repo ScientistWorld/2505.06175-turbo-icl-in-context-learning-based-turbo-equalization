@@ -12,6 +12,7 @@ from data.comm import SimConfig, generate_frame  # noqa: E402
 
 
 SLICE = "train"
+SPLIT_SEED = 20260517
 
 EXPERIMENT_CONFIGS = {
     "scaled_qpsk_quantized_mimo": SimConfig(
@@ -43,10 +44,12 @@ EXPERIMENT_CONFIGS = {
 }
 
 
-def split_bounds(frames: int) -> tuple[int, int]:
+def slice_indices(frames: int) -> np.ndarray:
     if frames < 2:
         raise ValueError("train/test evaluation requires at least two frames")
-    return 0, frames // 2
+    half = frames // 2
+    perm = np.random.default_rng(SPLIT_SEED).permutation(frames)
+    return np.sort(perm[:half])
 
 
 def fixed_truth(experiment: str, frames: int) -> np.ndarray | None:
@@ -73,6 +76,11 @@ def metric_dict(decoded: np.ndarray, truth: np.ndarray, arr: np.lib.npyio.NpzFil
     }
 
 
+def output_frames(path: Path) -> int:
+    with np.load(path, allow_pickle=False) as arr:
+        return int(arr["decoded"].shape[1])
+
+
 def score_file(path: Path, experiment: str) -> dict[str, dict[str, float]]:
     arr = np.load(path, allow_pickle=False)
     decoded_all = arr["decoded"]
@@ -86,9 +94,9 @@ def score_file(path: Path, experiment: str) -> dict[str, dict[str, float]]:
         truth_all = arr["truth"]
     if truth_all.shape != decoded_all.shape[1:]:
         raise ValueError(f"{path} truth shape {truth_all.shape} does not match decoded shape {decoded_all.shape[1:]}")
-    start, stop = split_bounds(decoded_all.shape[1])
-    decoded = decoded_all[:, start:stop, :, :]
-    truth = truth_all[start:stop, :, :]
+    indices = slice_indices(decoded_all.shape[1])
+    decoded = decoded_all[:, indices, :, :]
+    truth = truth_all[indices, :, :]
     return {method: metric_dict(decoded, truth, arr)}
 
 
@@ -103,6 +111,10 @@ def main() -> None:
     results: dict[str, dict[str, float]] = {}
     for item in args.outputs:
         results.update(score_file(Path(item), args.experiment))
+    frame_counts = {output_frames(Path(item)) for item in args.outputs}
+    if len(frame_counts) != 1:
+        raise ValueError(f"all output artifacts for {args.experiment} must use the same frame count")
+    frame_count = frame_counts.pop()
 
     scores_path = Path(args.scores)
     if args.merge and scores_path.exists():
@@ -110,7 +122,13 @@ def main() -> None:
         scores.setdefault("experiments", {})
     else:
         scores = {"experiments": {}}
-    scores["experiments"][args.experiment] = {"results": results}
+    scores["experiments"][args.experiment] = {
+        "slice": SLICE,
+        "split": "permuted_complement_half",
+        "split_seed": SPLIT_SEED,
+        "slice_frame_count": int(slice_indices(frame_count).size),
+        "results": results,
+    }
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
