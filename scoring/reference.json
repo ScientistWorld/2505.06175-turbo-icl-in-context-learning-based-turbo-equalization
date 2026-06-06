@@ -46,7 +46,7 @@
     },
     "scaled_qpsk_quantized_mimo": {
       "description": "Scaled benchmark target for this gym: low-resolution QPSK quantized MIMO with decoder feedback. These are verified scaled-protocol targets, not paper-scale BER claims.",
-      "weight": 0.15,
+      "weight": 0.20,
       "primary_metric": "ber_iter5",
       "metrics": {
         "ber_iter1": {
@@ -78,7 +78,7 @@
     },
     "scaled_qpsk_quantized_mimo_b4": {
       "description": "Scaled B=4 benchmark target along the paper's ADC-resolution axis. These are verified scaled-protocol targets, not paper-scale BER claims.",
-      "weight": 0.15,
+      "weight": 0.10,
       "primary_metric": "ber_iter5",
       "metrics": {
         "ber_iter1": {

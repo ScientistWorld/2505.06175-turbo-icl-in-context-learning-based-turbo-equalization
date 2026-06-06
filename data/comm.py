@@ -1,4 +1,4 @@
-"""Communication primitives for the Turbo-ICL reproduction.
+"""Communication primitives for the quantized MIMO reproduction.
 
 The routines here are intentionally method-agnostic: they define the simulated
 MIMO task, modulation, quantization, and the small channel code used by both

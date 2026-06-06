@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Train and evaluate a scaled 2x2 16-QAM B=5 Turbo-ICL setting to expand beyond core_claim_plus along the paper's modulation axis."
+notes: "Final verification complete: gym is ready at core_claim_plus with cleaned method-agnostic docs and scoring weights."
