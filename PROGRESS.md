@@ -80,11 +80,24 @@ Turbo-ICL receiver now beats both the practical pilot-estimated LMMSE-PIC
 baseline and the stronger perfect-CSI BLMMSE-PIC reference after iterative
 feedback.
 
+B=4 quantization evaluation with the same larger checkpoint completed:
+
+- `lmmse_pic_ls`: BER iter1 `0.0308`, BER iter5 `0.0395`,
+  turbo reduction `-0.0087`.
+- `blmmse_pic_perfect_csi`: BER iter1 `0.0254`, BER iter5 `0.0345`,
+  turbo reduction `-0.0092`.
+- `icl_t`: BER iter1 `0.0240`, BER iter5 `0.0161`, turbo reduction
+  `0.0079`, parameter count `1.8085M`.
+
+This reaches `core_claim_plus`: the same trained Turbo-ICL checkpoint beats
+both baselines and benefits from iterative feedback on a second quantization
+setting.
+
 ## Remaining
 
-- Evaluate the trained larger Transformer on an additional ADC quantization
-  setting (`B=4`) using the same checkpoint and independent baselines.
-- Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
+- Scale toward the paper's full `Nt = Nr = 4` and 16-QAM settings.
+- Replace the repetition-code substitute with a closer LDPC implementation.
+- Add ICL-S/SSM coverage and more paper table/figure settings.
 
 ## Issues
 
@@ -110,6 +123,10 @@ the next revision increases model capacity instead.
 The fifth job showed that additional Transformer capacity closes the
 perfect-CSI BLMMSE gap in the scaled 2-bit task. The next job reuses that
 checkpoint for a second quantization setting rather than retraining.
+
+The B=4 evaluation showed the same checkpoint generalizes across the
+quantization axis: ICL-T beats both baselines and has positive feedback gain at
+both B=2 and B=4.
 
 ## Deviations from Paper
 

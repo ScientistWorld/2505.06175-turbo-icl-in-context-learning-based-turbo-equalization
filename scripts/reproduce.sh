@@ -18,6 +18,22 @@ set -e
 
 cd /home/user
 
-FRAMES="${FRAMES:-128}" bash scripts/baseline.sh lmmse_pic_ls
-FRAMES="${FRAMES:-128}" bash scripts/baseline.sh blmmse_pic_perfect_csi
-FRAMES="${FRAMES:-128}" bash scripts/method.sh
+export FRAMES="${FRAMES:-256}"
+export STEPS="${STEPS:-6000}"
+export BATCH_SIZE="${BATCH_SIZE:-96}"
+export TRAIN_PAIRS="${TRAIN_PAIRS:-32}"
+export DIM="${DIM:-192}"
+export LAYERS="${LAYERS:-4}"
+export HEADS="${HEADS:-4}"
+export DECODER_DAMPING="${DECODER_DAMPING:-0.5}"
+export DECODER_CLIP="${DECODER_CLIP:-4.0}"
+
+QUANT_BITS=2 bash scripts/baseline.sh lmmse_pic_ls
+QUANT_BITS=2 bash scripts/baseline.sh blmmse_pic_perfect_csi
+QUANT_BITS=2 bash scripts/method.sh
+
+EXPERIMENT=scaled_qpsk_quantized_mimo_b4 \
+QUANT_BITS=4 \
+CHECKPOINT=checkpoints/icl_t.pt \
+OUTDIR=checkpoints/scaled_qpsk_quantized_mimo_b4 \
+bash scripts/evaluate_setting.sh

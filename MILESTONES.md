@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -51,4 +51,16 @@
 - Added an evaluation-only setting script and queued a B=4 quantization test
   using the same checkpoint to pursue `core_claim_plus`.
 
+### [2026-06-06 14:33] - core_claim_plus
+- Completed the B=4 quantization evaluation with the same trained checkpoint.
+- ICL-T achieved BER iter5 `0.0161`, beating LS-LMMSE-PIC `0.0395` and
+  perfect-CSI BLMMSE-PIC `0.0345`, and improved from its own first iteration
+  BER `0.0240`.
+- The environment now has two quantization settings with artifact-derived
+  scores and constraint metrics, so `core_claim_plus` is reached.
+
 ## Stop Justification
+- Stopped at `core_claim_plus` because the central Turbo-ICL claim is
+  reproduced on two scaled QPSK quantization settings with independent
+  baselines. Remaining paper coverage would require larger Nt=Nr=4, 16-QAM,
+  LDPC, and ICL-S/SSM experiments beyond the current scaled gym.

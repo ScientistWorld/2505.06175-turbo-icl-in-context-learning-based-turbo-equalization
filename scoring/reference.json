@@ -2,7 +2,7 @@
   "experiments": {
     "paper_quantization_4qam_b4": {
       "description": "Paper text result for 4-QAM quantized MIMO at SNR 5 dB, B=4, first turbo iteration, pilot length 16.",
-      "weight": 0.45,
+      "weight": 0.40,
       "primary_metric": "ber_iter1",
       "metrics": {
         "ber_iter1": {"higher_is_better": false, "coefficient": -1.0},
@@ -16,7 +16,7 @@
     },
     "paper_quantization_16qam_b5": {
       "description": "Paper text result for 16-QAM quantized MIMO at SNR 15 dB, B=5, first turbo iteration, pilot length 16.",
-      "weight": 0.35,
+      "weight": 0.30,
       "primary_metric": "ber_iter1",
       "metrics": {
         "ber_iter1": {"higher_is_better": false, "coefficient": -1.0},
@@ -30,7 +30,23 @@
     },
     "scaled_qpsk_quantized_mimo": {
       "description": "Scaled reproduction target: low-resolution QPSK quantized MIMO with decoder feedback; lower BER after turbo iterations and lower BER than linear pilot-based baseline support the core claim.",
-      "weight": 0.20,
+      "weight": 0.15,
+      "primary_metric": "ber_iter5",
+      "metrics": {
+        "ber_iter1": {"higher_is_better": false, "coefficient": -0.6},
+        "ber_iter5": {"higher_is_better": false, "coefficient": -1.0},
+        "turbo_ber_reduction": {"higher_is_better": true, "coefficient": 0.5},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
+        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
+        "icl_t": {"type": "proposed", "ber_iter1": 0.0005, "ber_iter5": 0.00025, "turbo_ber_reduction": 0.00025, "param_count_M": 0.22}
+      }
+    },
+    "scaled_qpsk_quantized_mimo_b4": {
+      "description": "Scaled B=4 reproduction target along the paper's ADC-resolution axis; uses the paper's 4-QAM B=4 textual BER targets as the reference scale.",
+      "weight": 0.15,
       "primary_metric": "ber_iter5",
       "metrics": {
         "ber_iter1": {"higher_is_better": false, "coefficient": -0.6},
