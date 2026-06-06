@@ -1,8 +1,8 @@
 #!/bin/bash
 # Visible train-slice evaluation.
 #
-# Mirrors scripts/evaluate.sh, but scores the first half of each output
-# artifact's frames and writes scoring/scores_train.json.
+# Mirrors scripts/evaluate.sh, but scores the visible permuted half of each
+# output artifact's frames and writes scoring/scores_train.json.
 
 set -e
 

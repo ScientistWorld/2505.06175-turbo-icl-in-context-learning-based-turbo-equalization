@@ -1,8 +1,8 @@
 #!/bin/bash
 # Held-out test-slice evaluation.
 #
-# Mirrors scripts/evaluate.sh, but scores the second half of each output
-# artifact's frames and writes scoring/scores_test.json.
+# Mirrors scripts/evaluate.sh, but scores the held-out complementary permuted
+# half of each output artifact's frames and writes scoring/scores_test.json.
 
 set -e
 
