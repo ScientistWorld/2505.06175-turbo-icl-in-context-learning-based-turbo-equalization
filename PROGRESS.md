@@ -32,6 +32,11 @@ the default checkpoint outputs and merges any `checkpoints/scaled_*`
 experiment subdirectories, so rerunning evaluation does not silently drop the
 B=4 quantization experiment from `scoring/scores.json`.
 
+CPU audit job `2a2d7d41-5c5` completed successfully in the packaged container.
+It reran `scripts/evaluate.sh`, preserved both scaled experiments in
+`scoring/scores.json`, and `python validate.py --compare` passed all scoring
+and structure checks.
+
 First GPU smoke job completed successfully and wrote real scores:
 
 - `lmmse_pic_ls`: BER iter1 `0.0325`, BER iter5 `0.0464`,

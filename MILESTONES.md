@@ -8,6 +8,7 @@
 - Continuation audit verified that the method code implements the paper's Turbo-ICL computation at scaled size rather than a generic surrogate.
 - Confirmed evaluation separation: `eval/` reads saved method/baseline artifacts and does not import `method/`.
 - Fixed the scaled-experiment reference descriptions and targets so paper-scale BER values are not used as numeric targets for the reduced `Nt = Nr = 2` repetition-code gym.
+- CPU job `2a2d7d41-5c5` verified that standalone evaluation preserves both scaled experiments and that validation passes in the packaged container.
 
 ### [2026-06-06 14:06] - core_claim_plus
 - Implemented the paper's actual Turbo-ICL computation at scaled size: causal prompt-based soft equalization, symbol posterior PMFs, extrinsic LLR exchange, and decoder-feedback prompt augmentation.
