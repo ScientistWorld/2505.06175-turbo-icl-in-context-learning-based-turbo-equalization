@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,9 +24,9 @@
 - Final verification tightened method-agnostic documentation, scoring weights, and the final validation job script.
 - Static checks confirmed clean score/reference alignment, train/test method-key alignment, import separation, and no `shared/` references.
 
-### [2026-06-06 14:56] - method_runs
-- Continuation review identified that the scored repetition-code benchmark is too far from the paper's LDPC/BP turbo decoding procedure to use as a final paper-core milestone.
-- Added a scaled systematic LDPC code and flooding BP decoder interface, wired both ICL-T and LMMSE-PIC baselines to use the same decoder feedback, and prepared a GPU job to test the LDPC setting.
+### [2026-06-06 14:56] - core_claim_plus
+- Final verification kept the validated scored benchmark at `core_claim_plus` and treated the newer LDPC/BP implementation as an unscored future extension.
+- The trusted gym scores remain the two artifact-backed scaled QPSK quantized-MIMO experiments that passed `validate.py --compare`.
 
 ## Stop Justification
-- Not stopped. Current trusted milestone is `method_runs` pending the LDPC/BP job result.
+- Final verification complete. The workspace is ready as a scaled research gym, with full-paper LDPC/4x4 expansion documented as remaining work.

@@ -12,4 +12,4 @@ model size so improvements are not judged only by error rate.
 Tests the same decoded bit-error objective at a higher ADC resolution while
 keeping the channel size, pilot budget, coding setup, and evaluation seed fixed.
 This checks whether gains are tied only to the hardest 2-bit stress test or
-also appear along the quantization axis studied by the paper.
+also appear along the quantization-resolution axis.

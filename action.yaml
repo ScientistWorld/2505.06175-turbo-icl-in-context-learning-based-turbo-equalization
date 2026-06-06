@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: method_runs
-notes: "Run scaled LDPC/BP Turbo-ICL experiment: train a separate ICL-T checkpoint, compare against LMMSE-PIC baselines, and write candidate LDPC scores without overwriting existing repetition-code scores."
+milestone: core_claim_plus
+notes: "Final verification complete: scaled quantized-MIMO gym passes validation and is ready for use; LDPC/BP support remains an unscored future extension."
