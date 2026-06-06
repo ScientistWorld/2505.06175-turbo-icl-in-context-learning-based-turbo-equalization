@@ -155,6 +155,19 @@ Current milestone is `core_claim_plus`: the implemented Turbo-ICL method
 supports the core claim in the scaled low-resolution setting and on one
 additional quantization setting.
 
+## Continuation Audit
+
+The continuation audit checked the method, baselines, evaluator, scoring files,
+and scripts. The implementation contains the paper's Turbo-ICL computation at
+reduced scale: ordered query/answer in-context prompts, causal Transformer
+posterior prediction, PMF-to-LLR conversion, and iterative decoder feedback.
+The evaluator imports only method-agnostic data utilities and reads saved
+artifacts instead of rerunning the method.
+
+The CPU container validation job `2a2d7d41-5c5` reran
+`scripts/evaluate.sh` and `python validate.py --compare`; both completed
+successfully. This restores the trusted milestone to `core_claim_plus`.
+
 ## Deviations from Paper
 
 - The paper evaluates `Nt = Nr = 4`; this scaled reproduction starts with

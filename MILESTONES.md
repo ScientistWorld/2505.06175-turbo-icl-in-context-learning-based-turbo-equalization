@@ -16,5 +16,9 @@
 - Reused the same trained checkpoint on the B=4 quantization setting.
 - ICL-T reached BER iter5 `0.016083`, beating LS LMMSE-PIC (`0.039490`) and perfect-CSI BLMMSE-PIC (`0.034546`) with positive turbo feedback gain.
 
+### [2026-06-06 14:23] - core_claim_plus
+- Continuation audit confirmed the implementation is a scaled Turbo-ICL reproduction rather than a surrogate.
+- CPU container validation job `2a2d7d41-5c5` reran artifact-based evaluation and `validate.py --compare` successfully.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
