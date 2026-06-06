@@ -29,4 +29,4 @@
 - The trusted gym scores remain the two artifact-backed scaled QPSK quantized-MIMO experiments that passed `validate.py --compare`.
 
 ## Stop Justification
-- Final verification complete. The workspace is ready as a scaled research gym, with full-paper LDPC/4x4 expansion documented as remaining work.
+- Completed at milestone `core_claim_plus`.
