@@ -60,7 +60,4 @@
   scores and constraint metrics, so `core_claim_plus` is reached.
 
 ## Stop Justification
-- Stopped at `core_claim_plus` because the central Turbo-ICL claim is
-  reproduced on two scaled QPSK quantization settings with independent
-  baselines. Remaining paper coverage would require larger Nt=Nr=4, 16-QAM,
-  LDPC, and ICL-S/SSM experiments beyond the current scaled gym.
+- Completed at milestone `core_claim_plus`.
