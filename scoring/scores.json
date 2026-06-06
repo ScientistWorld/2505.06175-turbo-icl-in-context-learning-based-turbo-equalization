@@ -9,10 +9,10 @@
           "param_count_M": 0.0
         },
         "icl_t": {
-          "ber_iter1": 0.081634521484375,
-          "ber_iter5": 0.080902099609375,
-          "turbo_ber_reduction": 0.000732421875,
-          "param_count_M": 0.614152
+          "ber_iter1": 0.07196044921875,
+          "ber_iter5": 0.06298828125,
+          "turbo_ber_reduction": 0.00897216796875,
+          "param_count_M": 1.808456
         },
         "lmmse_pic_ls": {
           "ber_iter1": 0.071380615234375,
