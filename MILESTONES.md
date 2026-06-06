@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -9,5 +9,14 @@
   baselines, and reported textual numbers.
 - Implemented the scaled method, baselines, scripts, and scoring pipeline.
 - No compute job has completed yet, so no milestone above `none` is claimed.
+
+### [2026-06-06 12:23] - method_runs
+- Completed the first GPU smoke job end-to-end: both LMMSE-PIC baselines ran,
+  the scaled ICL-T model trained for 1200 steps, and evaluation wrote real
+  artifact-derived `scoring/scores.json`.
+- Current ICL-T BER is worse than the baselines, so this is not yet
+  `core_claim`.
+- Added a corrective implementation update for prompt position/type embeddings
+  and queued a larger training run.
 
 ## Stop Justification

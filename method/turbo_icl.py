@@ -39,6 +39,7 @@ def query_token(received_vec: np.ndarray, prior: np.ndarray, cfg: SimConfig) -> 
 def sample_training_batch(cfg: SimConfig, batch: int, train_pairs: int, rng: np.random.Generator):
     const, _ = constellation(cfg.modulation)
     tokens = np.zeros((batch, 2 * train_pairs, 2 * cfg.nr + cfg.nt * cfg.modulation), dtype=np.float32)
+    token_types = np.zeros((batch, 2 * train_pairs), dtype=np.int64)
     labels = np.zeros((batch, train_pairs, cfg.nt), dtype=np.int64)
     for b in range(batch):
         h = (rng.normal(size=(cfg.nr, cfg.nt)) + 1j * rng.normal(size=(cfg.nr, cfg.nt))) / np.sqrt(2.0)
@@ -55,8 +56,10 @@ def sample_training_batch(cfg: SimConfig, batch: int, train_pairs: int, rng: np.
             y = quantize_complex(y, qbits, cfg.clip_min, cfg.clip_max)
             tokens[b, 2 * j] = query_token(y, prior, cfg)
             tokens[b, 2 * j + 1] = answer_token(x, cfg)
+            token_types[b, 2 * j] = 0
+            token_types[b, 2 * j + 1] = 1
             labels[b, j] = idx
-    return torch.from_numpy(tokens), torch.from_numpy(labels)
+    return torch.from_numpy(tokens), torch.from_numpy(token_types), torch.from_numpy(labels)
 
 
 def train(args: argparse.Namespace) -> None:
@@ -64,16 +67,18 @@ def train(args: argparse.Namespace) -> None:
     rng = np.random.default_rng(args.seed)
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
-    model = ICLEqualizer(cfg.nt, cfg.nr, cfg.modulation, args.dim, args.layers, args.heads).to(device)
+    max_len = max(args.max_len, 2 * args.train_pairs, 2 * args.pilot_len + 1)
+    model = ICLEqualizer(cfg.nt, cfg.nr, cfg.modulation, args.dim, args.layers, args.heads, max_len=max_len).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(args.steps, 1))
     weights = torch.log1p(0.5 * torch.arange(1, args.train_pairs + 1, device=device, dtype=torch.float32))
     weights = weights / weights.sum()
     for step in range(1, args.steps + 1):
-        tokens, labels = sample_training_batch(cfg, args.batch_size, args.train_pairs, rng)
+        tokens, token_types, labels = sample_training_batch(cfg, args.batch_size, args.train_pairs, rng)
         tokens = tokens.to(device)
+        token_types = token_types.to(device)
         labels = labels.to(device)
-        logits = model(tokens)[:, 0::2]
+        logits = model(tokens, token_types)[:, 0::2]
         loss = 0.0
         for n in range(cfg.nt):
             ce = F.cross_entropy(logits[:, :, n, :].reshape(-1, cfg.modulation), labels[:, :, n].reshape(-1), reduction="none")
@@ -92,16 +97,21 @@ def train(args: argparse.Namespace) -> None:
 @torch.no_grad()
 def icl_symbol_pmfs(model: ICLEqualizer, frame: dict, priors: np.ndarray, cfg: SimConfig, device: torch.device) -> np.ndarray:
     seq_prefix = []
+    type_prefix = []
     uniform = np.full((cfg.nt, cfg.modulation), 1.0 / cfg.modulation, dtype=np.float32)
     for j in range(cfg.pilot_len):
         seq_prefix.append(query_token(frame["z"][:, j], uniform, cfg))
+        type_prefix.append(0)
         seq_prefix.append(answer_token(frame["pilots"][:, j], cfg))
+        type_prefix.append(1)
     pmfs = np.zeros((cfg.nt, cfg.data_symbols, cfg.modulation), dtype=np.float64)
     model.eval()
     for i in range(cfg.data_symbols):
         toks = np.asarray(seq_prefix + [query_token(frame["y"][:, i], priors[:, i], cfg)], dtype=np.float32)
+        token_types = np.asarray(type_prefix + [0], dtype=np.int64)
         inp = torch.from_numpy(toks[None]).to(device)
-        logits = model(inp)[0, -1]
+        typ = torch.from_numpy(token_types[None]).to(device)
+        logits = model(inp, typ)[0, -1]
         probs = torch.softmax(logits, dim=-1).cpu().numpy()
         pmfs[:, i] = probs
     return pmfs
@@ -124,7 +134,16 @@ def evaluate_method(args: argparse.Namespace) -> None:
         seed=args.seed,
     )
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
-    model = ICLEqualizer(cfg.nt, cfg.nr, cfg.modulation, train_args["dim"], train_args["layers"], train_args["heads"]).to(device)
+    max_len = int(train_args.get("max_len", max(2 * train_args["train_pairs"], 2 * cfg.pilot_len + 1)))
+    model = ICLEqualizer(
+        cfg.nt,
+        cfg.nr,
+        cfg.modulation,
+        train_args["dim"],
+        train_args["layers"],
+        train_args["heads"],
+        max_len=max_len,
+    ).to(device)
     model.load_state_dict(ckpt["model"])
     rng = np.random.default_rng(args.seed)
     decoded = np.zeros((cfg.turbo_iters, cfg.frames, cfg.nt, cfg.info_bits), dtype=np.int64)
@@ -163,6 +182,7 @@ def main() -> None:
     tr.add_argument("--dim", type=int, default=96)
     tr.add_argument("--layers", type=int, default=2)
     tr.add_argument("--heads", type=int, default=4)
+    tr.add_argument("--max-len", type=int, default=128)
     tr.add_argument("--lr", type=float, default=3e-4)
     tr.add_argument("--seed", type=int, default=7)
     tr.add_argument("--log-every", type=int, default=100)

@@ -13,10 +13,13 @@ set -e
 
 cd /home/user
 
-export FRAMES="${FRAMES:-128}"
-export STEPS="${STEPS:-1200}"
-export BATCH_SIZE="${BATCH_SIZE:-96}"
-export TRAIN_PAIRS="${TRAIN_PAIRS:-20}"
+export FRAMES="${FRAMES:-256}"
+export STEPS="${STEPS:-6000}"
+export BATCH_SIZE="${BATCH_SIZE:-128}"
+export TRAIN_PAIRS="${TRAIN_PAIRS:-32}"
+export DIM="${DIM:-128}"
+export LAYERS="${LAYERS:-3}"
+export HEADS="${HEADS:-4}"
 
 bash scripts/baseline.sh lmmse_pic_ls
 bash scripts/baseline.sh blmmse_pic_perfect_csi

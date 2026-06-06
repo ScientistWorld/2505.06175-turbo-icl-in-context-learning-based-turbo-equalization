@@ -14,20 +14,41 @@
 
 ## Results
 
-No compute job has completed yet. The first submitted job will train the scaled
-ICL-T model, run both baselines, and write `scoring/scores.json`.
+First GPU smoke job completed successfully and wrote real scores:
+
+- `lmmse_pic_ls`: BER iter1 `0.0325`, BER iter5 `0.0464`,
+  turbo reduction `-0.0139`.
+- `blmmse_pic_perfect_csi`: BER iter1 `0.0257`, BER iter5 `0.0425`,
+  turbo reduction `-0.0168`.
+- `icl_t`: BER iter1 `0.2355`, BER iter5 `0.2396`, turbo reduction
+  `-0.0041`.
+
+This establishes `method_runs`: the implemented Turbo-ICL pipeline executes
+end-to-end and is scored by the independent evaluator. It does not establish
+`core_claim`, because the learned ICL detector is much worse than the linear
+baselines.
 
 ## Remaining
 
 - Run the compute job and inspect BER values.
-- If the learned method does not beat the linear baseline or does not improve
-  across turbo iterations, adjust training scale/hyperparameters and resubmit.
+- Run the corrective training job with prompt position/type embeddings, more
+  train pairs, larger hidden size, and more steps.
+- If the learned method still does not beat the linear baseline or does not
+  improve across turbo iterations, inspect whether the synthetic coding setup
+  or training/evaluation prior distribution is preventing useful turbo
+  feedback.
 - Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
 
 ## Issues
 
 No official code release or pretrained checkpoints were found. The paper uses
 synthetic data, so no dataset download is required.
+
+The first learned model underfit the prompt task. The likely implementation gap
+was that the Transformer received no explicit position or token-role
+information, despite the paper's method relying on ordered query-answer prompts.
+The current method revision adds learned positional embeddings and query/answer
+type embeddings before resubmission.
 
 ## Deviations from Paper
 

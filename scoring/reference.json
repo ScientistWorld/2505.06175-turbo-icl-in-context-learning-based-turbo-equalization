@@ -40,6 +40,7 @@
       },
       "results": {
         "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
+        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.004, "ber_iter5": 0.004, "turbo_ber_reduction": 0.0, "param_count_M": 0.0},
         "icl_t": {"type": "proposed", "ber_iter1": 0.0005, "ber_iter5": 0.00025, "turbo_ber_reduction": 0.00025, "param_count_M": 0.22}
       }
     }

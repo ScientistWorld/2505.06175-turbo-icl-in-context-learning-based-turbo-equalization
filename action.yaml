@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Continuation audit passed; submit the first GPU test job to run scaled LMMSE baselines, train Turbo-ICL, and write real scores.json."
+test: false
+milestone: method_runs
+notes: "Corrective Turbo-ICL run after adding prompt position/type embeddings; train larger 3-layer model for 6000 steps and reevaluate against LMMSE baselines."
