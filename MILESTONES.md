@@ -35,4 +35,12 @@
   (`0.0799` vs `0.0682`), so the next run narrows pretraining to the evaluated
   2-bit, 5 dB task distribution.
 
+### [2026-06-06 13:28] - core_claim
+- Completed the matched 2-bit, 5 dB pretraining run.
+- ICL-T retained the scaled core claim with BER iter5 `0.0809` versus
+  practical LS-LMMSE-PIC `0.0851`, but this was slightly worse than broad
+  pretraining.
+- Queued a larger Transformer run under broad pretraining to try closing the
+  perfect-CSI BLMMSE gap.
+
 ## Stop Justification

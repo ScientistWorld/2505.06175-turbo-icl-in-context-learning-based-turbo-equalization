@@ -15,14 +15,12 @@ cd /home/user
 
 export FRAMES="${FRAMES:-256}"
 export STEPS="${STEPS:-6000}"
-export BATCH_SIZE="${BATCH_SIZE:-128}"
+export BATCH_SIZE="${BATCH_SIZE:-96}"
 export TRAIN_PAIRS="${TRAIN_PAIRS:-32}"
-export DIM="${DIM:-128}"
-export LAYERS="${LAYERS:-3}"
+export DIM="${DIM:-192}"
+export LAYERS="${LAYERS:-4}"
 export HEADS="${HEADS:-4}"
 export QUANT_BITS="${QUANT_BITS:-2}"
-export TRAIN_QUANT_BITS="${TRAIN_QUANT_BITS:-2}"
-export TRAIN_SNR_DB="${TRAIN_SNR_DB:-5}"
 export DECODER_DAMPING="${DECODER_DAMPING:-0.5}"
 export DECODER_CLIP="${DECODER_CLIP:-4.0}"
 

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Core scaled claim reached vs practical LS-LMMSE; submit matched 2-bit/5dB pretraining run to try closing the gap to perfect-CSI BLMMSE."
+notes: "Matched pretraining regressed slightly; submit larger 4-layer/192-dim ICL-T with broad pretraining on the 2-bit quantized evaluation to strengthen core_claim toward perfect-CSI BLMMSE."

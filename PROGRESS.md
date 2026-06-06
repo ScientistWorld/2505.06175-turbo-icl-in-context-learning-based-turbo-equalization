@@ -55,12 +55,22 @@ pilot-estimated LMMSE-PIC baseline in the low-resolution setting. It does not
 yet reproduce the stronger paper claim of matching or beating perfect-CSI
 BLMMSE-PIC.
 
+Fourth GPU job with matched 2-bit, 5 dB pretraining completed:
+
+- `icl_t`: BER iter1 `0.0816`, BER iter5 `0.0809`, turbo reduction
+  `0.0007`.
+- This still beats the practical LS-LMMSE iter5 BER `0.0851`, but is slightly
+  worse than the previous broad-pretraining result (`0.0799`).
+
+The matched sampler did not improve the core score. The next run returns to the
+broader task distribution and instead scales the Transformer closer to the
+paper's ICL-T capacity.
+
 ## Remaining
 
 - Run the compute job and inspect BER values.
-- Run the next job with the same evaluated 2-bit, 5 dB front end but narrow the
-  pretraining task distribution to that setting instead of mixing SNR and
-  quantization levels.
+- Run the next job with a larger Transformer under the broader pretraining task
+  distribution.
 - If ICL-T still trails perfect-CSI BLMMSE-PIC, inspect whether the small model
   or repetition-code substitute needs to be scaled.
 - Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
@@ -82,9 +92,9 @@ it into equalizer priors, matching the paper's use of LLR clipping while
 stabilizing the scaled substitute code.
 
 The third job showed positive feedback gain for ICL-T and practical-baseline
-improvement, but the model appears under-specialized for 2-bit quantization.
-The next revision allows the pretraining sampler to match the evaluated SNR and
-quantization setting.
+improvement. The fourth job showed that narrowing pretraining to exactly the
+evaluated 2-bit, 5 dB condition is slightly worse than broad task sampling, so
+the next revision increases model capacity instead.
 
 ## Deviations from Paper
 
