@@ -29,6 +29,11 @@ fi
 python baseline/lmmse_pic.py \
   --output "$OUTPUT" \
   --frames "$FRAMES" \
+  --nt "${NT:-2}" \
+  --nr "${NR:-2}" \
+  --modulation "${MODULATION:-4}" \
+  --info-bits "${INFO_BITS:-64}" \
+  --repetition "${REPETITION:-3}" \
   --pilot-len "${PILOT_LEN:-16}" \
   --snr-db "${SNR_DB:-5}" \
   --quant-bits "${QUANT_BITS:-4}" \

@@ -3,50 +3,8 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-from data.comm import SimConfig, generate_frame  # noqa: E402
-
-EXPERIMENT_CONFIGS = {
-    "scaled_qpsk_quantized_mimo": SimConfig(
-        nt=2,
-        nr=2,
-        modulation=4,
-        info_bits=64,
-        repetition=3,
-        pilot_len=16,
-        snr_db=5.0,
-        quant_bits=2,
-        turbo_iters=5,
-        frames=256,
-        seed=1234,
-    ),
-    "scaled_qpsk_quantized_mimo_b4": SimConfig(
-        nt=2,
-        nr=2,
-        modulation=4,
-        info_bits=64,
-        repetition=3,
-        pilot_len=16,
-        snr_db=5.0,
-        quant_bits=4,
-        turbo_iters=5,
-        frames=256,
-        seed=1234,
-    ),
-}
-
-
-def fixed_truth(experiment: str, frames: int) -> np.ndarray | None:
-    cfg = EXPERIMENT_CONFIGS.get(experiment)
-    if cfg is None:
-        return None
-    cfg = SimConfig(**{**cfg.__dict__, "frames": frames})
-    rng = np.random.default_rng(cfg.seed)
-    return np.stack([generate_frame(cfg, rng)["info"] for _ in range(frames)], axis=0)
 
 
 def score_file(path: Path, experiment: str) -> dict:
@@ -55,11 +13,9 @@ def score_file(path: Path, experiment: str) -> dict:
     method = str(arr["method"])
     if decoded.ndim != 4:
         raise ValueError(f"{path} decoded must have shape [iters, frames, nt, info_bits]")
-    truth = fixed_truth(experiment, decoded.shape[1])
-    if truth is None:
-        if "truth" not in arr:
-            raise ValueError(f"{path} has no embedded truth and experiment {experiment} has no fixed test config")
-        truth = arr["truth"]
+    if "truth" not in arr:
+        raise ValueError(f"{path} has no embedded truth labels")
+    truth = arr["truth"]
     if truth.shape != decoded.shape[1:]:
         raise ValueError(f"{path} truth shape {truth.shape} does not match decoded shape {decoded.shape[1:]}")
     truth_b = truth[None, ...]

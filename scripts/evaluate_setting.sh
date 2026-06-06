@@ -16,6 +16,11 @@ PILOT_LEN="${PILOT_LEN:-16}"
 TURBO_ITERS="${TURBO_ITERS:-5}"
 DECODER_DAMPING="${DECODER_DAMPING:-0.5}"
 DECODER_CLIP="${DECODER_CLIP:-4.0}"
+NT="${NT:-2}"
+NR="${NR:-2}"
+MODULATION="${MODULATION:-4}"
+INFO_BITS="${INFO_BITS:-64}"
+REPETITION="${REPETITION:-3}"
 
 mkdir -p "$OUTDIR"
 
@@ -27,6 +32,11 @@ PILOT_LEN="$PILOT_LEN" \
 TURBO_ITERS="$TURBO_ITERS" \
 DECODER_DAMPING="$DECODER_DAMPING" \
 DECODER_CLIP="$DECODER_CLIP" \
+NT="$NT" \
+NR="$NR" \
+MODULATION="$MODULATION" \
+INFO_BITS="$INFO_BITS" \
+REPETITION="$REPETITION" \
 SKIP_EVALUATE=1 \
 bash scripts/baseline.sh lmmse_pic_ls
 
@@ -38,6 +48,11 @@ PILOT_LEN="$PILOT_LEN" \
 TURBO_ITERS="$TURBO_ITERS" \
 DECODER_DAMPING="$DECODER_DAMPING" \
 DECODER_CLIP="$DECODER_CLIP" \
+NT="$NT" \
+NR="$NR" \
+MODULATION="$MODULATION" \
+INFO_BITS="$INFO_BITS" \
+REPETITION="$REPETITION" \
 SKIP_EVALUATE=1 \
 bash scripts/baseline.sh blmmse_pic_perfect_csi
 
@@ -45,6 +60,8 @@ python method/turbo_icl.py evaluate \
   --checkpoint "$CHECKPOINT" \
   --output "$OUTDIR/icl_t_outputs.npz" \
   --frames "$FRAMES" \
+  --info-bits "$INFO_BITS" \
+  --repetition "$REPETITION" \
   --pilot-len "$PILOT_LEN" \
   --snr-db "$SNR_DB" \
   --quant-bits "$QUANT_BITS" \

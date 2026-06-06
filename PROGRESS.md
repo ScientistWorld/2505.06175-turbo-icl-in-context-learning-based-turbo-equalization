@@ -5,6 +5,9 @@
 - Paper analysis completed from the markdown.
 - Implemented procedural MIMO/QPSK data generation with Rayleigh fading, AWGN,
   clipping and uniform quantization.
+- The script layer now supports QPSK and 16-QAM settings via environment
+  variables for modulation, antenna counts, information length, and repetition
+  factor.
 - Implemented the Turbo-ICL computational path at reduced scale: Dirichlet
   prior training prompts, causal Transformer processing, per-antenna posterior
   PMF heads, PMF-to-LLR conversion, and iterative decoder feedback.
@@ -173,6 +176,13 @@ artifacts on visible train and held-out test slices. It did not change the
 method milestone: the underlying full-score evidence still supports
 `core_claim_plus`, while the split files provide the anti-shortcut train/test
 baseline for future improve-mode agents.
+
+On 2026-06-06 14:43, the next job was prepared to expand along the paper's
+modulation axis: a scaled 2x2 16-QAM, B=5, 15 dB setting with a separately
+trained ICL-T checkpoint. Evaluation was tightened so `eval/` now requires
+embedded artifact truth labels instead of regenerating labels for known
+experiments. Local shell syntax checks passed; Python validation is left to the
+compute container because the login Python currently lacks `numpy`.
 
 ## Deviations from Paper
 

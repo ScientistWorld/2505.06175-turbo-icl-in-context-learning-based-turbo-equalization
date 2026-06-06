@@ -27,6 +27,10 @@ python method/turbo_icl.py train \
   --steps "$STEPS" \
   --batch-size "${BATCH_SIZE:-96}" \
   --train-pairs "${TRAIN_PAIRS:-20}" \
+  --nt "${NT:-2}" \
+  --nr "${NR:-2}" \
+  --modulation "${MODULATION:-4}" \
+  --pilot-len "${PILOT_LEN:-16}" \
   --dim "${DIM:-96}" \
   --layers "${LAYERS:-2}" \
   --heads "${HEADS:-4}" \
@@ -36,6 +40,8 @@ python method/turbo_icl.py evaluate \
   --checkpoint "$CHECKPOINT" \
   --output "$OUTPUT" \
   --frames "$FRAMES" \
+  --info-bits "${INFO_BITS:-64}" \
+  --repetition "${REPETITION:-3}" \
   --pilot-len "${PILOT_LEN:-16}" \
   --snr-db "${SNR_DB:-5}" \
   --quant-bits "${QUANT_BITS:-4}" \
@@ -43,4 +49,6 @@ python method/turbo_icl.py evaluate \
   --decoder-damping "${DECODER_DAMPING:-0.5}" \
   --decoder-clip "${DECODER_CLIP:-4.0}"
 
-bash scripts/evaluate.sh
+if [ "${SKIP_EVALUATE:-0}" != "1" ]; then
+  bash scripts/evaluate.sh
+fi
