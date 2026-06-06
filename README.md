@@ -32,25 +32,29 @@ quantization and 16-QAM.
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
 How can a receiver recover coded MIMO data streams when the channel is unknown,
 the receiver front end is quantized, and the equalizer must exchange soft
 information with an error-correcting decoder?
 
+## System Setting
+
+Each frame contains pilot transmissions followed by coded data symbols over a
+quasi-static Rayleigh fading MIMO channel. The receiver observes quantized noisy
+complex samples and must infer the transmitted information bits. Evaluation
+uses fixed procedural channel generation so that different receivers are tested
+on the same family of held-out tasks.
+
 ## Why It Matters
 
-Reliable soft equalization is necessary for coded wireless systems, but
-traditional receivers depend on accurate channel estimates and linear-Gaussian
-assumptions that can break under coarse quantization and hardware distortion.
+Reliable soft equalization is necessary for coded wireless systems, but common
+receivers depend on accurate channel estimates and linear-Gaussian assumptions
+that can break under coarse quantization and hardware distortion.
 
 ## Success Criteria
 
-A successful system should produce calibrated symbol or bit probabilities,
+A successful receiver should produce calibrated symbol or bit probabilities,
 support iterative decoder feedback, maintain low post-decoding BER on held-out
 Rayleigh fading channels, and avoid relying on explicit test-channel state
 information unless the baseline condition grants it.
@@ -103,40 +107,43 @@ Transformer variant.
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
 - **Post-decoding BER**: fraction of decoded information bits that differ from
   the transmitted information bits. Lower is better.
-- **BER after turbo iterations**: BER measured after the first and final
-  equalizer-decoder exchange. A reduction across iterations indicates useful
-  soft feedback. Lower final BER and higher BER reduction are better.
-- **Parameter count**: trainable model parameters in millions. Lower is better
-  for this constraint metric when BER is comparable.
+- **First- and final-iteration BER**: BER measured after the first and final
+  equalizer-decoder exchanges. Lower final BER is the primary benefit metric.
+- **Feedback gain**: first-iteration BER minus final-iteration BER. Higher is
+  better because it indicates useful iterative soft feedback.
+- **Parameter count**: trainable receiver parameters in millions. Lower is
+  better for this constraint metric when BER is comparable.
 
-## Baselines and Targets
+## Reference Context
 
-The paper reports that, in 4-QAM at 5 dB with 4-bit quantization and 16 pilots,
-the proposed soft equalizers reach BER below `5e-4` after the first turbo
-iteration, while the practical RLS-LMMSE-PIC baseline is about `4e-3`. In
-16-QAM at 15 dB with 5-bit quantization and 16 pilots, the proposed equalizers
-are about `5e-3`, while RLS-LMMSE-PIC is about `2e-2`.
+The paper reports headline quantized-MIMO results for 4-QAM at 5 dB with
+4-bit quantization and for 16-QAM at 15 dB with 5-bit quantization, both with
+16 pilots. Those full paper settings are recorded in `scoring/reference.json`
+for context.
 
-This scaled gym evaluates the same kind of target on smaller QPSK quantized
-MIMO frames: compare final BER, first-iteration BER, turbo BER reduction, and
-parameter count for a learned soft receiver and model-based linear baselines.
+This gym's scored reproduction uses smaller procedural tasks that preserve the
+same evaluation quantities: compare final BER, first-iteration BER, feedback
+gain, and parameter count against linear soft-equalization baselines.
 
 ## Evaluation Protocol
 
-Run methods to write `checkpoints/*_outputs.npz`, then run
-`bash scripts/evaluate.sh`. Evaluation code reads only those output artifacts
-and writes `scoring/scores.json`.
+Methods write output artifacts matching `checkpoints/*_outputs.npz`. Each
+artifact must contain:
 
-The default scaled setting uses held-out procedurally generated Rayleigh fading
-tasks with QPSK, 2 transmit and 2 receive antennas, 16 pilots, 2-bit receiver
-quantization, 5 dB SNR, and five turbo iterations. Use the fixed script seeds
-for comparable scores.
+- `method`: method identifier string.
+- `decoded`: integer array with shape `[turbo_iters, frames, nt, info_bits]`.
+- `truth`: integer array with shape `[frames, nt, info_bits]`.
+- `param_count`: one-element array containing the trainable parameter count.
+
+Run `bash scripts/evaluate.sh` to read those artifacts and write
+`scoring/scores.json`. The default scaled setting uses held-out procedurally
+generated Rayleigh fading tasks with QPSK, 2 transmit and 2 receive antennas,
+16 pilots, 2-bit receiver quantization, 5 dB SNR, and five turbo iterations.
+Use the fixed script seeds for comparable scores.
 
 ---
 
@@ -374,6 +381,36 @@ for comparable scores.
 ### [2026-06-06 14:23] - core_claim_plus
 - Continuation audit confirmed the implementation is a scaled Turbo-ICL reproduction rather than a surrogate.
 - CPU container validation job `2a2d7d41-5c5` reran artifact-based evaluation and `validate.py --compare` successfully.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 8 total (8 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the Turbo-ICL pipeline at reduced scale: causal query/answer prompt processing, soft symbol posterior heads, PMF-to-LLR conversion, and iterative decoder feedback.
+- Confirmed the method and LMMSE-PIC baselines execute end-to-end and write artifacts consumed by the independent evaluator.
+
+### [2026-06-06 00:00] - core_claim
+- Trained a larger causal Transformer ICL equalizer on procedural quantized MIMO tasks.
+- On the scaled 2-bit QPSK MIMO setting, ICL-T reached BER iter5 `0.062988`, beating both LS LMMSE-PIC (`0.085114`) and perfect-CSI BLMMSE-PIC (`0.068207`) while showing positive turbo feedback gain.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Reused the same trained checkpoint on the B=4 quantization setting.
+- ICL-T reached BER iter5 `0.016083`, beating LS LMMSE-PIC (`0.039490`) and perfect-CSI BLMMSE-PIC (`0.034546`) with positive turbo feedback gain.
+
+### [2026-06-06 14:23] - core_claim_plus
+- Continuation audit confirmed the implementation is a scaled Turbo-ICL reproduction rather than a surrogate.
+- CPU container validation job `2a2d7d41-5c5` reran artifact-based evaluation and `validate.py --compare` successfully.
+
+### [2026-06-06 14:55] - core_claim_plus
+- Final verification tightened method-agnostic documentation, scoring weights, and the final validation job script.
+- Static checks confirmed clean score/reference alignment, train/test method-key alignment, import separation, and no `shared/` references.
 
 </details>
 
