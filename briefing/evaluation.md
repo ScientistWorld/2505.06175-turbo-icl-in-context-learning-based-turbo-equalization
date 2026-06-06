@@ -31,6 +31,6 @@ Run methods to write `checkpoints/*_outputs.npz`, then run
 and writes `scoring/scores.json`.
 
 The default scaled setting uses held-out procedurally generated Rayleigh fading
-tasks with QPSK, 2 transmit and 2 receive antennas, 16 pilots, 4-bit receiver
+tasks with QPSK, 2 transmit and 2 receive antennas, 16 pilots, 2-bit receiver
 quantization, 5 dB SNR, and five turbo iterations. Use the fixed script seeds
 for comparable scores.

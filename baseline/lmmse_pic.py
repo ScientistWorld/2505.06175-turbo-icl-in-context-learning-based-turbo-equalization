@@ -93,7 +93,18 @@ def run(args: argparse.Namespace) -> None:
             print(f"baseline evaluated {f + 1}/{cfg.frames} frames", flush=True)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     name = "blmmse_pic_perfect_csi" if args.perfect_csi else "lmmse_pic_ls"
-    np.savez(args.output, method=name, decoded=decoded, truth=truth, param_count=np.array([0]))
+    np.savez(
+        args.output,
+        method=name,
+        decoded=decoded,
+        truth=truth,
+        param_count=np.array([0]),
+        seed=np.array([cfg.seed]),
+        nt=np.array([cfg.nt]),
+        info_bits=np.array([cfg.info_bits]),
+        quant_bits=np.array([cfg.quant_bits]),
+        snr_db=np.array([cfg.snr_db]),
+    )
 
 
 def main() -> None:

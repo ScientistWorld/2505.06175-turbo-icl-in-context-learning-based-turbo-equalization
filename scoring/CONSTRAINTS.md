@@ -3,7 +3,7 @@
 ## Evaluation Setting
 Use the provided `scaled_qpsk_quantized_mimo` evaluation setting unless a new
 experiment is explicitly added with matching reference and score entries:
-QPSK, `Nt = Nr = 2`, 16 pilots, 4-bit quantization, 5 dB SNR, five turbo
+QPSK, `Nt = Nr = 2`, 16 pilots, 2-bit quantization, 5 dB SNR, five turbo
 iterations, and the fixed evaluation seed in the scripts.
 
 ## Data

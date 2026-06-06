@@ -151,6 +151,10 @@ The B=4 evaluation showed the same checkpoint generalizes across the
 quantization axis: ICL-T beats both baselines and has positive feedback gain at
 both B=2 and B=4.
 
+Current milestone is `core_claim_plus`: the implemented Turbo-ICL method
+supports the core claim in the scaled low-resolution setting and on one
+additional quantization setting.
+
 ## Deviations from Paper
 
 - The paper evaluates `Nt = Nr = 4`; this scaled reproduction starts with

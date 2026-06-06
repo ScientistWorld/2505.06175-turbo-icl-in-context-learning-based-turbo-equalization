@@ -180,7 +180,18 @@ def evaluate_method(args: argparse.Namespace) -> None:
         if (f + 1) % 10 == 0:
             print(f"evaluated {f + 1}/{cfg.frames} frames", flush=True)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    np.savez(args.output, method="icl_t", decoded=decoded, truth=truth, param_count=np.array([ckpt.get("param_count", parameter_count(model))]))
+    np.savez(
+        args.output,
+        method="icl_t",
+        decoded=decoded,
+        truth=truth,
+        param_count=np.array([ckpt.get("param_count", parameter_count(model))]),
+        seed=np.array([cfg.seed]),
+        nt=np.array([cfg.nt]),
+        info_bits=np.array([cfg.info_bits]),
+        quant_bits=np.array([cfg.quant_bits]),
+        snr_db=np.array([cfg.snr_db]),
+    )
 
 
 def main() -> None:
