@@ -168,6 +168,12 @@ The CPU container validation job `2a2d7d41-5c5` reran
 `scripts/evaluate.sh` and `python validate.py --compare`; both completed
 successfully. This restores the trusted milestone to `core_claim_plus`.
 
+The split-scoring audit job `4aa03e89-d1e` then scored the existing final
+artifacts on visible train and held-out test slices. It did not change the
+method milestone: the underlying full-score evidence still supports
+`core_claim_plus`, while the split files provide the anti-shortcut train/test
+baseline for future improve-mode agents.
+
 ## Deviations from Paper
 
 - The paper evaluates `Nt = Nr = 4`; this scaled reproduction starts with

@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Permuted complementary frame split; 24 train metrics, 24 test metrics; proposed final-BER gaps are -0.00891 for B=2 and +0.00018 for B=4; no null, saturated, or paper-agreement metrics."
