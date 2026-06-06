@@ -21,6 +21,18 @@ fi
 if [ -n "${TRAIN_QUANT_BITS:-}" ]; then
   TRAIN_EXTRA+=(--train-quant-bits "$TRAIN_QUANT_BITS")
 fi
+if [ -n "${TRAIN_SNR_MIN_DB:-}" ]; then
+  TRAIN_EXTRA+=(--train-snr-min-db "$TRAIN_SNR_MIN_DB")
+fi
+if [ -n "${TRAIN_SNR_MAX_DB:-}" ]; then
+  TRAIN_EXTRA+=(--train-snr-max-db "$TRAIN_SNR_MAX_DB")
+fi
+if [ -n "${TRAIN_QUANT_MIN_BITS:-}" ]; then
+  TRAIN_EXTRA+=(--train-quant-min-bits "$TRAIN_QUANT_MIN_BITS")
+fi
+if [ -n "${TRAIN_QUANT_MAX_BITS:-}" ]; then
+  TRAIN_EXTRA+=(--train-quant-max-bits "$TRAIN_QUANT_MAX_BITS")
+fi
 
 python method/turbo_icl.py train \
   --checkpoint "$CHECKPOINT" \
@@ -40,8 +52,12 @@ python method/turbo_icl.py evaluate \
   --checkpoint "$CHECKPOINT" \
   --output "$OUTPUT" \
   --frames "$FRAMES" \
+  --code "${CODE:-repetition}" \
   --info-bits "${INFO_BITS:-64}" \
   --repetition "${REPETITION:-3}" \
+  --ldpc-parity-bits "${LDPC_PARITY_BITS:-64}" \
+  --ldpc-col-weight "${LDPC_COL_WEIGHT:-3}" \
+  --ldpc-bp-iters "${LDPC_BP_ITERS:-20}" \
   --pilot-len "${PILOT_LEN:-16}" \
   --snr-db "${SNR_DB:-5}" \
   --quant-bits "${QUANT_BITS:-4}" \

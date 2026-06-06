@@ -10,7 +10,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from data.comm import (  # noqa: E402
     SimConfig,
     constellation,
-    decode_repetition,
+    decode_code,
     deinterleave,
     generate_frame,
     interleave,
@@ -63,8 +63,12 @@ def run(args: argparse.Namespace) -> None:
         nt=args.nt,
         nr=args.nr,
         modulation=args.modulation,
+        code=args.code,
         info_bits=args.info_bits,
         repetition=args.repetition,
+        ldpc_parity_bits=args.ldpc_parity_bits,
+        ldpc_col_weight=args.ldpc_col_weight,
+        ldpc_bp_iters=args.ldpc_bp_iters,
         pilot_len=args.pilot_len,
         snr_db=args.snr_db,
         quant_bits=args.quant_bits,
@@ -85,7 +89,7 @@ def run(args: argparse.Namespace) -> None:
             post_llr = pmf_to_llr(pmf, cfg.modulation)
             ext_llr = np.clip(post_llr - prior_llr, -12, 12)
             deint = deinterleave(ext_llr, frame["perms"])
-            info_hat, dec_ext = decode_repetition(deint, cfg.repetition)
+            info_hat, dec_ext = decode_code(deint, cfg)
             decoded[it, f] = info_hat
             feedback = np.clip(args.decoder_damping * dec_ext, -args.decoder_clip, args.decoder_clip)
             prior_llr = interleave(feedback, frame["perms"])
@@ -104,6 +108,7 @@ def run(args: argparse.Namespace) -> None:
         info_bits=np.array([cfg.info_bits]),
         quant_bits=np.array([cfg.quant_bits]),
         snr_db=np.array([cfg.snr_db]),
+        code=np.array([cfg.code]),
     )
 
 
@@ -114,8 +119,12 @@ def main() -> None:
     p.add_argument("--nt", type=int, default=2)
     p.add_argument("--nr", type=int, default=2)
     p.add_argument("--modulation", type=int, default=4)
+    p.add_argument("--code", choices=["repetition", "ldpc"], default="repetition")
     p.add_argument("--info-bits", type=int, default=64)
     p.add_argument("--repetition", type=int, default=3)
+    p.add_argument("--ldpc-parity-bits", type=int, default=64)
+    p.add_argument("--ldpc-col-weight", type=int, default=3)
+    p.add_argument("--ldpc-bp-iters", type=int, default=20)
     p.add_argument("--pilot-len", type=int, default=16)
     p.add_argument("--snr-db", type=float, default=5.0)
     p.add_argument("--quant-bits", type=int, default=4)

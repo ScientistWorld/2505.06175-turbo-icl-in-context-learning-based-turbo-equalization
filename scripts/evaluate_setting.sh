@@ -21,6 +21,10 @@ NR="${NR:-2}"
 MODULATION="${MODULATION:-4}"
 INFO_BITS="${INFO_BITS:-64}"
 REPETITION="${REPETITION:-3}"
+CODE="${CODE:-repetition}"
+LDPC_PARITY_BITS="${LDPC_PARITY_BITS:-64}"
+LDPC_COL_WEIGHT="${LDPC_COL_WEIGHT:-3}"
+LDPC_BP_ITERS="${LDPC_BP_ITERS:-20}"
 
 mkdir -p "$OUTDIR"
 
@@ -35,8 +39,12 @@ DECODER_CLIP="$DECODER_CLIP" \
 NT="$NT" \
 NR="$NR" \
 MODULATION="$MODULATION" \
+CODE="$CODE" \
 INFO_BITS="$INFO_BITS" \
 REPETITION="$REPETITION" \
+LDPC_PARITY_BITS="$LDPC_PARITY_BITS" \
+LDPC_COL_WEIGHT="$LDPC_COL_WEIGHT" \
+LDPC_BP_ITERS="$LDPC_BP_ITERS" \
 SKIP_EVALUATE=1 \
 bash scripts/baseline.sh lmmse_pic_ls
 
@@ -51,8 +59,12 @@ DECODER_CLIP="$DECODER_CLIP" \
 NT="$NT" \
 NR="$NR" \
 MODULATION="$MODULATION" \
+CODE="$CODE" \
 INFO_BITS="$INFO_BITS" \
 REPETITION="$REPETITION" \
+LDPC_PARITY_BITS="$LDPC_PARITY_BITS" \
+LDPC_COL_WEIGHT="$LDPC_COL_WEIGHT" \
+LDPC_BP_ITERS="$LDPC_BP_ITERS" \
 SKIP_EVALUATE=1 \
 bash scripts/baseline.sh blmmse_pic_perfect_csi
 
@@ -60,8 +72,12 @@ python method/turbo_icl.py evaluate \
   --checkpoint "$CHECKPOINT" \
   --output "$OUTDIR/icl_t_outputs.npz" \
   --frames "$FRAMES" \
+  --code "$CODE" \
   --info-bits "$INFO_BITS" \
   --repetition "$REPETITION" \
+  --ldpc-parity-bits "$LDPC_PARITY_BITS" \
+  --ldpc-col-weight "$LDPC_COL_WEIGHT" \
+  --ldpc-bp-iters "$LDPC_BP_ITERS" \
   --pilot-len "$PILOT_LEN" \
   --snr-db "$SNR_DB" \
   --quant-bits "$QUANT_BITS" \

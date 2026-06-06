@@ -32,8 +32,12 @@ python baseline/lmmse_pic.py \
   --nt "${NT:-2}" \
   --nr "${NR:-2}" \
   --modulation "${MODULATION:-4}" \
+  --code "${CODE:-repetition}" \
   --info-bits "${INFO_BITS:-64}" \
   --repetition "${REPETITION:-3}" \
+  --ldpc-parity-bits "${LDPC_PARITY_BITS:-64}" \
+  --ldpc-col-weight "${LDPC_COL_WEIGHT:-3}" \
+  --ldpc-bp-iters "${LDPC_BP_ITERS:-20}" \
   --pilot-len "${PILOT_LEN:-16}" \
   --snr-db "${SNR_DB:-5}" \
   --quant-bits "${QUANT_BITS:-4}" \

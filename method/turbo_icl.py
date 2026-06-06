@@ -13,7 +13,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from data.comm import (  # noqa: E402
     SimConfig,
     constellation,
-    decode_repetition,
+    decode_code,
     deinterleave,
     generate_frame,
     interleave,
@@ -43,6 +43,10 @@ def sample_training_batch(
     rng: np.random.Generator,
     train_snr_db: float | None = None,
     train_quant_bits: int | None = None,
+    train_snr_min_db: float = 0.0,
+    train_snr_max_db: float = 12.0,
+    train_quant_min_bits: int = 2,
+    train_quant_max_bits: int = 6,
 ):
     const, _ = constellation(cfg.modulation)
     tokens = np.zeros((batch, 2 * train_pairs, 2 * cfg.nr + cfg.nt * cfg.modulation), dtype=np.float32)
@@ -50,10 +54,16 @@ def sample_training_batch(
     labels = np.zeros((batch, train_pairs, cfg.nt), dtype=np.int64)
     for b in range(batch):
         h = (rng.normal(size=(cfg.nr, cfg.nt)) + 1j * rng.normal(size=(cfg.nr, cfg.nt))) / np.sqrt(2.0)
-        snr_db = rng.uniform(0.0, 12.0) if train_snr_db is None else train_snr_db
+        snr_db = rng.uniform(train_snr_min_db, train_snr_max_db) if train_snr_db is None else train_snr_db
         sigma2 = 10.0 ** (-snr_db / 10.0)
         noise_scale = np.sqrt(sigma2 / 2.0)
-        qbits = int(rng.integers(2, 7)) if train_quant_bits is None else train_quant_bits
+        if train_quant_min_bits > train_quant_max_bits:
+            raise ValueError("train_quant_min_bits must be <= train_quant_max_bits")
+        qbits = (
+            int(rng.integers(train_quant_min_bits, train_quant_max_bits + 1))
+            if train_quant_bits is None
+            else train_quant_bits
+        )
         for j in range(train_pairs):
             prior = rng.dirichlet(np.ones(cfg.modulation), size=cfg.nt)
             idx = np.array([rng.choice(cfg.modulation, p=prior[n]) for n in range(cfg.nt)])
@@ -89,6 +99,10 @@ def train(args: argparse.Namespace) -> None:
             rng,
             train_snr_db=args.train_snr_db,
             train_quant_bits=args.train_quant_bits,
+            train_snr_min_db=args.train_snr_min_db,
+            train_snr_max_db=args.train_snr_max_db,
+            train_quant_min_bits=args.train_quant_min_bits,
+            train_quant_max_bits=args.train_quant_max_bits,
         )
         tokens = tokens.to(device)
         token_types = token_types.to(device)
@@ -139,8 +153,12 @@ def evaluate_method(args: argparse.Namespace) -> None:
         nt=train_args["nt"],
         nr=train_args["nr"],
         modulation=train_args["modulation"],
+        code=args.code,
         info_bits=args.info_bits,
         repetition=args.repetition,
+        ldpc_parity_bits=args.ldpc_parity_bits,
+        ldpc_col_weight=args.ldpc_col_weight,
+        ldpc_bp_iters=args.ldpc_bp_iters,
         pilot_len=args.pilot_len,
         snr_db=args.snr_db,
         quant_bits=args.quant_bits,
@@ -173,7 +191,7 @@ def evaluate_method(args: argparse.Namespace) -> None:
             post_llr = pmf_to_llr(pmf, cfg.modulation)
             ext_llr = np.clip(post_llr - prior_llr, -12, 12)
             deint = deinterleave(ext_llr, frame["perms"])
-            info_hat, dec_ext = decode_repetition(deint, cfg.repetition)
+            info_hat, dec_ext = decode_code(deint, cfg)
             decoded[it, f] = info_hat
             feedback = np.clip(args.decoder_damping * dec_ext, -args.decoder_clip, args.decoder_clip)
             prior_llr = interleave(feedback, frame["perms"])
@@ -191,6 +209,7 @@ def evaluate_method(args: argparse.Namespace) -> None:
         info_bits=np.array([cfg.info_bits]),
         quant_bits=np.array([cfg.quant_bits]),
         snr_db=np.array([cfg.snr_db]),
+        code=np.array([cfg.code]),
     )
 
 
@@ -212,6 +231,10 @@ def main() -> None:
     tr.add_argument("--max-len", type=int, default=128)
     tr.add_argument("--train-snr-db", type=float, default=None)
     tr.add_argument("--train-quant-bits", type=int, default=None)
+    tr.add_argument("--train-snr-min-db", type=float, default=0.0)
+    tr.add_argument("--train-snr-max-db", type=float, default=12.0)
+    tr.add_argument("--train-quant-min-bits", type=int, default=2)
+    tr.add_argument("--train-quant-max-bits", type=int, default=6)
     tr.add_argument("--lr", type=float, default=3e-4)
     tr.add_argument("--seed", type=int, default=7)
     tr.add_argument("--log-every", type=int, default=100)
@@ -220,8 +243,12 @@ def main() -> None:
     ev.add_argument("--checkpoint", default="checkpoints/icl_t.pt")
     ev.add_argument("--output", default="checkpoints/icl_t_outputs.npz")
     ev.add_argument("--frames", type=int, default=128)
+    ev.add_argument("--code", choices=["repetition", "ldpc"], default="repetition")
     ev.add_argument("--info-bits", type=int, default=64)
     ev.add_argument("--repetition", type=int, default=3)
+    ev.add_argument("--ldpc-parity-bits", type=int, default=64)
+    ev.add_argument("--ldpc-col-weight", type=int, default=3)
+    ev.add_argument("--ldpc-bp-iters", type=int, default=20)
     ev.add_argument("--pilot-len", type=int, default=16)
     ev.add_argument("--snr-db", type=float, default=5.0)
     ev.add_argument("--quant-bits", type=int, default=4)

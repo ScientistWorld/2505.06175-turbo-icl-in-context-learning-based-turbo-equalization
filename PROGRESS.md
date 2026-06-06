@@ -122,7 +122,7 @@ setting.
 ## Remaining
 
 - Scale toward the paper's full `Nt = Nr = 4` and 16-QAM settings.
-- Replace the repetition-code substitute with a closer LDPC implementation.
+- Run and score the newly added scaled LDPC/BP implementation.
 - Add ICL-S/SSM coverage and more paper table/figure settings.
 
 ## Issues
@@ -152,11 +152,16 @@ checkpoint for a second quantization setting rather than retraining.
 
 The B=4 evaluation showed the same checkpoint generalizes across the
 quantization axis: ICL-T beats both baselines and has positive feedback gain at
-both B=2 and B=4.
+both B=2 and B=4. This remains useful scaled evidence, but the repetition-code
+decoder is too different from the paper's LDPC/BP decoder to use as final
+paper-core evidence.
 
-Current milestone is `core_claim_plus`: the implemented Turbo-ICL method
-supports the core claim in the scaled low-resolution setting and on one
-additional quantization setting.
+Current trusted milestone is demoted back to `method_runs` pending an LDPC/BP
+run. On 2026-06-06, a scaled systematic LDPC code and flooding BP decoder were
+added to `data/comm.py`, and both ICL-T and LMMSE-PIC baselines were wired to
+the same generic decoder interface. The next job writes candidate LDPC scores
+to `scoring/scores_ldpc_candidate.json` without overwriting the established
+QPSK/repetition `scores.json`.
 
 ## Continuation Audit
 
