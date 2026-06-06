@@ -1,4 +1,5 @@
 # Large files — do not commit (applies everywhere, including tmp/)
+core.*
 checkpoints/
 *.pt
 *.pth
@@ -80,6 +81,7 @@ shared/
 
 # Credentials — never commit
 .git-credentials
+.git-shims/
 .env
 .envrc
 .claude/

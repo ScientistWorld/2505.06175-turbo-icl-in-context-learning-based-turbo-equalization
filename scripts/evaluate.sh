@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+mapfile -t OUTPUTS < <(find checkpoints -maxdepth 1 -name '*_outputs.npz' -type f | sort)
+if [ "${#OUTPUTS[@]}" -eq 0 ]; then
+  echo "No output artifacts found in checkpoints/*_outputs.npz" >&2
+  exit 1
+fi
+
+python eval/evaluate_outputs.py --outputs "${OUTPUTS[@]}" --scores scoring/scores.json

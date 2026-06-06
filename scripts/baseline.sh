@@ -17,4 +17,22 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-lmmse_pic_ls}"
+FRAMES="${FRAMES:-128}"
+OUTPUT="checkpoints/${NAME}_outputs.npz"
+
+EXTRA=()
+if [ "$NAME" = "blmmse_pic_perfect_csi" ]; then
+  EXTRA+=(--perfect-csi)
+fi
+
+python baseline/lmmse_pic.py \
+  --output "$OUTPUT" \
+  --frames "$FRAMES" \
+  --pilot-len "${PILOT_LEN:-16}" \
+  --snr-db "${SNR_DB:-5}" \
+  --quant-bits "${QUANT_BITS:-4}" \
+  --turbo-iters "${TURBO_ITERS:-5}" \
+  "${EXTRA[@]}"
+
+bash scripts/evaluate.sh

@@ -13,8 +13,11 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+export FRAMES="${FRAMES:-128}"
+export STEPS="${STEPS:-1200}"
+export BATCH_SIZE="${BATCH_SIZE:-96}"
+export TRAIN_PAIRS="${TRAIN_PAIRS:-20}"
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/baseline.sh lmmse_pic_ls
+bash scripts/baseline.sh blmmse_pic_perfect_csi
+bash scripts/method.sh

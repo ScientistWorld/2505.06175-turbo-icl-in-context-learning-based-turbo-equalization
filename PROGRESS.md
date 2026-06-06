@@ -2,36 +2,41 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis completed from the markdown.
+- Implemented procedural MIMO/QPSK data generation with Rayleigh fading, AWGN,
+  clipping and uniform quantization.
+- Implemented the Turbo-ICL computational path at reduced scale: Dirichlet
+  prior training prompts, causal Transformer processing, per-antenna posterior
+  PMF heads, PMF-to-LLR conversion, and iterative decoder feedback.
+- Implemented LMMSE-PIC baselines with pilot LS channel estimation and optional
+  perfect CSI.
+- Implemented artifact-based evaluation that does not import `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The first submitted job will train the scaled
+ICL-T model, run both baselines, and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the compute job and inspect BER values.
+- If the learned method does not beat the linear baseline or does not improve
+  across turbo iterations, adjust training scale/hyperparameters and resubmit.
+- Optionally add 16-QAM and SSM/Mamba coverage after the core claim is stable.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+No official code release or pretrained checkpoints were found. The paper uses
+synthetic data, so no dataset download is required.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates `Nt = Nr = 4`; this scaled reproduction starts with
+  `Nt = Nr = 2` to fit a first single-GPU job.
+- The paper uses 5G NR LDPC; this reproduction starts with a small repetition
+  code and exact soft extrinsic decoding. The turbo equalizer/decoder exchange
+  remains the same type of computation, but this is a scale and code-family
+  substitution that must be considered when interpreting scores.
+- The paper's default ICL-T has 4 layers, dimension 256, and 16.07M parameters;
+  this reproduction starts with a smaller causal Transformer so training can
+  complete within the available budget.

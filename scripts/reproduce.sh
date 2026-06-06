@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+FRAMES="${FRAMES:-128}" bash scripts/baseline.sh lmmse_pic_ls
+FRAMES="${FRAMES:-128}" bash scripts/baseline.sh blmmse_pic_perfect_csi
+FRAMES="${FRAMES:-128}" bash scripts/method.sh

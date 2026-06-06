@@ -6,12 +6,19 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a receiver recover coded MIMO data streams when the channel is unknown,
+the receiver front end is quantized, and the equalizer must exchange soft
+information with an error-correcting decoder?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Reliable soft equalization is necessary for coded wireless systems, but
+traditional receivers depend on accurate channel estimates and linear-Gaussian
+assumptions that can break under coarse quantization and hardware distortion.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should produce calibrated symbol or bit probabilities,
+support iterative decoder feedback, maintain low post-decoding BER on held-out
+Rayleigh fading channels, and avoid relying on explicit test-channel state
+information unless the baseline condition grants it.
