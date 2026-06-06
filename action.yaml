@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim_plus
-notes: "Reproduced the Turbo-ICL core claim on two scaled QPSK quantization settings (B=2 and B=4) with artifact-derived scores, baselines, constraint metrics, and reusable scripts."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
