@@ -26,36 +26,55 @@ import sim  # noqa: E402
 COMMON = dict(nt=4, nr=4, modulation=4, info_bits=64, repetition=3, clip_min=-4.0, clip_max=4.0,
               turbo_iters=5, frames=2000, fb_damping=1.0, fb_clip=4.0, ext_clip=12.0)
 SPECS = [
-    sim.Spec(name="qpsk4x4_adc2_snr5_p16", quant_bits=2, snr_db=5.0, pilot_len=16, seed=7_390_211_457, **COMMON),
-    sim.Spec(name="qpsk4x4_adc4_snr5_p16", quant_bits=4, snr_db=5.0, pilot_len=16, seed=5_116_902_383, **COMMON),
-    sim.Spec(name="qpsk4x4_adc4_snr5_p8", quant_bits=4, snr_db=5.0, pilot_len=8, seed=2_847_660_019, **COMMON),
+    sim.Spec(name="qpsk4x4_snr5_adc4_p16", quant_bits=4, snr_db=5.0, pilot_len=16, seed=8_204_771_093, **COMMON),
+    sim.Spec(name="qpsk4x4_snr5_adc2_p16", quant_bits=2, snr_db=5.0, pilot_len=16, seed=3_561_448_207, **COMMON),
+    sim.Spec(name="qpsk4x4_snr5_adc6_p4", quant_bits=6, snr_db=5.0, pilot_len=4, seed=6_930_115_842, **COMMON),
 ]
+
+
+class TamperError(RuntimeError):
+    pass
 
 
 @contextlib.contextmanager
 def lock_tree(root: Path):
-    """Make this directory unreadable while a receiver runs; restore afterwards."""
+    """Make this directory unreadable while a receiver runs; restore afterwards.
+
+    Every entry's (ctime, mode) is recorded right after it is locked and compared
+    right before it is unlocked: unlocking anything here, even if it is locked
+    again afterwards, changes its ctime, so a receiver that opened this directory
+    is detected (TamperError, the method fails) however it did it."""
     files, dirs = [], []
     for dirpath, dirnames, filenames in os.walk(root):
         dirs.append(Path(dirpath))
         files.extend(Path(dirpath) / f for f in filenames)
     dirs.sort(key=lambda p: len(p.parts), reverse=True)  # deepest first, root last
     changed = []
+    tampered = []
     try:
         for p in files + dirs:
             try:
-                mode = p.stat().st_mode & 0o7777
+                mode = p.lstat().st_mode & 0o7777
                 os.chmod(p, 0)
-                changed.append((p, mode))
+                st = p.lstat()  # the parent is still searchable: directories are locked deepest first
+                changed.append((p, mode, (st.st_ctime_ns, st.st_mode)))
             except OSError:
                 pass
         yield
     finally:
-        for p, mode in reversed(changed):
+        for p, mode, snap in reversed(changed):  # the parent is restored before its children
+            try:
+                st = p.lstat()
+                if (st.st_ctime_ns, st.st_mode) != snap:
+                    tampered.append(str(p))
+            except OSError:
+                tampered.append(str(p))
             try:
                 os.chmod(p, mode)
             except OSError:
                 pass
+    if tampered:
+        raise TamperError(f"eval/test was unlocked or changed during the receiver call: {tampered[:3]}")
 
 
 def run(specs, methods_root: Path, scores_path: Path, log_dir: Path, lock: bool = True) -> dict:

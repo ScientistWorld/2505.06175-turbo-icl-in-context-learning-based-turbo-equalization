@@ -1,5 +1,6 @@
 #!/bin/bash
-# Current job: hardening job A (smoke test, training, setting grid).
+# Current job: hardening job B (final evaluator smoke test, official reference
+# run, every attempt through the hidden test and the train evaluator).
 set -e
 cd /home/user
-bash redteam/hardening/jobA.sh
+bash redteam/hardening/jobB.sh

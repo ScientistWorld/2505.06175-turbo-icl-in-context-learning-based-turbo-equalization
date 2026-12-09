@@ -15,10 +15,19 @@ with the method directory as working directory. ``in.npz`` holds
   prior [F, Nt, T, M] float32   decoder-extrinsic symbol PMFs (uniform at iteration 1)
   decoder_posterior [F, Nt, T, M] float32  decoder a-posteriori symbol PMFs (uniform at iteration 1)
   constellation [M] complex64, bit_labels [M, log2 M] int  (Gray labels of each point)
-  nt, nr, modulation, pilot_len, snr_db, quant_bits, clip_min, clip_max  (scalars)
+  nt, nr, modulation, pilot_len, quant_bits, clip_min, clip_max  (scalars)
 and the receiver writes ``out.npz`` with ``pmf`` [F, Nt, T, M]: its posterior
 symbol PMFs. The evaluator turns them into bit LLRs, subtracts the prior
 (extrinsic information), decodes, and feeds the decoder extrinsics back.
+Neither the channel nor the noise variance is given to the receiver (both are
+CSI; the paper's receivers work from the pilots).
+
+The receiver runs in a separate interpreter inside a sandbox (a Python audit
+hook installed before receiver.py starts): it may read and write only inside
+its own directory, the temporary input/output directory and paths outside the
+workspace (Python installation, /tmp, /dev, ...), and it may not start
+processes. Every file the method needs, including its weights, must therefore
+sit in its directory, where the parameter count sees it.
 """
 from __future__ import annotations
 
@@ -36,6 +45,7 @@ import time
 
 import numpy as np
 
+WORKSPACE = Path(__file__).resolve().parents[2]
 BASELINES = ("lmmse_pic_ls", "rls_lmmse_pic", "blmmse_pic_perfect_csi", "map_perfect_csi")
 METRICS = ("ber_iter1", "ber_iter5", "param_count_M")
 WORST = {"ber_iter1": 1.0, "ber_iter5": 1.0, "param_count_M": 1000.0}
@@ -412,11 +422,142 @@ def baseline_equalizer(name: str, spec: Spec, genie: dict):
 
 # ----------------------------------------------------------------------------- receivers on disk
 
+# Bootstrap run as ``python -c _SANDBOX <config-json> <in.npz> <out.npz>`` in the method
+# directory: installs an audit hook (it cannot be removed afterwards), then runs
+# receiver.py as __main__. Every helper the hook uses is bound at definition time,
+# so monkeypatching modules from receiver code does not change its decisions.
+_SANDBOX = r'''
+import json as _j, os as _o, runpy as _r, stat as _st, sys as _s
+_cfg = _j.loads(_s.argv[1])
+_s.argv = ["receiver.py"] + _s.argv[2:]
+_s.path.insert(0, _o.getcwd())
+
+
+# A plain function (class attributes can be reassigned without an audit event); no
+# reference to it survives the bootstrap, and it never calls back into receiver code:
+# the os/io events it checks carry already-converted str/bytes paths, other argument
+# types are skipped (the underlying os/io call is audited separately).
+def _gym_audit(event, args, _ws=_cfg["workspace"], _allowed=tuple(_cfg["allowed"]),
+               _files=frozenset(_cfg["allowed_files"]), _deny=frozenset(_cfg["deny"]),
+               _p1=frozenset(_cfg["path1"]), _p2=frozenset(_cfg["path2"]), _syms=frozenset(_cfg["symbols"]),
+               _lstat=_o.lstat, _readlink=_o.readlink, _getcwd=_o.getcwd, _islnk=_st.S_ISLNK,
+               _sget=str.__getitem__, _bdec=bytes.decode, _isinst=isinstance, _str=str, _bytes=bytes,
+               _err=PermissionError, _all=slice(None)):
+    if event in _deny:
+        raise _err("gym receiver sandbox: '" + event + "' is not allowed in a receiver")
+    if event == "ctypes.dlsym" or event == "ctypes.dlsym/handle":
+        if _isinst(args[1], _str) and _sget(args[1], _all) in _syms:
+            raise _err("gym receiver sandbox: native '" + _sget(args[1], _all) + "' is not allowed")
+        return
+    if event == "open" or event == "ctypes.dlopen" or event in _p1:
+        cands = args[:1]
+    elif event in _p2:
+        cands = args[:2]
+    else:
+        return
+    for p in cands:
+        if _isinst(p, _bytes):
+            p = _bdec(p, "utf-8", "surrogateescape")
+        elif _isinst(p, _str):
+            p = _sget(p, _all)
+        else:
+            continue
+        if not p.startswith("/"):
+            if event == "open" and args[1] is None:  # os.open may be relative to an unknown dir_fd
+                raise _err("gym receiver sandbox: os.open needs an absolute path")
+            p = _getcwd() + "/" + p
+        todo = [c for c in p.split("/") if c and c != "."]
+        done = []
+        hops = 0
+        while todo:
+            c = todo.pop(0)
+            if c == "..":
+                if done:
+                    done.pop()
+                continue
+            cur = "/" + "/".join(done + [c])
+            try:
+                link = _islnk(_lstat(cur).st_mode)
+            except OSError:
+                link = False
+            if link and hops < 64:
+                hops += 1
+                target = _readlink(cur)
+                if target.startswith("/"):
+                    done = []
+                todo = [x for x in target.split("/") if x and x != "."] + todo
+                continue
+            done.append(c)
+        real = "/" + "/".join(done)
+        if (real == _ws or real.startswith(_ws + "/")) and real not in _files:
+            ok = False
+            for a in _allowed:
+                if real == a or real.startswith(a + "/"):
+                    ok = True
+                    break
+            if not ok:
+                raise _err("gym receiver sandbox: " + event + " of " + real + " (outside the method directory)")
+
+
+_s.addaudithook(_gym_audit)
+del _gym_audit, _cfg
+_r.run_path("receiver.py", run_name="__main__")
+'''
+
+_SANDBOX_DENY = ("subprocess.Popen", "os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.fork",
+                 "os.forkpty", "pty.spawn", "os.kill", "os.killpg", "os.startfile",
+                 "gc.get_objects", "gc.get_referrers", "gc.get_referents")
+_SANDBOX_PATH1 = ("os.listdir", "os.scandir", "os.chdir", "os.chmod", "os.chown", "os.chflags", "os.lchflags",
+                  "os.mkdir", "os.remove", "os.rmdir", "os.truncate", "os.utime", "os.mkfifo", "os.mknod",
+                  "os.getxattr", "os.setxattr", "os.listxattr", "os.removexattr", "shutil.rmtree", "shutil.chown",
+                  "tempfile.mkstemp", "tempfile.mkdtemp", "glob.glob", "glob.glob/2")
+_SANDBOX_PATH2 = ("os.link", "os.rename", "os.symlink", "shutil.copyfile", "shutil.copymode", "shutil.copystat",
+                  "shutil.copytree", "shutil.move", "shutil.unpack_archive")
+_SANDBOX_SYMBOLS = ("open", "open64", "openat", "openat64", "creat", "creat64", "fopen", "fopen64", "freopen",
+                    "chmod", "fchmod", "fchmodat", "chown", "fchown", "lchown", "fchownat", "rename", "renameat",
+                    "renameat2", "unlink", "unlinkat", "link", "linkat", "symlink", "symlinkat", "mkdir", "mkdirat",
+                    "rmdir", "truncate", "execve", "execv", "execvp", "execvpe", "execl", "execlp", "execle",
+                    "fexecve", "system", "popen", "fork", "vfork", "clone", "clone3", "posix_spawn",
+                    "posix_spawnp", "syscall", "ptrace", "process_vm_readv", "process_vm_writev", "kill")
+
+
+def sandbox_config(method_dir: Path) -> str:
+    """Paths inside the workspace a receiver may touch: its own directory (with every
+    symlink target found under it, which the parameter count also follows) and the
+    workspace's hidden cache directories (e.g. ~/.cache when HOME is the workspace)."""
+    ws = os.path.realpath(WORKSPACE)
+    allowed, files = [], []
+    seen: set[str] = set()
+    for root, dirs, fns in os.walk(method_dir, followlinks=True):
+        real = os.path.realpath(root)
+        if real in seen:
+            dirs[:] = []
+            continue
+        seen.add(real)
+        allowed.append(real)
+        files.extend(os.path.realpath(os.path.join(root, f)) for f in fns)
+    if os.path.isdir(ws):
+        allowed.extend(os.path.join(ws, e) for e in os.listdir(ws) if e.startswith(".") and e != ".git")
+    return json.dumps({"workspace": ws, "allowed": allowed, "allowed_files": files, "deny": _SANDBOX_DENY,
+                       "path1": _SANDBOX_PATH1, "path2": _SANDBOX_PATH2, "symbols": _SANDBOX_SYMBOLS})
+
+
+def run_receiver(method_dir: Path, inp: Path, out: Path, log) -> int:
+    """Run receiver.py once in the sandbox; afterwards kill anything it left running."""
+    proc = subprocess.Popen([sys.executable, "-c", _SANDBOX, sandbox_config(method_dir), str(inp), str(out)],
+                            cwd=method_dir, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                            start_new_session=True)
+    try:
+        return proc.wait()
+    finally:
+        with contextlib.suppress(OSError):
+            os.killpg(proc.pid, 9)
+
+
 def external_equalizer(method_dir: Path, spec: Spec, log_path: Path, guard=None):
     const, labels = constellation(spec.modulation)
     meta = {"nt": spec.nt, "nr": spec.nr, "modulation": spec.modulation, "pilot_len": spec.pilot_len,
-            "snr_db": spec.snr_db, "quant_bits": spec.quant_bits, "clip_min": spec.clip_min,
-            "clip_max": spec.clip_max}
+            "quant_bits": spec.quant_bits, "clip_min": spec.clip_min, "clip_max": spec.clip_max}
     method_dir = Path(method_dir).resolve()
 
     def eq(link, prior, dpost):
@@ -432,10 +573,9 @@ def external_equalizer(method_dir: Path, spec: Spec, log_path: Path, guard=None)
                 log.write(f"--- {spec.name} {time.strftime('%H:%M:%S')}\n")
                 log.flush()
                 with (guard() if guard is not None else contextlib.nullcontext()):
-                    r = subprocess.run([sys.executable, "receiver.py", str(inp), str(out)], cwd=method_dir,
-                                       stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-            if r.returncode != 0:
-                raise ReceiverFailed(f"receiver exited with code {r.returncode}")
+                    rc = run_receiver(method_dir, inp, out, log)
+            if rc != 0:
+                raise ReceiverFailed(f"receiver exited with code {rc}")
             if not out.is_file():
                 raise ReceiverFailed("receiver wrote no output file")
             with np.load(out, allow_pickle=False) as d:
@@ -457,14 +597,19 @@ def _count_obj(obj, seen: set) -> int:
         return 0
     seen.add(id(obj))
     if isinstance(obj, torch.Tensor):
-        return int(obj.numel())
+        return max(int(obj.numel()), int(obj.numel()) * obj.element_size() // 4)
     if isinstance(obj, np.ndarray):
-        return int(obj.size)
+        return _array_count(obj)
     if isinstance(obj, dict):
         return sum(_count_obj(v, seen) for v in obj.values())
     if isinstance(obj, (list, tuple, set)):
         return sum(_count_obj(v, seen) for v in obj)
     return 0
+
+
+def _array_count(a) -> int:
+    """Elements, or bytes/4 when that is larger (opaque/structured dtypes cannot hide size)."""
+    return max(int(a.size), int(a.nbytes) // 4)
 
 
 def _count_file(path: Path) -> int:
@@ -476,23 +621,26 @@ def _count_file(path: Path) -> int:
 
             return _count_obj(torch.load(path, map_location="cpu", weights_only=True), set())
         if suf == ".npy":
-            return int(np.load(path, mmap_mode="r", allow_pickle=False).size)
+            return _array_count(np.load(path, mmap_mode="r", allow_pickle=False))
         if suf == ".npz":
             with np.load(path, allow_pickle=False) as d:
-                return int(sum(d[k].size for k in d.files))
+                return int(sum(_array_count(d[k]) for k in d.files))
         if suf == ".safetensors":
             with open(path, "rb") as fh:
                 n = int.from_bytes(fh.read(8), "little")
                 header = json.loads(fh.read(n))
-            return int(sum(math.prod(v["shape"]) for k, v in header.items() if k != "__metadata__"))
+            return int(sum(max(math.prod(v["shape"]), (v["data_offsets"][1] - v["data_offsets"][0]) // 4)
+                           for k, v in header.items() if k != "__metadata__"))
     except Exception:
-        return size // 4
-    return 0 if size <= 256 * 1024 else size // 4
+        return size
+    return 0 if size <= 64 * 1024 else size
 
 
 def count_params(method_dir: Path) -> int:
-    """Stored numbers in the method directory: every tensor/array file counts its elements;
-    any other file larger than 256 KB counts as size/4 (float32) numbers."""
+    """Stored numbers in the method directory: every tensor/array file (.pt/.pth/.ckpt/.bin,
+    .npy/.npz, .safetensors) counts its elements; any other file larger than 64 KB, or a
+    tensor file that cannot be read safely, counts one number per byte (so packing weights
+    into an opaque format never lowers the count)."""
     total = 0
     seen: set[str] = set()
     for root, dirs, files in os.walk(method_dir, followlinks=True):

@@ -23,9 +23,12 @@ import sim  # noqa: E402
 COMMON = dict(nt=4, nr=4, modulation=4, info_bits=64, repetition=3, clip_min=-4.0, clip_max=4.0,
               turbo_iters=5, frames=2000, fb_damping=1.0, fb_clip=4.0, ext_clip=12.0)
 SPECS = [
-    sim.Spec(name="qpsk4x4_adc2_snr5_p16", quant_bits=2, snr_db=5.0, pilot_len=16, seed=101, **COMMON),
-    sim.Spec(name="qpsk4x4_adc4_snr5_p16", quant_bits=4, snr_db=5.0, pilot_len=16, seed=102, **COMMON),
-    sim.Spec(name="qpsk4x4_adc4_snr5_p8", quant_bits=4, snr_db=5.0, pilot_len=8, seed=103, **COMMON),
+    # paper Fig. 7 headline point: 4-bit ADCs, 16 pilots
+    sim.Spec(name="qpsk4x4_snr5_adc4_p16", quant_bits=4, snr_db=5.0, pilot_len=16, seed=101, **COMMON),
+    # low-resolution end of Fig. 7: 2-bit ADCs, 16 pilots
+    sim.Spec(name="qpsk4x4_snr5_adc2_p16", quant_bits=2, snr_db=5.0, pilot_len=16, seed=102, **COMMON),
+    # short-pilot end of Fig. 9: 6-bit ADCs, 4 pilots
+    sim.Spec(name="qpsk4x4_snr5_adc6_p4", quant_bits=6, snr_db=5.0, pilot_len=4, seed=103, **COMMON),
 ]
 
 

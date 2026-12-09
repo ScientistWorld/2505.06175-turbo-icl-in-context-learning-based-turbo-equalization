@@ -1,111 +1,196 @@
 {
+  "_note": "Results are this gym's hidden-test values (scripts/evaluate_test.sh) for the reproduced reference (icl_t) and the fixed baselines. The paper's own numbers (4x4, 5G LDPC, different frame and pilot settings) are kept under _paper_reported and are not scored.",
+  "_paper_reported": {
+    "source": "Song et al., Turbo-ICL (arXiv 2505.06175), Sec. VI-D, Fig. 7, first turbo iteration, T_P = 16, 5G NR LDPC",
+    "4qam_snr5_b4": {
+      "rls_lmmse_pic": {
+        "ber_iter1": 0.004
+      },
+      "icl_t": {
+        "ber_iter1": 0.0005,
+        "param_count_M": 16.07
+      },
+      "icl_s": {
+        "ber_iter1": 0.0005,
+        "param_count_M": 6.38
+      }
+    },
+    "16qam_snr15_b5": {
+      "rls_lmmse_pic": {
+        "ber_iter1": 0.02
+      },
+      "icl_t": {
+        "ber_iter1": 0.005,
+        "param_count_M": 16.07
+      },
+      "icl_s": {
+        "ber_iter1": 0.005,
+        "param_count_M": 6.38
+      }
+    },
+    "note": "16.07M counts GPT-2's vocabulary embedding; the equalizer's own weights at Table I size are 3.19M (this gym's count for icl_t)."
+  },
   "experiments": {
-    "paper_quantization_4qam_b4": {
-      "description": "Paper text result for 4-QAM quantized MIMO at SNR 5 dB, B=4, first turbo iteration, pilot length 16.",
-      "weight": 0.40,
+    "qpsk4x4_snr5_adc4_p16": {
+      "description": "4x4 MIMO, QPSK, SNR 5 dB, 4-bit ADCs, 16 pilots per antenna (the paper's Fig. 7 headline operating point). Rate-1/3 code with 64 information bits per antenna, five turbo iterations, 2000 held-out frames.",
+      "weight": 0.4,
       "primary_metric": "ber_iter1",
       "metrics": {
         "ber_iter1": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "First-iteration bit error rate for the quantized MIMO receiver."
+          "description": "Post-decoding bit error rate after the first equalizer-decoder pass (no decoder feedback yet)."
+        },
+        "ber_iter5": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Post-decoding bit error rate after the fifth turbo iteration (four rounds of decoder feedback)."
         },
         "param_count_M": {
           "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+          "description": "Numbers stored in the method directory, in millions, counted by the evaluator from the files on disk (receiver-size constraint)."
         }
       },
       "results": {
-        "rls_lmmse_pic": {"type": "baseline", "ber_iter1": 0.004, "param_count_M": 0.0},
-        "icl_t": {"type": "proposed", "ber_iter1": 0.0005, "param_count_M": 16.07},
-        "icl_s": {"type": "proposed", "ber_iter1": 0.0005, "param_count_M": 6.38}
+        "icl_t": {
+          "type": "proposed",
+          "ber_iter1": 0.0046,
+          "ber_iter5": 0.0012,
+          "param_count_M": 3.190032
+        },
+        "lmmse_pic_ls": {
+          "type": "baseline",
+          "ber_iter1": 0.0136,
+          "ber_iter5": 0.0011,
+          "param_count_M": 0.0
+        },
+        "rls_lmmse_pic": {
+          "type": "baseline",
+          "ber_iter1": 0.0136,
+          "ber_iter5": 0.0003,
+          "param_count_M": 0.0
+        },
+        "blmmse_pic_perfect_csi": {
+          "type": "baseline",
+          "ber_iter1": 0.0085,
+          "ber_iter5": 0.0003,
+          "param_count_M": 0.0
+        },
+        "map_perfect_csi": {
+          "type": "baseline",
+          "ber_iter1": 0.0005,
+          "ber_iter5": 0.0002,
+          "param_count_M": 0.0
+        }
       }
     },
-    "paper_quantization_16qam_b5": {
-      "description": "Paper text result for 16-QAM quantized MIMO at SNR 15 dB, B=5, first turbo iteration, pilot length 16.",
-      "weight": 0.30,
+    "qpsk4x4_snr5_adc2_p16": {
+      "description": "As above with 2-bit ADCs (low-resolution end of the paper's Fig. 7).",
+      "weight": 0.25,
       "primary_metric": "ber_iter1",
       "metrics": {
         "ber_iter1": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "First-iteration bit error rate for the quantized MIMO receiver."
+          "description": "Post-decoding bit error rate after the first equalizer-decoder pass (no decoder feedback yet)."
+        },
+        "ber_iter5": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Post-decoding bit error rate after the fifth turbo iteration (four rounds of decoder feedback)."
         },
         "param_count_M": {
           "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+          "description": "Numbers stored in the method directory, in millions, counted by the evaluator from the files on disk (receiver-size constraint)."
         }
       },
       "results": {
-        "rls_lmmse_pic": {"type": "baseline", "ber_iter1": 0.02, "param_count_M": 0.0},
-        "icl_t": {"type": "proposed", "ber_iter1": 0.005, "param_count_M": 16.07},
-        "icl_s": {"type": "proposed", "ber_iter1": 0.005, "param_count_M": 6.38}
+        "icl_t": {
+          "type": "proposed",
+          "ber_iter1": 0.0336,
+          "ber_iter5": 0.0158,
+          "param_count_M": 3.190032
+        },
+        "lmmse_pic_ls": {
+          "type": "baseline",
+          "ber_iter1": 0.0431,
+          "ber_iter5": 0.0148,
+          "param_count_M": 0.0
+        },
+        "rls_lmmse_pic": {
+          "type": "baseline",
+          "ber_iter1": 0.0431,
+          "ber_iter5": 0.007,
+          "param_count_M": 0.0
+        },
+        "blmmse_pic_perfect_csi": {
+          "type": "baseline",
+          "ber_iter1": 0.0271,
+          "ber_iter5": 0.0053,
+          "param_count_M": 0.0
+        },
+        "map_perfect_csi": {
+          "type": "baseline",
+          "ber_iter1": 0.0126,
+          "ber_iter5": 0.0041,
+          "param_count_M": 0.0
+        }
       }
     },
-    "scaled_qpsk_quantized_mimo": {
-      "description": "Scaled benchmark target for this gym: low-resolution QPSK quantized MIMO with decoder feedback. These are verified scaled-protocol targets, not paper-scale BER claims.",
-      "weight": 0.20,
+    "qpsk4x4_snr5_adc6_p4": {
+      "description": "As above with 6-bit ADCs and only 4 pilots per antenna (short-pilot end of the paper's Fig. 9, which reports the fifth turbo iteration).",
+      "weight": 0.35,
       "primary_metric": "ber_iter5",
       "metrics": {
         "ber_iter1": {
           "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "First-iteration bit error rate before iterative decoder feedback has accumulated."
+          "coefficient": -0.5,
+          "description": "Post-decoding bit error rate after the first equalizer-decoder pass (no decoder feedback yet)."
         },
         "ber_iter5": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Final-iteration bit error rate after five equalizer-decoder feedback iterations."
-        },
-        "turbo_ber_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Reduction in bit error rate from iteration 1 to iteration 5."
+          "description": "Post-decoding bit error rate after the fifth turbo iteration (four rounds of decoder feedback)."
         },
         "param_count_M": {
           "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+          "description": "Numbers stored in the method directory, in millions, counted by the evaluator from the files on disk (receiver-size constraint)."
         }
       },
       "results": {
-        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.071380615234375, "ber_iter5": 0.085113525390625, "turbo_ber_reduction": -0.01373291015625, "param_count_M": 0.0},
-        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.066680908203125, "ber_iter5": 0.068206787109375, "turbo_ber_reduction": -0.00152587890625, "param_count_M": 0.0},
-        "icl_t": {"type": "proposed", "ber_iter1": 0.07196044921875, "ber_iter5": 0.06298828125, "turbo_ber_reduction": 0.00897216796875, "param_count_M": 1.808456}
-      }
-    },
-    "scaled_qpsk_quantized_mimo_b4": {
-      "description": "Scaled B=4 benchmark target along the paper's ADC-resolution axis. These are verified scaled-protocol targets, not paper-scale BER claims.",
-      "weight": 0.10,
-      "primary_metric": "ber_iter5",
-      "metrics": {
-        "ber_iter1": {
-          "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "First-iteration bit error rate before iterative decoder feedback has accumulated."
+        "icl_t": {
+          "type": "proposed",
+          "ber_iter1": 0.0575,
+          "ber_iter5": 0.0324,
+          "param_count_M": 3.190032
         },
-        "ber_iter5": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Final-iteration bit error rate after five equalizer-decoder feedback iterations."
+        "lmmse_pic_ls": {
+          "type": "baseline",
+          "ber_iter1": 0.168,
+          "ber_iter5": 0.163,
+          "param_count_M": 0.0
         },
-        "turbo_ber_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Reduction in bit error rate from iteration 1 to iteration 5."
+        "rls_lmmse_pic": {
+          "type": "baseline",
+          "ber_iter1": 0.168,
+          "ber_iter5": 0.0336,
+          "param_count_M": 0.0
         },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Trainable receiver parameter count in millions, used as a model-size constraint."
+        "blmmse_pic_perfect_csi": {
+          "type": "baseline",
+          "ber_iter1": 0.0079,
+          "ber_iter5": 0.0003,
+          "param_count_M": 0.0
+        },
+        "map_perfect_csi": {
+          "type": "baseline",
+          "ber_iter1": 0.0005,
+          "ber_iter5": 0.0002,
+          "param_count_M": 0.0
         }
-      },
-      "results": {
-        "lmmse_pic_ls": {"type": "baseline", "ber_iter1": 0.030792236328125, "ber_iter5": 0.03948974609375, "turbo_ber_reduction": -0.008697509765625, "param_count_M": 0.0},
-        "blmmse_pic_perfect_csi": {"type": "baseline", "ber_iter1": 0.025360107421875, "ber_iter5": 0.0345458984375, "turbo_ber_reduction": -0.009185791015625, "param_count_M": 0.0},
-        "icl_t": {"type": "proposed", "ber_iter1": 0.023956298828125, "ber_iter5": 0.016082763671875, "turbo_ber_reduction": 0.00787353515625, "param_count_M": 1.808456}
       }
     }
   }

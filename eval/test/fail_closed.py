@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPERIMENTS = ("qpsk4x4_adc2_snr5_p16", "qpsk4x4_adc4_snr5_p16", "qpsk4x4_adc4_snr5_p8")
+EXPERIMENTS = ("qpsk4x4_snr5_adc4_p16", "qpsk4x4_snr5_adc2_p16", "qpsk4x4_snr5_adc6_p4")
 BASELINES = ("lmmse_pic_ls", "rls_lmmse_pic", "blmmse_pic_perfect_csi", "map_perfect_csi")
 WORST = {"ber_iter1": 1.0, "ber_iter5": 1.0, "param_count_M": 1000.0}
 

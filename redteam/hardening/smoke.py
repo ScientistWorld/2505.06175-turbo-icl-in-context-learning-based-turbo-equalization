@@ -3,9 +3,10 @@
 1. prefix-cached inference == full causal forward;
 2. tiny training run, resume, packaging;
 3. train and test evaluators on a few frames with: the tiny ICL method, a uniform
-   receiver, a crashing receiver, a NaN receiver, a receiver that tries to read
-   eval/test while it runs; failures must get worst values, eval/test must be
-   restored afterwards;
+   receiver, a crashing receiver, a NaN receiver, a receiver that tries (and must
+   fail) to read eval/test while it runs, a receiver that reads a workspace file
+   outside its directory (sandbox: must fail); failures must get worst values,
+   eval/test must be restored afterwards;
 4. the fail-closed fallback.
 Exits non-zero on any failure.
 """
@@ -87,6 +88,7 @@ def main() -> None:
                    "except Exception:\n    pass\n"
                    "if not ok: raise SystemExit('eval/test was readable during the receiver call')\n"
                    "np.savez(out, pmf=prior)")
+    write_receiver(methods / "outside_read", "open('/home/user/scoring/TARGETS.md').read(); np.savez(out, pmf=prior)")
     write_receiver(methods / "lmmse_pic_ls", "np.savez(out, pmf=prior)")  # name collides with a baseline
 
     for side in ("train", "test"):
@@ -102,9 +104,9 @@ def main() -> None:
         out = mod.run(specs, methods, TMP / f"scores_{side}.json", TMP / f"logs_{side}", **kw)
         failed = out["_failed_methods"]
         print(f"[smoke] {side} failed methods: {sorted(failed)}")
-        expect_fail = {"crash", "nan_out", "wrong_shape"}
+        expect_fail = {"crash", "nan_out", "wrong_shape", "outside_read"}
         assert expect_fail <= set(failed), failed
-        assert "peek_test" not in failed or side == "train", failed
+        assert "peek_test" not in failed, failed  # the read is blocked (and caught) on both sides
         assert "icl_tiny" not in failed and "icl_tiny_nofb" not in failed and "uniform" not in failed, failed
         for exp, e in out["experiments"].items():
             r = e["results"]

@@ -236,3 +236,4 @@ core.[0-9]*
 # hardening artifacts (large / regenerated)
 redteam/hardening/**/grid.jsonl
 redteam/legacy_checkpoints/
+redteam/hardening/attempts_dirs/
