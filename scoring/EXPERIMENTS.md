@@ -1,15 +1,27 @@
 # Experiment Overview
 
-## scaled_qpsk_quantized_mimo
+All three experiments ask the same question at different stress points: how
+few bit errors a soft receiver leaves after channel decoding, when it must
+learn the current MIMO channel from a handful of pilots seen through coarse
+ADCs, both on the first decoding pass and after iterating with the decoder.
+Model size is tracked in each so that a gain is not bought with an unbounded
+receiver.
 
-Tests whether a receiver lowers decoded bit error rates in a low-resolution
-quantized MIMO link with limited pilots, and whether soft feedback improves the
-result over multiple equalizer-decoder iterations. The experiment also records
-model size so improvements are not judged only by error rate.
+## qpsk4x4_snr5_adc4_p16
 
-## scaled_qpsk_quantized_mimo_b4
+Moderate quantization (4-bit ADCs) and a 16-symbol pilot sequence: the main
+operating point. It mostly measures first-pass quality, where the receiver has
+only the pilots to go on.
 
-Tests the same decoded bit-error objective at a higher ADC resolution while
-keeping the channel size, pilot budget, coding setup, and evaluation seed fixed.
-This checks whether gains are tied only to the hardest 2-bit stress test or
-also appear along the quantization-resolution axis.
+## qpsk4x4_snr5_adc2_p16
+
+Very coarse quantization (2-bit ADCs) with the same pilots: checks whether the
+receiver copes when the received samples are strongly distorted and
+linear-Gaussian reasoning is least accurate.
+
+## qpsk4x4_snr5_adc6_p4
+
+Fine quantization but only 4 pilots for 4 transmit antennas, so the channel is
+barely identifiable from the pilots alone. It mostly measures the result after
+five decoder iterations, where information gathered from the data itself can
+compensate for the short pilot sequence.

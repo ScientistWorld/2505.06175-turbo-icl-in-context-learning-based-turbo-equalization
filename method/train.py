@@ -31,7 +31,7 @@ from model import ICLEqualizer, parameter_count  # noqa: E402
 
 
 def constellation(modulation: int) -> tuple[torch.Tensor, torch.Tensor]:
-    """Gray-labelled constellation, identical to data/comm.py."""
+    """Gray-labelled, unit-energy constellation (the same points and labels the evaluator uses)."""
     if modulation == 4:
         vals = torch.tensor([1 + 1j, -1 + 1j, -1 - 1j, 1 - 1j], dtype=torch.complex64)
         bits = torch.tensor([[0, 0], [0, 1], [1, 1], [1, 0]])

@@ -28,5 +28,9 @@
 - Final verification kept the validated scored benchmark at `core_claim_plus` and treated the newer LDPC/BP implementation as an unscored future extension.
 - The trusted gym scores remain the two artifact-backed scaled QPSK quantized-MIMO experiments that passed `validate.py --compare`.
 
+### [2026-12-09 23:30] - core_claim_plus
+- Final hardening iteration (see `HARDENING.md`): the gym now scores receivers through a fixed evaluator with hidden-test truth, fixed baselines and operating points, a receiver sandbox and fail-closed scoring.
+- Reference retrained at the paper's settings (4x4, Table I size, 400k steps). On the hidden test it beats RLS-LMMSE-PIC and LMMSE-PIC at the first turbo iteration in all three experiments (4-bit/16 pilots: 0.0044 vs 0.0140), and at the fifth iteration with 4 pilots (0.0304 vs 0.0353). Data-aided RLS is better at the fifth iteration with 16 pilots, and a Bayesian brute-force MAP receiver outranks the reference; both are reported in `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

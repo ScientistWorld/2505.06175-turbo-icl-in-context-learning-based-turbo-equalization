@@ -1,6 +1,6 @@
 #!/bin/bash
-# Current job: hardening job B (final evaluator smoke test, official reference
-# run, every attempt through the hidden test and the train evaluator).
+# Reproduce the reference end to end (train + package ICL-T, then the train and
+# hidden-test evaluations).
 set -e
 cd /home/user
-bash redteam/hardening/jobB.sh
+bash scripts/reproduce.sh

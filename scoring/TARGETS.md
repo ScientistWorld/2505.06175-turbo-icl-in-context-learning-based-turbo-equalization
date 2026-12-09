@@ -1,32 +1,35 @@
 # Evaluation Targets
 
-## Primary Target: scaled_qpsk_quantized_mimo
+All targets are measured by `bash scripts/evaluate_test.sh` (hidden test,
+written to `scoring/scores_test.json`); `bash scripts/evaluate_train.sh`
+measures the same quantities on public frames. Every experiment is 4x4 MIMO,
+QPSK, SNR 5 dB, five turbo iterations, 2000 frames. Reference values are the
+reproduced method's hidden-test scores in `scoring/reference.json`.
 
-Reduce final post-decoding BER on held-out quantized MIMO frames.
+## Primary target: `qpsk4x4_snr5_adc4_p16` (weight 0.40)
 
-- **Metric**: `ber_iter5` (lower is better)
-- **Run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh`
+4-bit ADCs, 16 pilots per antenna.
 
-## Feedback Target: scaled_qpsk_quantized_mimo
+- **Benefit**: `ber_iter1` (coefficient 1.0, lower is better), `ber_iter5` (0.5)
+- **Constraint**: `param_count_M` (0.05, lower is better)
 
-Improve decoded BER across equalizer-decoder iterations rather than leaving the
-first-pass result unchanged.
+## Low-resolution target: `qpsk4x4_snr5_adc2_p16` (weight 0.25)
 
-- **Metric**: `turbo_ber_reduction` (higher is better)
-- **Run**: `bash scripts/evaluate.sh`
+2-bit ADCs, 16 pilots per antenna.
 
-## Constraint Target: scaled_qpsk_quantized_mimo
+- **Benefit**: `ber_iter1` (1.0), `ber_iter5` (0.5)
+- **Constraint**: `param_count_M` (0.05)
 
-Track the trainable parameter budget required to obtain the BER improvement.
+## Short-pilot target: `qpsk4x4_snr5_adc6_p4` (weight 0.35)
 
-- **Metric**: `param_count_M` (lower is better)
-- **Run**: `bash scripts/evaluate.sh`
+6-bit ADCs, 4 pilots per antenna.
 
-## Generalization Target: scaled_qpsk_quantized_mimo_b4
+- **Benefit**: `ber_iter5` (1.0), `ber_iter1` (0.5)
+- **Constraint**: `param_count_M` (0.05)
 
-Maintain low final BER at a higher ADC resolution under the same channel size,
-pilot budget, coding setup, and seed.
+## Context rows (not methods)
 
-- **Metric**: `ber_iter5` (lower is better)
-- **Constraint metric**: `param_count_M` (lower is better)
-- **Run**: `EXPERIMENT=scaled_qpsk_quantized_mimo_b4 QUANT_BITS=4 bash scripts/evaluate_setting.sh`
+`lmmse_pic_ls` and `rls_lmmse_pic` are practical receivers from the pilots;
+`blmmse_pic_perfect_csi` and `map_perfect_csi` know the true channel and noise
+variance and mark how much room is left. A failed or missing method scores
+`ber_* = 1.0` and `param_count_M = 1000` everywhere.

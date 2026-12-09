@@ -1,3 +1,5 @@
+> **Historical notes (before the final hardening iteration).** The evaluator, experiments, metrics and scores described below were replaced; the current state is documented in `briefing/evaluation.md`, `scoring/` and `HARDENING.md`.
+
 # Design Notes
 
 ## What I Checked
