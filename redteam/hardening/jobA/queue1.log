@@ -1,0 +1,6 @@
+[queue 1] start icl4_better: --out-dir /home/user/redteam/hardening/models/icl4_better --nt 4 --nr 4 --layers 6 --dim 256 --heads 8 --ff 1024 --steps 400000 --seed 7 --gpu 1
+[queue 1] icl4_better rc=0 4736s
+[queue 1] start icl2_better: --out-dir /home/user/redteam/hardening/models/icl2_better --nt 2 --nr 2 --layers 6 --dim 256 --heads 8 --ff 1024 --steps 400000 --seed 7 --gpu 1
+[queue 1] icl2_better rc=0 4682s
+[queue 1] start icl4_seed11: --out-dir /home/user/redteam/hardening/models/icl4_seed11 --nt 4 --nr 4 --layers 4 --dim 256 --heads 8 --ff 1024 --steps 400000 --seed 11 --gpu 1
+[queue 1] icl4_seed11 rc=0 3232s

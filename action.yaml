@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "hardening job A: smoke test of the new evaluator, paper-setting ICL-T training (2x2/4x4, ref/better/weak/seed), setting-selection grid with baselines and brute-force receivers"

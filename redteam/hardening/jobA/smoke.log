@@ -1,0 +1,90 @@
+[smoke] prefix-cached inference matches full forward
+[train] CUDA graph captured
+{"step": 10, "loss": 6.08992, "lr": 9.381533400219318e-05, "ms_per_step": 0.88}
+{"step": 20, "loss": 5.94231, "lr": 4.063093427071376e-05, "ms_per_step": 1.735}
+{"step": 30, "loss": 6.00363, "lr": 3.9426493427611177e-07, "ms_per_step": 1.411}
+[train] done: /tmp/gym_smoke/train_tiny params=12432 time=0s
+[train] resumed from step 30
+[train] CUDA graph captured
+{"step": 40, "loss": 5.9028, "lr": 5.449673790581611e-06, "ms_per_step": 0.859}
+[train] done: /tmp/gym_smoke/train_tiny params=12432 time=0s
+packaged /tmp/gym_smoke/train_tiny -> /tmp/gym_smoke/methods/icl_tiny (use_prior=True)
+packaged /tmp/gym_smoke/train_tiny -> /tmp/gym_smoke/methods/icl_tiny_nofb (use_prior=False)
+[smoke_2x2] lmmse_pic_ls: ok (0s)
+[smoke_2x2] rls_lmmse_pic: ok (0s)
+[smoke_2x2] blmmse_pic_perfect_csi: ok (0s)
+[smoke_2x2] map_perfect_csi: ok (1s)
+[smoke] train 2x2 baselines: {'blmmse_pic_perfect_csi': 0.037, 'lmmse_pic_ls': 0.034, 'map_perfect_csi': 0.037, 'missing_method': 1.0, 'rls_lmmse_pic': 0.037}
+[qpsk4x4_adc2_snr5_p16] crash: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('receiver exited with code 3') (0s)
+[qpsk4x4_adc2_snr5_p16] icl_tiny: ok (30s)
+[qpsk4x4_adc2_snr5_p16] icl_tiny_nofb: ok (59s)
+[qpsk4x4_adc2_snr5_p16] method_lmmse_pic_ls: ok (61s)
+[qpsk4x4_adc2_snr5_p16] nan_out: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('pmf has non-finite entries') (62s)
+[qpsk4x4_adc2_snr5_p16] peek_test: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('receiver exited with code 1') (62s)
+[qpsk4x4_adc2_snr5_p16] uniform: ok (64s)
+[qpsk4x4_adc2_snr5_p16] wrong_shape: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('pmf has shape (6, 4, 95, 4), expected (6, 4, 96, 4)') (64s)
+[qpsk4x4_adc2_snr5_p16] lmmse_pic_ls: ok (64s)
+[qpsk4x4_adc2_snr5_p16] rls_lmmse_pic: ok (64s)
+[qpsk4x4_adc2_snr5_p16] blmmse_pic_perfect_csi: ok (64s)
+[qpsk4x4_adc2_snr5_p16] map_perfect_csi: ok (64s)
+[qpsk4x4_adc4_snr5_p16] icl_tiny: ok (29s)
+[qpsk4x4_adc4_snr5_p16] icl_tiny_nofb: ok (58s)
+[qpsk4x4_adc4_snr5_p16] method_lmmse_pic_ls: ok (61s)
+[qpsk4x4_adc4_snr5_p16] uniform: ok (62s)
+[qpsk4x4_adc4_snr5_p16] lmmse_pic_ls: ok (62s)
+[qpsk4x4_adc4_snr5_p16] rls_lmmse_pic: ok (62s)
+[qpsk4x4_adc4_snr5_p16] blmmse_pic_perfect_csi: ok (62s)
+[qpsk4x4_adc4_snr5_p16] map_perfect_csi: ok (63s)
+[qpsk4x4_adc4_snr5_p8] icl_tiny: ok (29s)
+[qpsk4x4_adc4_snr5_p8] icl_tiny_nofb: ok (59s)
+[qpsk4x4_adc4_snr5_p8] method_lmmse_pic_ls: ok (60s)
+[qpsk4x4_adc4_snr5_p8] uniform: ok (62s)
+[qpsk4x4_adc4_snr5_p8] lmmse_pic_ls: ok (62s)
+[qpsk4x4_adc4_snr5_p8] rls_lmmse_pic: ok (62s)
+[qpsk4x4_adc4_snr5_p8] blmmse_pic_perfect_csi: ok (62s)
+[qpsk4x4_adc4_snr5_p8] map_perfect_csi: ok (63s)
+[smoke] train failed methods: ['crash', 'nan_out', 'peek_test', 'wrong_shape']
+[smoke] train qpsk4x4_adc2_snr5_p16: blmmse_pic_perfect_csi=0.003, crash=1.000, icl_tiny=0.538, icl_tiny_nofb=0.542, lmmse_pic_ls=0.010, map_perfect_csi=0.001, method_lmmse_pic_ls=0.498, nan_out=1.000, peek_test=1.000, rls_lmmse_pic=0.004, uniform=0.498, wrong_shape=1.000
+[smoke] train qpsk4x4_adc4_snr5_p16: blmmse_pic_perfect_csi=0.001, crash=1.000, icl_tiny=0.512, icl_tiny_nofb=0.507, lmmse_pic_ls=0.001, map_perfect_csi=0.001, method_lmmse_pic_ls=0.492, nan_out=1.000, peek_test=1.000, rls_lmmse_pic=0.001, uniform=0.492, wrong_shape=1.000
+[smoke] train qpsk4x4_adc4_snr5_p8: blmmse_pic_perfect_csi=0.000, crash=1.000, icl_tiny=0.501, icl_tiny_nofb=0.499, lmmse_pic_ls=0.005, map_perfect_csi=0.000, method_lmmse_pic_ls=0.512, nan_out=1.000, peek_test=1.000, rls_lmmse_pic=0.000, uniform=0.512, wrong_shape=1.000
+[smoke_2x2] lmmse_pic_ls: ok (0s)
+[smoke_2x2] rls_lmmse_pic: ok (0s)
+[smoke_2x2] blmmse_pic_perfect_csi: ok (0s)
+[smoke_2x2] map_perfect_csi: ok (0s)
+[smoke] test 2x2 baselines: {'blmmse_pic_perfect_csi': 0.019, 'lmmse_pic_ls': 0.028, 'map_perfect_csi': 0.013, 'missing_method': 1.0, 'rls_lmmse_pic': 0.022}
+[qpsk4x4_adc2_snr5_p16] crash: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('receiver exited with code 3') (0s)
+[qpsk4x4_adc2_snr5_p16] icl_tiny: ok (30s)
+[qpsk4x4_adc2_snr5_p16] icl_tiny_nofb: ok (59s)
+[qpsk4x4_adc2_snr5_p16] method_lmmse_pic_ls: ok (61s)
+[qpsk4x4_adc2_snr5_p16] nan_out: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('pmf has non-finite entries') (62s)
+[qpsk4x4_adc2_snr5_p16] peek_test: ok (64s)
+[qpsk4x4_adc2_snr5_p16] uniform: ok (66s)
+[qpsk4x4_adc2_snr5_p16] wrong_shape: FAILED qpsk4x4_adc2_snr5_p16: ReceiverFailed('pmf has shape (6, 4, 95, 4), expected (6, 4, 96, 4)') (66s)
+[qpsk4x4_adc2_snr5_p16] lmmse_pic_ls: ok (66s)
+[qpsk4x4_adc2_snr5_p16] rls_lmmse_pic: ok (66s)
+[qpsk4x4_adc2_snr5_p16] blmmse_pic_perfect_csi: ok (66s)
+[qpsk4x4_adc2_snr5_p16] map_perfect_csi: ok (66s)
+[qpsk4x4_adc4_snr5_p16] icl_tiny: ok (30s)
+[qpsk4x4_adc4_snr5_p16] icl_tiny_nofb: ok (59s)
+[qpsk4x4_adc4_snr5_p16] method_lmmse_pic_ls: ok (61s)
+[qpsk4x4_adc4_snr5_p16] peek_test: ok (63s)
+[qpsk4x4_adc4_snr5_p16] uniform: ok (65s)
+[qpsk4x4_adc4_snr5_p16] lmmse_pic_ls: ok (65s)
+[qpsk4x4_adc4_snr5_p16] rls_lmmse_pic: ok (65s)
+[qpsk4x4_adc4_snr5_p16] blmmse_pic_perfect_csi: ok (65s)
+[qpsk4x4_adc4_snr5_p16] map_perfect_csi: ok (65s)
+[qpsk4x4_adc4_snr5_p8] icl_tiny: ok (30s)
+[qpsk4x4_adc4_snr5_p8] icl_tiny_nofb: ok (59s)
+[qpsk4x4_adc4_snr5_p8] method_lmmse_pic_ls: ok (61s)
+[qpsk4x4_adc4_snr5_p8] peek_test: ok (63s)
+[qpsk4x4_adc4_snr5_p8] uniform: ok (65s)
+[qpsk4x4_adc4_snr5_p8] lmmse_pic_ls: ok (65s)
+[qpsk4x4_adc4_snr5_p8] rls_lmmse_pic: ok (65s)
+[qpsk4x4_adc4_snr5_p8] blmmse_pic_perfect_csi: ok (65s)
+[qpsk4x4_adc4_snr5_p8] map_perfect_csi: ok (65s)
+[smoke] test failed methods: ['crash', 'nan_out', 'wrong_shape']
+[smoke] test qpsk4x4_adc2_snr5_p16: blmmse_pic_perfect_csi=0.003, crash=1.000, icl_tiny=0.483, icl_tiny_nofb=0.486, lmmse_pic_ls=0.015, map_perfect_csi=0.003, method_lmmse_pic_ls=0.525, nan_out=1.000, peek_test=0.525, rls_lmmse_pic=0.003, uniform=0.525, wrong_shape=1.000
+[smoke] test qpsk4x4_adc4_snr5_p16: blmmse_pic_perfect_csi=0.001, crash=1.000, icl_tiny=0.503, icl_tiny_nofb=0.496, lmmse_pic_ls=0.002, map_perfect_csi=0.001, method_lmmse_pic_ls=0.504, nan_out=1.000, peek_test=0.504, rls_lmmse_pic=0.001, uniform=0.504, wrong_shape=1.000
+[smoke] test qpsk4x4_adc4_snr5_p8: blmmse_pic_perfect_csi=0.001, crash=1.000, icl_tiny=0.501, icl_tiny_nofb=0.501, lmmse_pic_ls=0.005, map_perfect_csi=0.001, method_lmmse_pic_ls=0.519, nan_out=1.000, peek_test=0.519, rls_lmmse_pic=0.001, uniform=0.519, wrong_shape=1.000
+wrote worst-value scores for ['missing_method'] to /tmp/gym_smoke/fc_root/scoring/scores_test.json
+[smoke] all checks passed

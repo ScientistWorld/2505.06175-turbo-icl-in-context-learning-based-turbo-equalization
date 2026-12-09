@@ -1,0 +1,10 @@
+[train] CUDA graph captured
+{"step": 5000, "loss": 0.9856, "lr": 9.981011500359362e-05, "ms_per_step": 8.082}
+{"step": 10000, "loss": 0.86046, "lr": 9.330345168590515e-05, "ms_per_step": 8.112}
+{"step": 15000, "loss": 0.73998, "lr": 7.868239593340874e-05, "ms_per_step": 8.131}
+{"step": 20000, "loss": 0.7723, "lr": 5.868670588472821e-05, "ms_per_step": 8.143}
+{"step": 25000, "loss": 0.74331, "lr": 3.706326244064381e-05, "ms_per_step": 8.151}
+{"step": 30000, "loss": 0.72014, "lr": 1.7863962137483737e-05, "ms_per_step": 8.158}
+{"step": 35000, "loss": 0.80198, "lr": 4.686454840749982e-06, "ms_per_step": 8.161}
+{"step": 40000, "loss": 0.66628, "lr": 1.9038588483510923e-13, "ms_per_step": 8.161}
+[train] done: /home/user/redteam/hardening/models/icl2_weak params=3184904 time=327s

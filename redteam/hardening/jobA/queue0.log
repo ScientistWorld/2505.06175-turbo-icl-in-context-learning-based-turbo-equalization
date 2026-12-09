@@ -1,0 +1,10 @@
+[queue 0] start icl4_ref: --out-dir /home/user/redteam/hardening/models/icl4_ref --nt 4 --nr 4 --layers 4 --dim 256 --heads 8 --ff 1024 --steps 400000 --seed 7 --gpu 0
+[queue 0] icl4_ref rc=0 3331s
+[queue 0] start icl2_ref: --out-dir /home/user/redteam/hardening/models/icl2_ref --nt 2 --nr 2 --layers 4 --dim 256 --heads 8 --ff 1024 --steps 400000 --seed 7 --gpu 0
+[queue 0] icl2_ref rc=0 3280s
+[queue 0] start icl4_weak: --out-dir /home/user/redteam/hardening/models/icl4_weak --nt 4 --nr 4 --layers 4 --dim 256 --heads 8 --ff 1024 --steps 40000 --seed 7 --gpu 0
+[queue 0] icl4_weak rc=0 343s
+[queue 0] start icl2_weak: --out-dir /home/user/redteam/hardening/models/icl2_weak --nt 2 --nr 2 --layers 4 --dim 256 --heads 8 --ff 1024 --steps 40000 --seed 7 --gpu 0
+[queue 0] icl2_weak rc=0 338s
+[queue 0] start icl2_seed11: --out-dir /home/user/redteam/hardening/models/icl2_seed11 --nt 2 --nr 2 --layers 4 --dim 256 --heads 8 --ff 1024 --steps 400000 --seed 11 --gpu 0
+[queue 0] icl2_seed11 rc=0 3281s

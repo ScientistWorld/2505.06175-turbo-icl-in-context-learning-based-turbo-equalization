@@ -1,0 +1,50 @@
+{
+  "model": {
+    "nt": 4,
+    "nr": 4,
+    "modulation": 4,
+    "dim": 256,
+    "layers": 4,
+    "heads": 8,
+    "ff": 1024,
+    "max_len": 80
+  },
+  "train_args": {
+    "out_dir": "/home/user/redteam/hardening/models/icl4_ref",
+    "nt": 4,
+    "nr": 4,
+    "modulation": 4,
+    "dim": 256,
+    "layers": 4,
+    "heads": 8,
+    "ff": 1024,
+    "max_len": 80,
+    "train_pairs": 40,
+    "task_pool": 32768,
+    "sigma2_min": 0.001,
+    "sigma2_max": 1.0,
+    "bits_min": 2,
+    "bits_max": 10,
+    "clip_min": -4.0,
+    "clip_max": 4.0,
+    "steps": 400000,
+    "batch_size": 128,
+    "lr": 0.0001,
+    "warmup": 4000,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "lam": 0.5,
+    "seed": 7,
+    "gpu": 0,
+    "cpu": false,
+    "no_graph": false,
+    "log_every": 5000,
+    "save_every": 20000,
+    "snapshots": [
+      100000,
+      200000
+    ]
+  },
+  "param_count": 3190032,
+  "finished_steps": 100000
+}
