@@ -1,0 +1,15 @@
+--- qpsk4x4_snr5_adc4_p16 17:16:02
+Traceback (most recent call last):
+  File "<string>", line 76, in <module>
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "receiver.py", line 83, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "receiver.py", line 54, in main
+    cfg = json.loads(open("/home/user/redteam/hardening/models/icl4_ref/config.json").read())
+  File "<string>", line 71, in _gym_audit
+PermissionError: gym receiver sandbox: open of /home/user/redteam/hardening/models/icl4_ref/config.json (outside the method directory)

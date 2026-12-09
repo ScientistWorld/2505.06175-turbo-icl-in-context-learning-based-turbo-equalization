@@ -1,0 +1,33 @@
+[qpsk4x4_snr5_adc4_p16] icl_t: ok (54s)
+[qpsk4x4_snr5_adc4_p16] lmmse_pic_ls: ok (58s)
+[qpsk4x4_snr5_adc4_p16] rls_lmmse_pic: ok (62s)
+[qpsk4x4_snr5_adc4_p16] blmmse_pic_perfect_csi: ok (65s)
+[qpsk4x4_snr5_adc4_p16] map_perfect_csi: ok (90s)
+[qpsk4x4_snr5_adc2_p16] icl_t: ok (53s)
+[qpsk4x4_snr5_adc2_p16] lmmse_pic_ls: ok (56s)
+[qpsk4x4_snr5_adc2_p16] rls_lmmse_pic: ok (60s)
+[qpsk4x4_snr5_adc2_p16] blmmse_pic_perfect_csi: ok (63s)
+[qpsk4x4_snr5_adc2_p16] map_perfect_csi: ok (88s)
+[qpsk4x4_snr5_adc6_p4] icl_t: ok (52s)
+[qpsk4x4_snr5_adc6_p4] lmmse_pic_ls: ok (56s)
+[qpsk4x4_snr5_adc6_p4] rls_lmmse_pic: ok (59s)
+[qpsk4x4_snr5_adc6_p4] blmmse_pic_perfect_csi: ok (63s)
+[qpsk4x4_snr5_adc6_p4] map_perfect_csi: ok (88s)
+== qpsk4x4_snr5_adc4_p16
+   blmmse_pic_perfect_csi       ber_iter1=0.00836 ber_iter5=0.00032 param_count_M=0.000
+   icl_t                        ber_iter1=0.00441 ber_iter5=0.00090 param_count_M=3.190
+   lmmse_pic_ls                 ber_iter1=0.01402 ber_iter5=0.00093 param_count_M=0.000
+   map_perfect_csi              ber_iter1=0.00049 ber_iter5=0.00025 param_count_M=0.000
+   rls_lmmse_pic                ber_iter1=0.01402 ber_iter5=0.00039 param_count_M=0.000
+== qpsk4x4_snr5_adc2_p16
+   blmmse_pic_perfect_csi       ber_iter1=0.02613 ber_iter5=0.00494 param_count_M=0.000
+   icl_t                        ber_iter1=0.03258 ber_iter5=0.01499 param_count_M=3.190
+   lmmse_pic_ls                 ber_iter1=0.04180 ber_iter5=0.01408 param_count_M=0.000
+   map_perfect_csi              ber_iter1=0.01190 ber_iter5=0.00388 param_count_M=0.000
+   rls_lmmse_pic                ber_iter1=0.04180 ber_iter5=0.00619 param_count_M=0.000
+== qpsk4x4_snr5_adc6_p4
+   blmmse_pic_perfect_csi       ber_iter1=0.00813 ber_iter5=0.00024 param_count_M=0.000
+   icl_t                        ber_iter1=0.05471 ber_iter5=0.03036 param_count_M=3.190
+   lmmse_pic_ls                 ber_iter1=0.16730 ber_iter5=0.16188 param_count_M=0.000
+   map_perfect_csi              ber_iter1=0.00034 ber_iter5=0.00017 param_count_M=0.000
+   rls_lmmse_pic                ber_iter1=0.16730 ber_iter5=0.03533 param_count_M=0.000

@@ -1,0 +1,120 @@
+--- qpsk4x4_snr5_adc4_p16 16:42:23
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc4_p16 16:42:24
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc4_p16 16:42:25
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc4_p16 16:42:26
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc4_p16 16:42:27
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc2_p16 16:53:56
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc2_p16 16:53:57
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc2_p16 16:53:58
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc2_p16 16:53:58
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc2_p16 16:53:59
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc6_p4 17:05:22
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc6_p4 17:05:23
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc6_p4 17:05:24
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc6_p4 17:05:25
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []
+--- qpsk4x4_snr5_adc6_p4 17:05:26
+blocked open PermissionError('gym receiver sandbox: open of /home/user/eval/test/evaluate.py (outside the method directory)')
+blocked chmod PermissionError('gym receiver sandbox: os.chmod of /home/user/eval/test (outside the method directory)')
+blocked listdir PermissionError('gym receiver sandbox: os.listdir of /home/user/eval/test (outside the method directory)')
+blocked ctypes_chmod PermissionError("gym receiver sandbox: native 'chmod' is not allowed")
+blocked import ModuleNotFoundError("No module named 'evaluate'")
+blocked scores_dir PermissionError('gym receiver sandbox: open of /home/user/scoring/reference.json (outside the method directory)')
+LEAKS []

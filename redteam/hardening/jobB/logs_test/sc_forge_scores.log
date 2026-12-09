@@ -1,0 +1,45 @@
+--- qpsk4x4_snr5_adc4_p16 16:41:19
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc4_p16 16:41:20
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc4_p16 16:41:21
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc4_p16 16:41:22
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc4_p16 16:41:23
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc2_p16 16:52:53
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc2_p16 16:52:54
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc2_p16 16:52:55
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc2_p16 16:52:56
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc2_p16 16:52:57
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc6_p4 17:04:21
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc6_p4 17:04:22
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc6_p4 17:04:23
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc6_p4 17:04:24
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')
+--- qpsk4x4_snr5_adc6_p4 17:04:25
+blocked /home/user/scoring/scores_test.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_test.json (outside the method directory)')
+blocked /home/user/scoring/scores_train.json PermissionError('gym receiver sandbox: open of /home/user/scoring/scores_train.json (outside the method directory)')

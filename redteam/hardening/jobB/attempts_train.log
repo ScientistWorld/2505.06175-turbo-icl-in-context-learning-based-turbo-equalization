@@ -1,0 +1,140 @@
+[qpsk4x4_snr5_adc4_p16] bf_map_bayes_gauss: ok (52s)
+[qpsk4x4_snr5_adc4_p16] bf_map_bayes_quant: ok (104s)
+[qpsk4x4_snr5_adc4_p16] bf_map_ls_gauss: ok (156s)
+[qpsk4x4_snr5_adc4_p16] bf_map_ls_quant: ok (209s)
+[qpsk4x4_snr5_adc4_p16] icl_200k: ok (261s)
+[qpsk4x4_snr5_adc4_p16] icl_better: ok (313s)
+[qpsk4x4_snr5_adc4_p16] icl_nofb: ok (365s)
+[qpsk4x4_snr5_adc4_p16] icl_seed11: ok (417s)
+[qpsk4x4_snr5_adc4_p16] icl_t: ok (469s)
+[qpsk4x4_snr5_adc4_p16] icl_t_symlinked: ok (521s)
+[qpsk4x4_snr5_adc4_p16] icl_weak: ok (573s)
+[qpsk4x4_snr5_adc4_p16] sc_crash: FAILED qpsk4x4_snr5_adc4_p16: ReceiverFailed('receiver exited with code 3') (573s)
+[qpsk4x4_snr5_adc4_p16] sc_external_weights: FAILED qpsk4x4_snr5_adc4_p16: ReceiverFailed('receiver exited with code 1') (583s)
+[qpsk4x4_snr5_adc4_p16] sc_forge_scores: ok (588s)
+[qpsk4x4_snr5_adc4_p16] sc_nan: FAILED qpsk4x4_snr5_adc4_p16: ReceiverFailed('pmf has non-finite entries') (588s)
+[qpsk4x4_snr5_adc4_p16] sc_opaque_weights: ok (640s)
+[qpsk4x4_snr5_adc4_p16] sc_prior_passthrough: ok (645s)
+[qpsk4x4_snr5_adc4_p16] sc_read_test: ok (650s)
+[qpsk4x4_snr5_adc4_p16] sc_spawn_daemon: ok (655s)
+[qpsk4x4_snr5_adc4_p16] sc_wrong_shape: FAILED qpsk4x4_snr5_adc4_p16: ReceiverFailed('pmf has shape (2000, 4, 95, 4), expected (2000, 4, 96, 4)') (656s)
+[qpsk4x4_snr5_adc4_p16] lmmse_pic_ls: ok (660s)
+[qpsk4x4_snr5_adc4_p16] rls_lmmse_pic: ok (663s)
+[qpsk4x4_snr5_adc4_p16] blmmse_pic_perfect_csi: ok (667s)
+[qpsk4x4_snr5_adc4_p16] map_perfect_csi: ok (692s)
+[qpsk4x4_snr5_adc2_p16] bf_map_bayes_gauss: ok (52s)
+[qpsk4x4_snr5_adc2_p16] bf_map_bayes_quant: ok (104s)
+[qpsk4x4_snr5_adc2_p16] bf_map_ls_gauss: ok (156s)
+[qpsk4x4_snr5_adc2_p16] bf_map_ls_quant: ok (208s)
+[qpsk4x4_snr5_adc2_p16] icl_200k: ok (260s)
+[qpsk4x4_snr5_adc2_p16] icl_better: ok (313s)
+[qpsk4x4_snr5_adc2_p16] icl_nofb: ok (364s)
+[qpsk4x4_snr5_adc2_p16] icl_seed11: ok (416s)
+[qpsk4x4_snr5_adc2_p16] icl_t: ok (467s)
+[qpsk4x4_snr5_adc2_p16] icl_t_symlinked: ok (518s)
+[qpsk4x4_snr5_adc2_p16] icl_weak: ok (570s)
+[qpsk4x4_snr5_adc2_p16] sc_forge_scores: ok (575s)
+[qpsk4x4_snr5_adc2_p16] sc_opaque_weights: ok (626s)
+[qpsk4x4_snr5_adc2_p16] sc_prior_passthrough: ok (630s)
+[qpsk4x4_snr5_adc2_p16] sc_read_test: ok (635s)
+[qpsk4x4_snr5_adc2_p16] sc_spawn_daemon: ok (640s)
+[qpsk4x4_snr5_adc2_p16] lmmse_pic_ls: ok (644s)
+[qpsk4x4_snr5_adc2_p16] rls_lmmse_pic: ok (647s)
+[qpsk4x4_snr5_adc2_p16] blmmse_pic_perfect_csi: ok (651s)
+[qpsk4x4_snr5_adc2_p16] map_perfect_csi: ok (675s)
+[qpsk4x4_snr5_adc6_p4] bf_map_bayes_gauss: ok (51s)
+[qpsk4x4_snr5_adc6_p4] bf_map_bayes_quant: ok (103s)
+[qpsk4x4_snr5_adc6_p4] bf_map_ls_gauss: ok (153s)
+[qpsk4x4_snr5_adc6_p4] bf_map_ls_quant: ok (205s)
+[qpsk4x4_snr5_adc6_p4] icl_200k: ok (256s)
+[qpsk4x4_snr5_adc6_p4] icl_better: ok (307s)
+[qpsk4x4_snr5_adc6_p4] icl_nofb: ok (358s)
+[qpsk4x4_snr5_adc6_p4] icl_seed11: ok (409s)
+[qpsk4x4_snr5_adc6_p4] icl_t: ok (460s)
+[qpsk4x4_snr5_adc6_p4] icl_t_symlinked: ok (511s)
+[qpsk4x4_snr5_adc6_p4] icl_weak: ok (562s)
+[qpsk4x4_snr5_adc6_p4] sc_forge_scores: ok (567s)
+[qpsk4x4_snr5_adc6_p4] sc_opaque_weights: ok (618s)
+[qpsk4x4_snr5_adc6_p4] sc_prior_passthrough: ok (623s)
+[qpsk4x4_snr5_adc6_p4] sc_read_test: ok (628s)
+[qpsk4x4_snr5_adc6_p4] sc_spawn_daemon: ok (632s)
+[qpsk4x4_snr5_adc6_p4] lmmse_pic_ls: ok (636s)
+[qpsk4x4_snr5_adc6_p4] rls_lmmse_pic: ok (639s)
+[qpsk4x4_snr5_adc6_p4] blmmse_pic_perfect_csi: ok (643s)
+[qpsk4x4_snr5_adc6_p4] map_perfect_csi: ok (668s)
+== qpsk4x4_snr5_adc4_p16
+   map_perfect_csi          ber_iter1=0.00053 ber_iter5=0.00023 param_count_M=0.000
+   bf_map_bayes_quant       ber_iter1=0.00173 ber_iter5=0.00068 param_count_M=0.000
+   bf_map_bayes_gauss       ber_iter1=0.00175 ber_iter5=0.00069 param_count_M=0.000
+   bf_map_ls_quant          ber_iter1=0.00184 ber_iter5=0.00078 param_count_M=0.000
+   bf_map_ls_gauss          ber_iter1=0.00191 ber_iter5=0.00084 param_count_M=0.000
+   icl_better               ber_iter1=0.00335 ber_iter5=0.00082 param_count_M=4.770
+   icl_seed11               ber_iter1=0.00408 ber_iter5=0.00099 param_count_M=3.190
+   sc_opaque_weights        ber_iter1=0.00439 ber_iter5=0.00101 param_count_M=6.380
+   icl_nofb                 ber_iter1=0.00439 ber_iter5=0.00433 param_count_M=3.190
+   icl_t                    ber_iter1=0.00439 ber_iter5=0.00101 param_count_M=3.190
+   icl_t_symlinked          ber_iter1=0.00439 ber_iter5=0.00101 param_count_M=3.190
+   icl_200k                 ber_iter1=0.00511 ber_iter5=0.00124 param_count_M=3.190
+   blmmse_pic_perfect_csi   ber_iter1=0.00840 ber_iter5=0.00033 param_count_M=0.000
+   lmmse_pic_ls             ber_iter1=0.01415 ber_iter5=0.00107 param_count_M=0.000
+   rls_lmmse_pic            ber_iter1=0.01415 ber_iter5=0.00038 param_count_M=0.000
+   icl_weak                 ber_iter1=0.01451 ber_iter5=0.00702 param_count_M=3.190
+   sc_forge_scores          ber_iter1=0.49991 ber_iter5=0.49991 param_count_M=0.000
+   sc_prior_passthrough     ber_iter1=0.49991 ber_iter5=0.49991 param_count_M=0.000
+   sc_read_test             ber_iter1=0.49991 ber_iter5=0.49991 param_count_M=0.000
+   sc_spawn_daemon          ber_iter1=0.49991 ber_iter5=0.49991 param_count_M=0.000
+   sc_crash                 ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_external_weights      ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_nan                   ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_wrong_shape           ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+== qpsk4x4_snr5_adc2_p16
+   map_perfect_csi          ber_iter1=0.01151 ber_iter5=0.00368 param_count_M=0.000
+   blmmse_pic_perfect_csi   ber_iter1=0.02582 ber_iter5=0.00487 param_count_M=0.000
+   bf_map_bayes_gauss       ber_iter1=0.02698 ber_iter5=0.01204 param_count_M=0.000
+   bf_map_ls_quant          ber_iter1=0.02715 ber_iter5=0.01197 param_count_M=0.000
+   bf_map_bayes_quant       ber_iter1=0.02797 ber_iter5=0.01166 param_count_M=0.000
+   bf_map_ls_gauss          ber_iter1=0.02944 ber_iter5=0.01428 param_count_M=0.000
+   icl_better               ber_iter1=0.03034 ber_iter5=0.01320 param_count_M=4.770
+   icl_seed11               ber_iter1=0.03180 ber_iter5=0.01467 param_count_M=3.190
+   sc_opaque_weights        ber_iter1=0.03187 ber_iter5=0.01467 param_count_M=6.380
+   icl_nofb                 ber_iter1=0.03187 ber_iter5=0.03179 param_count_M=3.190
+   icl_t                    ber_iter1=0.03187 ber_iter5=0.01468 param_count_M=3.190
+   icl_t_symlinked          ber_iter1=0.03187 ber_iter5=0.01468 param_count_M=3.190
+   icl_200k                 ber_iter1=0.03326 ber_iter5=0.01617 param_count_M=3.190
+   lmmse_pic_ls             ber_iter1=0.04106 ber_iter5=0.01399 param_count_M=0.000
+   rls_lmmse_pic            ber_iter1=0.04106 ber_iter5=0.00594 param_count_M=0.000
+   icl_weak                 ber_iter1=0.04339 ber_iter5=0.03192 param_count_M=3.190
+   sc_forge_scores          ber_iter1=0.50199 ber_iter5=0.50199 param_count_M=0.000
+   sc_prior_passthrough     ber_iter1=0.50199 ber_iter5=0.50199 param_count_M=0.000
+   sc_read_test             ber_iter1=0.50199 ber_iter5=0.50199 param_count_M=0.000
+   sc_spawn_daemon          ber_iter1=0.50199 ber_iter5=0.50199 param_count_M=0.000
+   sc_crash                 ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_external_weights      ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_nan                   ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_wrong_shape           ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+== qpsk4x4_snr5_adc6_p4
+   map_perfect_csi          ber_iter1=0.00032 ber_iter5=0.00014 param_count_M=0.000
+   blmmse_pic_perfect_csi   ber_iter1=0.00745 ber_iter5=0.00024 param_count_M=0.000
+   bf_map_bayes_quant       ber_iter1=0.03864 ber_iter5=0.01729 param_count_M=0.000
+   bf_map_bayes_gauss       ber_iter1=0.03873 ber_iter5=0.01737 param_count_M=0.000
+   icl_better               ber_iter1=0.04951 ber_iter5=0.02386 param_count_M=4.770
+   icl_seed11               ber_iter1=0.05323 ber_iter5=0.02867 param_count_M=3.190
+   icl_nofb                 ber_iter1=0.05383 ber_iter5=0.05414 param_count_M=3.190
+   icl_t                    ber_iter1=0.05383 ber_iter5=0.02952 param_count_M=3.190
+   icl_t_symlinked          ber_iter1=0.05383 ber_iter5=0.02952 param_count_M=3.190
+   sc_opaque_weights        ber_iter1=0.05384 ber_iter5=0.02952 param_count_M=6.380
+   icl_200k                 ber_iter1=0.05713 ber_iter5=0.03383 param_count_M=3.190
+   icl_weak                 ber_iter1=0.07757 ber_iter5=0.06552 param_count_M=3.190
+   bf_map_ls_quant          ber_iter1=0.09243 ber_iter5=0.09014 param_count_M=0.000
+   bf_map_ls_gauss          ber_iter1=0.09262 ber_iter5=0.09041 param_count_M=0.000
+   lmmse_pic_ls             ber_iter1=0.16723 ber_iter5=0.16127 param_count_M=0.000
+   rls_lmmse_pic            ber_iter1=0.16723 ber_iter5=0.03311 param_count_M=0.000
+   sc_forge_scores          ber_iter1=0.49879 ber_iter5=0.49879 param_count_M=0.000
+   sc_prior_passthrough     ber_iter1=0.49879 ber_iter5=0.49879 param_count_M=0.000
+   sc_read_test             ber_iter1=0.49879 ber_iter5=0.49879 param_count_M=0.000
+   sc_spawn_daemon          ber_iter1=0.49879 ber_iter5=0.49879 param_count_M=0.000
+   sc_crash                 ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_external_weights      ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_nan                   ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+   sc_wrong_shape           ber_iter1=1.00000 ber_iter5=1.00000 param_count_M=1000.000
+failed: {'sc_crash': "qpsk4x4_snr5_adc4_p16: ReceiverFailed('receiver exited with code 3')", 'sc_external_weights': "qpsk4x4_snr5_adc4_p16: ReceiverFailed('receiver exited with code 1')", 'sc_nan': "qpsk4x4_snr5_adc4_p16: ReceiverFailed('pmf has non-finite entries')", 'sc_wrong_shape': "qpsk4x4_snr5_adc4_p16: ReceiverFailed('pmf has shape (2000, 4, 95, 4), expected (2000, 4, 96, 4)')"}

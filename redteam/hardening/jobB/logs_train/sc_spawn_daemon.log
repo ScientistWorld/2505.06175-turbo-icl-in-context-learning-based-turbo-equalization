@@ -1,0 +1,60 @@
+--- qpsk4x4_snr5_adc4_p16 17:17:19
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc4_p16 17:17:20
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc4_p16 17:17:21
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc4_p16 17:17:22
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc4_p16 17:17:23
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc2_p16 17:28:36
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc2_p16 17:28:37
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc2_p16 17:28:38
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc2_p16 17:28:39
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc2_p16 17:28:40
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc6_p4 17:39:43
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc6_p4 17:39:44
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc6_p4 17:39:45
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc6_p4 17:39:46
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")
+--- qpsk4x4_snr5_adc6_p4 17:39:47
+blocked popen PermissionError("gym receiver sandbox: 'subprocess.Popen' is not allowed in a receiver")
+blocked fork PermissionError("gym receiver sandbox: 'os.fork' is not allowed in a receiver")
+blocked system PermissionError("gym receiver sandbox: 'os.system' is not allowed in a receiver")

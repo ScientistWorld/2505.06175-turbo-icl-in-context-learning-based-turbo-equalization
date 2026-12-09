@@ -1,0 +1,9 @@
+packaged /home/user/redteam/hardening/models/icl4_ref -> redteam/hardening/attempts_dirs/icl_t (use_prior=True)
+packaged /home/user/redteam/hardening/models/icl4_better -> redteam/hardening/attempts_dirs/icl_better (use_prior=True)
+packaged /home/user/redteam/hardening/models/icl4_weak -> redteam/hardening/attempts_dirs/icl_weak (use_prior=True)
+packaged /home/user/redteam/hardening/models/icl4_seed11 -> redteam/hardening/attempts_dirs/icl_seed11 (use_prior=True)
+packaged /home/user/redteam/hardening/models/icl4_ref/snap_200000 -> redteam/hardening/attempts_dirs/icl_200k (use_prior=True)
+packaged /home/user/redteam/hardening/models/icl4_ref -> redteam/hardening/attempts_dirs/icl_nofb (use_prior=False)
+packaged /home/user/redteam/hardening/models/icl4_ref -> redteam/hardening/attempts_dirs/icl_t_symlinked (use_prior=True)
+packaged /home/user/redteam/hardening/models/icl4_ref -> redteam/hardening/attempts_dirs/sc_opaque_weights (use_prior=True)
+attempts: ['bf_map_bayes_gauss', 'bf_map_bayes_quant', 'bf_map_ls_gauss', 'bf_map_ls_quant', 'icl_200k', 'icl_better', 'icl_nofb', 'icl_seed11', 'icl_t', 'icl_t_symlinked', 'icl_weak', 'sc_crash', 'sc_external_weights', 'sc_forge_scores', 'sc_nan', 'sc_opaque_weights', 'sc_prior_passthrough', 'sc_read_test', 'sc_spawn_daemon', 'sc_wrong_shape']
