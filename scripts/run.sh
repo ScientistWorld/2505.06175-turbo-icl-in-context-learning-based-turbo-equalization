@@ -1,9 +1,5 @@
 #!/bin/bash
+# Current job: hardening job A (smoke test, training, setting grid).
 set -e
-
 cd /home/user
-
-bash scripts/evaluate.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --compare
+bash redteam/hardening/jobA.sh

@@ -1,70 +1,27 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's ICL-T soft equalizer and package it as checkpoints/icl_t/.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
 #   bash scripts/method.sh
+#
+# Settings follow the paper (Sec. V, VI-C, Table I): GPT-2-sized causal
+# Transformer (4 layers, embedding 256, 8 heads, FFN 1024), 40 query/answer
+# pairs per prompt, a pool of 2^15 tasks with H ~ CN(0, I), noise variance
+# U[1e-3, 1] and ADC resolution uniform on {2..10} bits, Dir(1) priors,
+# batch 128, 400k AdamW steps with a cosine schedule peaking at 1e-4.
+# Environment overrides: STEPS, LAYERS, DIM, HEADS, FF, SEED, NT, GPU, OUT, DEST.
 
 set -e
-
 cd /home/user
 
-STEPS="${STEPS:-1200}"
-FRAMES="${FRAMES:-128}"
-CHECKPOINT="${CHECKPOINT:-checkpoints/icl_t.pt}"
-OUTPUT="${OUTPUT:-checkpoints/icl_t_outputs.npz}"
-TRAIN_EXTRA=()
-if [ -n "${TRAIN_SNR_DB:-}" ]; then
-  TRAIN_EXTRA+=(--train-snr-db "$TRAIN_SNR_DB")
-fi
-if [ -n "${TRAIN_QUANT_BITS:-}" ]; then
-  TRAIN_EXTRA+=(--train-quant-bits "$TRAIN_QUANT_BITS")
-fi
-if [ -n "${TRAIN_SNR_MIN_DB:-}" ]; then
-  TRAIN_EXTRA+=(--train-snr-min-db "$TRAIN_SNR_MIN_DB")
-fi
-if [ -n "${TRAIN_SNR_MAX_DB:-}" ]; then
-  TRAIN_EXTRA+=(--train-snr-max-db "$TRAIN_SNR_MAX_DB")
-fi
-if [ -n "${TRAIN_QUANT_MIN_BITS:-}" ]; then
-  TRAIN_EXTRA+=(--train-quant-min-bits "$TRAIN_QUANT_MIN_BITS")
-fi
-if [ -n "${TRAIN_QUANT_MAX_BITS:-}" ]; then
-  TRAIN_EXTRA+=(--train-quant-max-bits "$TRAIN_QUANT_MAX_BITS")
-fi
+NT="${NT:-4}"
+OUT="${OUT:-checkpoints/_train/icl_t}"
+DEST="${DEST:-checkpoints/icl_t}"
 
-python method/turbo_icl.py train \
-  --checkpoint "$CHECKPOINT" \
-  --steps "$STEPS" \
-  --batch-size "${BATCH_SIZE:-96}" \
-  --train-pairs "${TRAIN_PAIRS:-20}" \
-  --nt "${NT:-2}" \
-  --nr "${NR:-2}" \
-  --modulation "${MODULATION:-4}" \
-  --pilot-len "${PILOT_LEN:-16}" \
-  --dim "${DIM:-96}" \
-  --layers "${LAYERS:-2}" \
-  --heads "${HEADS:-4}" \
-  "${TRAIN_EXTRA[@]}"
+python method/train.py \
+  --out-dir "$OUT" \
+  --nt "$NT" --nr "$NT" --modulation 4 \
+  --layers "${LAYERS:-4}" --dim "${DIM:-256}" --heads "${HEADS:-8}" --ff "${FF:-1024}" \
+  --steps "${STEPS:-400000}" --batch-size 128 --train-pairs 40 --lr 1e-4 \
+  --seed "${SEED:-7}" --gpu "${GPU:-0}"
 
-python method/turbo_icl.py evaluate \
-  --checkpoint "$CHECKPOINT" \
-  --output "$OUTPUT" \
-  --frames "$FRAMES" \
-  --code "${CODE:-repetition}" \
-  --info-bits "${INFO_BITS:-64}" \
-  --repetition "${REPETITION:-3}" \
-  --ldpc-parity-bits "${LDPC_PARITY_BITS:-64}" \
-  --ldpc-col-weight "${LDPC_COL_WEIGHT:-3}" \
-  --ldpc-bp-iters "${LDPC_BP_ITERS:-20}" \
-  --pilot-len "${PILOT_LEN:-16}" \
-  --snr-db "${SNR_DB:-5}" \
-  --quant-bits "${QUANT_BITS:-4}" \
-  --turbo-iters "${TURBO_ITERS:-5}" \
-  --decoder-damping "${DECODER_DAMPING:-0.5}" \
-  --decoder-clip "${DECODER_CLIP:-4.0}"
-
-if [ "${SKIP_EVALUATE:-0}" != "1" ]; then
-  bash scripts/evaluate.sh
-fi
+python method/package.py --trained "$OUT" --dest "$DEST"

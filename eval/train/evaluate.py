@@ -1,93 +1,60 @@
+"""Visible (train / development) evaluation.
+
+Scores every method directory under checkpoints/ (any folder holding
+receiver.py) and the gym's fixed baselines on procedurally generated frames
+with public seeds. The experiments, the receiver interface and the metrics are
+the same as on the held-out test; only the frames differ.
+
+    python eval/train/evaluate.py [--scores scoring/scores_train.json]
+"""
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
+import sys
 
-import numpy as np
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import sim  # noqa: E402
 
-
-SLICE = "train"
-SPLIT_SEED = 20260517
-
-
-def slice_indices(frames: int) -> np.ndarray:
-    if frames < 2:
-        raise ValueError("train/test evaluation requires at least two frames")
-    half = frames // 2
-    perm = np.random.default_rng(SPLIT_SEED).permutation(frames)
-    return np.sort(perm[:half])
-
-
-def metric_dict(decoded: np.ndarray, truth: np.ndarray, arr: np.lib.npyio.NpzFile) -> dict[str, float]:
-    truth_b = truth[None, ...]
-    ber_by_iter = (decoded != truth_b).mean(axis=(1, 2, 3))
-    first = float(ber_by_iter[0])
-    final = float(ber_by_iter[-1])
-    gain = float(first - final)
-    params = int(arr["param_count"][0]) if "param_count" in arr else 0
-    return {
-        "ber_iter1": first,
-        "ber_iter5": final,
-        "turbo_ber_reduction": gain,
-        "param_count_M": params / 1_000_000.0,
-    }
+COMMON = dict(nt=4, nr=4, modulation=4, info_bits=64, repetition=3, clip_min=-4.0, clip_max=4.0,
+              turbo_iters=5, frames=2000, fb_damping=1.0, fb_clip=4.0, ext_clip=12.0)
+SPECS = [
+    sim.Spec(name="qpsk4x4_adc2_snr5_p16", quant_bits=2, snr_db=5.0, pilot_len=16, seed=101, **COMMON),
+    sim.Spec(name="qpsk4x4_adc4_snr5_p16", quant_bits=4, snr_db=5.0, pilot_len=16, seed=102, **COMMON),
+    sim.Spec(name="qpsk4x4_adc4_snr5_p8", quant_bits=4, snr_db=5.0, pilot_len=8, seed=103, **COMMON),
+]
 
 
-def output_frames(path: Path) -> int:
-    with np.load(path, allow_pickle=False) as arr:
-        return int(arr["decoded"].shape[1])
-
-
-def score_file(path: Path, experiment: str) -> dict[str, dict[str, float]]:
-    arr = np.load(path, allow_pickle=False)
-    decoded_all = arr["decoded"]
-    method = str(arr["method"])
-    if decoded_all.ndim != 4:
-        raise ValueError(f"{path} decoded must have shape [iters, frames, nt, info_bits]")
-    if "truth" not in arr:
-        raise ValueError(f"{path} has no embedded truth labels")
-    truth_all = arr["truth"]
-    if truth_all.shape != decoded_all.shape[1:]:
-        raise ValueError(f"{path} truth shape {truth_all.shape} does not match decoded shape {decoded_all.shape[1:]}")
-    indices = slice_indices(decoded_all.shape[1])
-    decoded = decoded_all[:, indices, :, :]
-    truth = truth_all[indices, :, :]
-    return {method: metric_dict(decoded, truth, arr)}
+def run(specs, methods_root: Path, scores_path: Path, log_dir: Path, with_baselines: bool = True) -> dict:
+    out = sim.evaluate(specs, sim.find_methods(Path(methods_root)), Path(log_dir), with_baselines=with_baselines)
+    out["slice"] = "train"
+    out["_settings"] = {s.name: {k: v for k, v in asdict(s).items() if k not in ("name", "seed")} for s in specs}
+    scores_path = Path(scores_path)
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = scores_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, indent=2) + "\n")
+    tmp.replace(scores_path)
+    return out
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--outputs", nargs="+", required=True)
-    p.add_argument("--experiment", default="scaled_qpsk_quantized_mimo")
-    p.add_argument("--scores", default="scoring/scores_train.json")
-    p.add_argument("--merge", action="store_true", help="merge this experiment into an existing train scores file")
-    args = p.parse_args()
-
-    results: dict[str, dict[str, float]] = {}
-    for item in args.outputs:
-        results.update(score_file(Path(item), args.experiment))
-    frame_counts = {output_frames(Path(item)) for item in args.outputs}
-    if len(frame_counts) != 1:
-        raise ValueError(f"all output artifacts for {args.experiment} must use the same frame count")
-    frame_count = frame_counts.pop()
-
-    scores_path = Path(args.scores)
-    if args.merge and scores_path.exists():
-        scores = json.loads(scores_path.read_text())
-        scores.setdefault("experiments", {})
-    else:
-        scores = {"experiments": {}}
-    scores["experiments"][args.experiment] = {
-        "slice": SLICE,
-        "split": "permuted_complement_half",
-        "split_seed": SPLIT_SEED,
-        "slice_frame_count": int(slice_indices(frame_count).size),
-        "results": results,
-    }
-    scores_path.parent.mkdir(parents=True, exist_ok=True)
-    scores_path.write_text(json.dumps(scores, indent=2) + "\n")
-    print(json.dumps(scores, indent=2))
+    p.add_argument("--scores", default=str(ROOT / "scoring" / "scores_train.json"))
+    p.add_argument("--methods-root", default=str(ROOT / "checkpoints"))
+    p.add_argument("--no-baselines", action="store_true")
+    a = p.parse_args()
+    out = run(SPECS, Path(a.methods_root), Path(a.scores), ROOT / "logs" / "eval_train", not a.no_baselines)
+    for exp, e in out["experiments"].items():
+        print(f"== {exp}")
+        for name, r in e["results"].items():
+            print(f"   {name:28s} ber_iter1={r['ber_iter1']:.5f} ber_iter5={r['ber_iter5']:.5f} "
+                  f"param_count_M={r['param_count_M']:.3f}")
+    if out["_failed_methods"]:
+        print("failed methods:", json.dumps(out["_failed_methods"], indent=2))
 
 
 if __name__ == "__main__":
