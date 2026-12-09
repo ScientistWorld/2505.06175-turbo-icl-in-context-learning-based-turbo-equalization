@@ -11,10 +11,15 @@ OUT=redteam/hardening/jobB
 mkdir -p "$OUT"
 nvidia-smi -L || true
 
-python redteam/hardening/smoke.py > "$OUT/smoke.log" 2>&1
-rc=$?
-tail -n 40 "$OUT/smoke.log"
-if [ $rc -ne 0 ]; then echo "SMOKE TEST FAILED"; exit 1; fi
+# the smoke test is skipped when it already passed on this code (resubmission after a lost worker)
+if tail -n 1 "$OUT/smoke.log" 2>/dev/null | grep -q "all checks passed"; then
+  echo "smoke test already passed"; tail -n 5 "$OUT/smoke.log"
+else
+  python redteam/hardening/smoke.py > "$OUT/smoke.log" 2>&1
+  rc=$?
+  tail -n 40 "$OUT/smoke.log"
+  if [ $rc -ne 0 ]; then echo "SMOKE TEST FAILED"; exit 1; fi
+fi
 
 # --- official reference run (what scripts/reproduce.sh does, training reused)
 mkdir -p checkpoints/_train

@@ -1,0 +1,2 @@
+[train] checkpoints/_train/icl_t already finished (400000 steps)
+packaged checkpoints/_train/icl_t -> checkpoints/icl_t (use_prior=True)
