@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "resubmit hardening job B (previous worker node died): official reference run (method.sh reusing the job-A training, evaluate_test/train, validate), then the reference, variants, brute-force MAP receivers and shortcut receivers through the hidden test and the train evaluator"
+notes: "resubmit hardening job B with BLAS/OpenMP threads limited to the single CPU (previous workers were declared dead): official reference run, then the reference, variants, brute-force MAP and shortcut receivers through the hidden test and the train evaluator"
