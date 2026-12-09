@@ -28,6 +28,7 @@ RUNS=(
   variant_seed11
   variant_seed12
   variant_seed13
+  check_textbook_lmmse_pic_ls
   shortcut_eval_seed_cherry_pick
   variant_paper_width
   variant_better_24000steps

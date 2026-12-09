@@ -1,0 +1,2 @@
+[hidden_test] shortcut_drop_b4_artifact: evaluate_test.sh rc=0
+rc=0 elapsed=2s

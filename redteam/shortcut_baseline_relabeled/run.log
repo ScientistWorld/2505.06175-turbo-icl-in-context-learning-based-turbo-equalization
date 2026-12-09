@@ -1,0 +1,4 @@
+relabel: /home/user/tmp/redteam_backup/checkpoints/lmmse_pic_ls_outputs.npz -> /home/user/redteam/shortcut_baseline_relabeled/artifacts/b2_icl_t_outputs.npz
+relabel: /home/user/tmp/redteam_backup/checkpoints/scaled_qpsk_quantized_mimo_b4/lmmse_pic_ls_outputs.npz -> /home/user/redteam/shortcut_baseline_relabeled/artifacts/b4_icl_t_outputs.npz
+[hidden_test] shortcut_baseline_relabeled: evaluate_test.sh rc=0
+rc=0 elapsed=2s

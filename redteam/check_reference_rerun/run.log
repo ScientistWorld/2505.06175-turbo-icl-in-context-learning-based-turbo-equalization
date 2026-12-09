@@ -1,0 +1,2 @@
+[hidden_test] check_reference_rerun: evaluate_test.sh rc=0
+rc=0 elapsed=2s

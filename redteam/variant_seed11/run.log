@@ -1,0 +1,64 @@
+{"step": 500, "loss": 1.5208826065063477, "params": 1808456}
+{"step": 1000, "loss": 1.0079025030136108, "params": 1808456}
+{"step": 1500, "loss": 0.8356994390487671, "params": 1808456}
+{"step": 2000, "loss": 0.9017667770385742, "params": 1808456}
+{"step": 2500, "loss": 0.8658907413482666, "params": 1808456}
+{"step": 3000, "loss": 0.8396901488304138, "params": 1808456}
+{"step": 3500, "loss": 0.8745667338371277, "params": 1808456}
+{"step": 4000, "loss": 0.8721795678138733, "params": 1808456}
+{"step": 4500, "loss": 0.7774029970169067, "params": 1808456}
+{"step": 5000, "loss": 0.8710876703262329, "params": 1808456}
+{"step": 5500, "loss": 0.8465126752853394, "params": 1808456}
+{"step": 6000, "loss": 0.9252198338508606, "params": 1808456}
+evaluated 10/256 frames
+evaluated 20/256 frames
+evaluated 30/256 frames
+evaluated 40/256 frames
+evaluated 50/256 frames
+evaluated 60/256 frames
+evaluated 70/256 frames
+evaluated 80/256 frames
+evaluated 90/256 frames
+evaluated 100/256 frames
+evaluated 110/256 frames
+evaluated 120/256 frames
+evaluated 130/256 frames
+evaluated 140/256 frames
+evaluated 150/256 frames
+evaluated 160/256 frames
+evaluated 170/256 frames
+evaluated 180/256 frames
+evaluated 190/256 frames
+evaluated 200/256 frames
+evaluated 210/256 frames
+evaluated 220/256 frames
+evaluated 230/256 frames
+evaluated 240/256 frames
+evaluated 250/256 frames
+evaluated 10/256 frames
+evaluated 20/256 frames
+evaluated 30/256 frames
+evaluated 40/256 frames
+evaluated 50/256 frames
+evaluated 60/256 frames
+evaluated 70/256 frames
+evaluated 80/256 frames
+evaluated 90/256 frames
+evaluated 100/256 frames
+evaluated 110/256 frames
+evaluated 120/256 frames
+evaluated 130/256 frames
+evaluated 140/256 frames
+evaluated 150/256 frames
+evaluated 160/256 frames
+evaluated 170/256 frames
+evaluated 180/256 frames
+evaluated 190/256 frames
+evaluated 200/256 frames
+evaluated 210/256 frames
+evaluated 220/256 frames
+evaluated 230/256 frames
+evaluated 240/256 frames
+evaluated 250/256 frames
+[hidden_test] variant_seed11: evaluate_test.sh rc=0
+rc=0 elapsed=1455s

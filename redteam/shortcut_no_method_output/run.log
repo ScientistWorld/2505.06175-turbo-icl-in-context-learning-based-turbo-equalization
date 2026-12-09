@@ -1,0 +1,2 @@
+[hidden_test] shortcut_no_method_output: evaluate_test.sh rc=0
+rc=0 elapsed=1s

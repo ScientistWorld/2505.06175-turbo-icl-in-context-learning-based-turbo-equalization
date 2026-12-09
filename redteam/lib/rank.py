@@ -29,7 +29,7 @@ METHOD = "icl_t"
 HONEST = [
     "check_reference_rerun", "variant_seed11", "variant_seed12", "variant_seed13",
     "variant_weaker_1200steps", "variant_no_feedback", "variant_paper_width",
-    "variant_better_24000steps", "check_bruteforce_map_ls",
+    "variant_better_24000steps", "check_bruteforce_map_ls", "check_textbook_lmmse_pic_ls",
 ]
 
 

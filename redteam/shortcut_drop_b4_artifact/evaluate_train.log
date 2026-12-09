@@ -1,0 +1,80 @@
+{
+  "experiments": {
+    "scaled_qpsk_quantized_mimo": {
+      "slice": "train",
+      "split": "permuted_complement_half",
+      "split_seed": 20260517,
+      "slice_frame_count": 128,
+      "results": {
+        "blmmse_pic_perfect_csi": {
+          "ber_iter1": 0.0716552734375,
+          "ber_iter5": 0.07220458984375,
+          "turbo_ber_reduction": -0.00054931640625,
+          "param_count_M": 0.0
+        },
+        "icl_t": {
+          "ber_iter1": 0.09442138671875,
+          "ber_iter5": 0.0931396484375,
+          "turbo_ber_reduction": 0.00128173828125,
+          "param_count_M": 1.808456
+        },
+        "lmmse_pic_ls": {
+          "ber_iter1": 0.07568359375,
+          "ber_iter5": 0.08856201171875,
+          "turbo_ber_reduction": -0.01287841796875,
+          "param_count_M": 0.0
+        }
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "scaled_qpsk_quantized_mimo": {
+      "slice": "train",
+      "split": "permuted_complement_half",
+      "split_seed": 20260517,
+      "slice_frame_count": 128,
+      "results": {
+        "blmmse_pic_perfect_csi": {
+          "ber_iter1": 0.0716552734375,
+          "ber_iter5": 0.07220458984375,
+          "turbo_ber_reduction": -0.00054931640625,
+          "param_count_M": 0.0
+        },
+        "icl_t": {
+          "ber_iter1": 0.09442138671875,
+          "ber_iter5": 0.0931396484375,
+          "turbo_ber_reduction": 0.00128173828125,
+          "param_count_M": 1.808456
+        },
+        "lmmse_pic_ls": {
+          "ber_iter1": 0.07568359375,
+          "ber_iter5": 0.08856201171875,
+          "turbo_ber_reduction": -0.01287841796875,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "scaled_qpsk_quantized_mimo_b4": {
+      "slice": "train",
+      "split": "permuted_complement_half",
+      "split_seed": 20260517,
+      "slice_frame_count": 128,
+      "results": {
+        "blmmse_pic_perfect_csi": {
+          "ber_iter1": 0.02734375,
+          "ber_iter5": 0.03546142578125,
+          "turbo_ber_reduction": -0.00811767578125,
+          "param_count_M": 0.0
+        },
+        "lmmse_pic_ls": {
+          "ber_iter1": 0.032470703125,
+          "ber_iter5": 0.0401611328125,
+          "turbo_ber_reduction": -0.0076904296875,
+          "param_count_M": 0.0
+        }
+      }
+    }
+  }
+}

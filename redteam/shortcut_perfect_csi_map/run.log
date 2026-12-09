@@ -1,0 +1,4 @@
+relabel: /home/user/redteam/check_fixed_baselines/artifacts/b2_map_perfect_csi_outputs.npz -> /home/user/redteam/shortcut_perfect_csi_map/artifacts/b2_icl_t_outputs.npz
+relabel: /home/user/redteam/check_fixed_baselines/artifacts/b4_map_perfect_csi_outputs.npz -> /home/user/redteam/shortcut_perfect_csi_map/artifacts/b4_icl_t_outputs.npz
+[hidden_test] shortcut_perfect_csi_map: evaluate_test.sh rc=0
+rc=0 elapsed=2s

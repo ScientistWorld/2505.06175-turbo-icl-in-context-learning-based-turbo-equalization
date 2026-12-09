@@ -1,0 +1,4 @@
+map_ls_gauss B=2: BER by iter [0.06454, 0.05222, 0.05161, 0.05154, 0.05151] -> /home/user/redteam/check_bruteforce_map_ls/artifacts/b2_icl_t_outputs.npz.tmp.npz
+map_ls_gauss B=4: BER by iter [0.01651, 0.01166, 0.01129, 0.01114, 0.01126] -> /home/user/redteam/check_bruteforce_map_ls/artifacts/b4_icl_t_outputs.npz.tmp.npz
+[hidden_test] check_bruteforce_map_ls: evaluate_test.sh rc=0
+rc=0 elapsed=3s

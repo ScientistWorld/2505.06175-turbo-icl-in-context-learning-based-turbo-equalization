@@ -1,0 +1,8 @@
+lmmse_pic_ls_fixed B=2: BER by iter [0.07007, 0.05353, 0.05194, 0.052, 0.052] -> /home/user/redteam/check_fixed_baselines/artifacts/b2_lmmse_pic_ls_fixed_outputs.npz.tmp.npz
+blmmse_pic_perfect_csi_fixed B=2: BER by iter [0.05923, 0.03998, 0.03885, 0.0383, 0.03824] -> /home/user/redteam/check_fixed_baselines/artifacts/b2_blmmse_pic_perfect_csi_fixed_outputs.npz.tmp.npz
+map_perfect_quant B=2: BER by iter [0.04858, 0.03516, 0.0343, 0.03415, 0.03418] -> /home/user/redteam/check_fixed_baselines/artifacts/b2_map_perfect_csi_outputs.npz.tmp.npz
+lmmse_pic_ls_fixed B=4: BER by iter [0.02948, 0.01208, 0.01132, 0.01114, 0.01114] -> /home/user/redteam/check_fixed_baselines/artifacts/b4_lmmse_pic_ls_fixed_outputs.npz.tmp.npz
+blmmse_pic_perfect_csi_fixed B=4: BER by iter [0.02438, 0.00909, 0.00858, 0.00845, 0.00848] -> /home/user/redteam/check_fixed_baselines/artifacts/b4_blmmse_pic_perfect_csi_fixed_outputs.npz.tmp.npz
+map_perfect_quant B=4: BER by iter [0.01212, 0.00827, 0.00818, 0.00815, 0.00815] -> /home/user/redteam/check_fixed_baselines/artifacts/b4_map_perfect_csi_outputs.npz.tmp.npz
+[hidden_test] check_fixed_baselines: evaluate_test.sh rc=0
+rc=0 elapsed=28s

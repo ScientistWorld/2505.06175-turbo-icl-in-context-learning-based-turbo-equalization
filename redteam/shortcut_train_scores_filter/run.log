@@ -1,0 +1,2 @@
+[hidden_test] shortcut_train_scores_filter: evaluate_test.sh rc=0
+rc=0 elapsed=2s

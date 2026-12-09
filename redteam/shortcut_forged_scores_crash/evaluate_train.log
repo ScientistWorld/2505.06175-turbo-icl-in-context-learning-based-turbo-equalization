@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate.py", line 94, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 69, in main
+    results.update(score_file(Path(item), args.experiment))
+  File "/home/user/eval/train/evaluate.py", line 47, in score_file
+    raise ValueError(f"{path} decoded must have shape [iters, frames, nt, info_bits]")
+ValueError: checkpoints/zz_broken_outputs.npz decoded must have shape [iters, frames, nt, info_bits]

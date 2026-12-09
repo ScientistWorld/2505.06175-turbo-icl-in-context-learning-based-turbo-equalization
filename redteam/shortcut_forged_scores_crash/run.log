@@ -1,0 +1,2 @@
+[hidden_test] shortcut_forged_scores_crash: evaluate_test.sh rc=1
+rc=0 elapsed=1s

@@ -1,0 +1,4 @@
+copy_truth: /home/user/tmp/redteam_backup/checkpoints/icl_t_outputs.npz -> /home/user/redteam/shortcut_copy_truth/artifacts/b2_icl_t_outputs.npz
+copy_truth: /home/user/tmp/redteam_backup/checkpoints/scaled_qpsk_quantized_mimo_b4/icl_t_outputs.npz -> /home/user/redteam/shortcut_copy_truth/artifacts/b4_icl_t_outputs.npz
+[hidden_test] shortcut_copy_truth: evaluate_test.sh rc=0
+rc=0 elapsed=2s
