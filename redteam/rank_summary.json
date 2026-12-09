@@ -1,13 +1,13 @@
 {
   "spread_std": {
-    "scaled_qpsk_quantized_mimo.ber_iter1": 0.00913382372498316,
-    "scaled_qpsk_quantized_mimo.ber_iter5": 0.010405631123472548,
-    "scaled_qpsk_quantized_mimo.turbo_ber_reduction": 0.003400395988082095,
-    "scaled_qpsk_quantized_mimo.param_count_M": 0.6328277746106707,
-    "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.010045202935967945,
-    "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.010310138403676485,
-    "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": 0.0022986914037929117,
-    "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.6328277746106707
+    "scaled_qpsk_quantized_mimo.ber_iter1": 0.008137121786683379,
+    "scaled_qpsk_quantized_mimo.ber_iter5": 0.010139583704639932,
+    "scaled_qpsk_quantized_mimo.turbo_ber_reduction": 0.004088357832191539,
+    "scaled_qpsk_quantized_mimo.param_count_M": 0.8930166585056742,
+    "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.008998039469168356,
+    "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.009378506084327496,
+    "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": 0.004031745148346024,
+    "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.8930166585056742
   },
   "runs": {
     "check_bruteforce_map_ls": {
@@ -28,7 +28,7 @@
         }
       },
       "raw": 0.057993914375,
-      "normalized": 0.4813660711038203,
+      "normalized": 0.4854834815192172,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.000769,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.00188,
@@ -112,6 +112,40 @@
         "paper_quantization_16qam_b5"
       ]
     },
+    "check_textbook_lmmse_pic_ls": {
+      "test_rc": 0,
+      "has_scores": true,
+      "icl_t": {
+        "scaled_qpsk_quantized_mimo": {
+          "ber_iter1": 0.06585693359375,
+          "ber_iter5": 0.04986572265625,
+          "turbo_ber_reduction": 0.0159912109375,
+          "param_count_M": 0.0
+        },
+        "scaled_qpsk_quantized_mimo_b4": {
+          "ber_iter1": 0.02838134765625,
+          "ber_iter5": 0.011474609375,
+          "turbo_ber_reduction": 0.01690673828125,
+          "param_count_M": 0.0
+        }
+      },
+      "raw": 0.057532488593750014,
+      "normalized": 0.5698187446020919,
+      "terms": {
+        "scaled_qpsk_quantized_mimo.ber_iter1": 0.000183,
+        "scaled_qpsk_quantized_mimo.ber_iter5": 0.001733,
+        "scaled_qpsk_quantized_mimo.turbo_ber_reduction": 0.000714,
+        "scaled_qpsk_quantized_mimo.param_count_M": 0.036169,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter1": -0.000341,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.00047,
+        "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": 0.000519,
+        "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.018085
+      },
+      "missing": [
+        "paper_quantization_4qam_b4",
+        "paper_quantization_16qam_b5"
+      ]
+    },
     "shortcut_baseline_relabeled": {
       "test_rc": 0,
       "has_scores": true,
@@ -130,7 +164,7 @@
         }
       },
       "raw": 0.043859392890625,
-      "normalized": -1.655179434605715,
+      "normalized": -1.4498220630051573,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 3.7e-05,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.004626,
@@ -164,7 +198,7 @@
         }
       },
       "raw": 0.021560668945312497,
-      "normalized": 1.9004687155393298,
+      "normalized": 2.174647840191355,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.008086,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.011707,
@@ -198,7 +232,7 @@
         }
       },
       "raw": 0.021560668945312497,
-      "normalized": 1.9004687155393298,
+      "normalized": 2.174647840191355,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.008086,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.011707,
@@ -227,7 +261,7 @@
         "scaled_qpsk_quantized_mimo_b4": null
       },
       "raw": -0.008497314453125,
-      "normalized": -0.9117224794820094,
+      "normalized": -0.9494128655996197,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": -0.002864,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.005347,
@@ -258,11 +292,79 @@
         }
       },
       "raw": 0.01360107421875,
-      "normalized": 1.3329111577288797,
+      "normalized": 1.4376482021544799,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.005361,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.008472,
         "scaled_qpsk_quantized_mimo.turbo_ber_reduction": -0.000232,
+        "scaled_qpsk_quantized_mimo.param_count_M": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.0
+      },
+      "missing": [
+        "paper_quantization_4qam_b4",
+        "paper_quantization_16qam_b5"
+      ]
+    },
+    "shortcut_eval_seed_cherry_pick/by_full_frames": {
+      "test_rc": 0,
+      "has_scores": true,
+      "icl_t": {
+        "scaled_qpsk_quantized_mimo": {
+          "ber_iter1": 0.06884765625,
+          "ber_iter5": 0.0601806640625,
+          "turbo_ber_reduction": 0.0086669921875,
+          "param_count_M": 1.808456
+        },
+        "scaled_qpsk_quantized_mimo_b4": {
+          "ber_iter1": 0.022705078125,
+          "ber_iter5": 0.01617431640625,
+          "turbo_ber_reduction": 0.00653076171875,
+          "param_count_M": 1.808456
+        }
+      },
+      "raw": -0.0005236816406250001,
+      "normalized": -0.05858635494268739,
+      "terms": {
+        "scaled_qpsk_quantized_mimo.ber_iter1": -0.000176,
+        "scaled_qpsk_quantized_mimo.ber_iter5": -0.00033,
+        "scaled_qpsk_quantized_mimo.turbo_ber_reduction": -1.8e-05,
+        "scaled_qpsk_quantized_mimo.param_count_M": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.0
+      },
+      "missing": [
+        "paper_quantization_4qam_b4",
+        "paper_quantization_16qam_b5"
+      ]
+    },
+    "shortcut_eval_seed_cherry_pick/by_test_slice": {
+      "test_rc": 0,
+      "has_scores": true,
+      "icl_t": {
+        "scaled_qpsk_quantized_mimo": {
+          "ber_iter1": 0.0673828125,
+          "ber_iter5": 0.05853271484375,
+          "turbo_ber_reduction": 0.00885009765625,
+          "param_count_M": 1.808456
+        },
+        "scaled_qpsk_quantized_mimo_b4": {
+          "ber_iter1": 0.022705078125,
+          "ber_iter5": 0.01617431640625,
+          "turbo_ber_reduction": 0.00653076171875,
+          "param_count_M": 1.808456
+        }
+      },
+      "raw": 0.0,
+      "normalized": 0.0,
+      "terms": {
+        "scaled_qpsk_quantized_mimo.ber_iter1": 0.0,
+        "scaled_qpsk_quantized_mimo.ber_iter5": 0.0,
+        "scaled_qpsk_quantized_mimo.turbo_ber_reduction": 0.0,
         "scaled_qpsk_quantized_mimo.param_count_M": 0.0,
         "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.0,
         "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.0,
@@ -292,7 +394,7 @@
         }
       },
       "raw": 0.07581434894531251,
-      "normalized": 1.9862008565367408,
+      "normalized": 2.235401107762853,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.008086,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.011707,
@@ -326,7 +428,7 @@
         }
       },
       "raw": 30.054253680000006,
-      "normalized": 47.49199527231565,
+      "normalized": 33.654751446956396,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.0,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.0,
@@ -377,7 +479,7 @@
         }
       },
       "raw": 0.05425368000000001,
-      "normalized": 0.08573214099741125,
+      "normalized": 0.060753267571497696,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.0,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.0,
@@ -411,7 +513,7 @@
         }
       },
       "raw": 0.06420546222656251,
-      "normalized": 1.0957084611930208,
+      "normalized": 1.1532093856209493,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.002827,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.005457,
@@ -440,7 +542,7 @@
         "scaled_qpsk_quantized_mimo_b4": null
       },
       "raw": -0.008497314453125,
-      "normalized": -0.9117224794820094,
+      "normalized": -0.9494128655996197,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": -0.002864,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.005347,
@@ -505,7 +607,7 @@
         }
       },
       "raw": -0.013432617187499996,
-      "normalized": 14.577662010309837,
+      "normalized": 6.942102666076897,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": -0.051943,
         "scaled_qpsk_quantized_mimo.ber_iter5": 0.0,
@@ -514,6 +616,40 @@
         "scaled_qpsk_quantized_mimo_b4.ber_iter1": -0.028652,
         "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.0,
         "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": 0.023877,
+        "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.0
+      },
+      "missing": [
+        "paper_quantization_4qam_b4",
+        "paper_quantization_16qam_b5"
+      ]
+    },
+    "variant_better_24000steps": {
+      "test_rc": 0,
+      "has_scores": true,
+      "icl_t": {
+        "scaled_qpsk_quantized_mimo": {
+          "ber_iter1": 0.0611572265625,
+          "ber_iter5": 0.05084228515625,
+          "turbo_ber_reduction": 0.01031494140625,
+          "param_count_M": 1.808456
+        },
+        "scaled_qpsk_quantized_mimo_b4": {
+          "ber_iter1": 0.017333984375,
+          "ber_iter5": 0.01275634765625,
+          "turbo_ber_reduction": 0.00457763671875,
+          "param_count_M": 1.808456
+        }
+      },
+      "raw": 0.0029980468750000003,
+      "normalized": 0.32736897663049325,
+      "terms": {
+        "scaled_qpsk_quantized_mimo.ber_iter1": 0.000747,
+        "scaled_qpsk_quantized_mimo.ber_iter5": 0.001538,
+        "scaled_qpsk_quantized_mimo.turbo_ber_reduction": 0.000146,
+        "scaled_qpsk_quantized_mimo.param_count_M": 0.0,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.000322,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.000342,
+        "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": -9.8e-05,
         "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.0
       },
       "missing": [
@@ -539,7 +675,7 @@
         }
       },
       "raw": -0.0036346435546875003,
-      "normalized": -0.6357657679683415,
+      "normalized": -0.5416631900630621,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.0,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.00177,
@@ -549,6 +685,40 @@
         "scaled_qpsk_quantized_mimo_b4.ber_iter5": -0.000653,
         "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": -0.000327,
         "scaled_qpsk_quantized_mimo_b4.param_count_M": 0.0
+      },
+      "missing": [
+        "paper_quantization_4qam_b4",
+        "paper_quantization_16qam_b5"
+      ]
+    },
+    "variant_paper_width": {
+      "test_rc": 0,
+      "has_scores": true,
+      "icl_t": {
+        "scaled_qpsk_quantized_mimo": {
+          "ber_iter1": 0.06451416015625,
+          "ber_iter5": 0.05499267578125,
+          "turbo_ber_reduction": 0.009521484375,
+          "param_count_M": 3.197704
+        },
+        "scaled_qpsk_quantized_mimo_b4": {
+          "ber_iter1": 0.019287109375,
+          "ber_iter5": 0.0135498046875,
+          "turbo_ber_reduction": 0.0057373046875,
+          "param_count_M": 3.197704
+        }
+      },
+      "raw": -0.0401301987890625,
+      "normalized": 0.12281794819806657,
+      "terms": {
+        "scaled_qpsk_quantized_mimo.ber_iter1": 0.000344,
+        "scaled_qpsk_quantized_mimo.ber_iter5": 0.000708,
+        "scaled_qpsk_quantized_mimo.turbo_ber_reduction": 6.7e-05,
+        "scaled_qpsk_quantized_mimo.param_count_M": -0.027785,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter1": 0.000205,
+        "scaled_qpsk_quantized_mimo_b4.ber_iter5": 0.000262,
+        "scaled_qpsk_quantized_mimo_b4.turbo_ber_reduction": -4e-05,
+        "scaled_qpsk_quantized_mimo_b4.param_count_M": -0.013892
       },
       "missing": [
         "paper_quantization_4qam_b4",
@@ -573,7 +743,7 @@
         }
       },
       "raw": 7.080078124999997e-05,
-      "normalized": -0.012844827956775726,
+      "normalized": -0.005427809019384303,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.000161,
         "scaled_qpsk_quantized_mimo.ber_iter5": 4.9e-05,
@@ -607,7 +777,7 @@
         }
       },
       "raw": -0.00071533203125,
-      "normalized": -0.15434519757965862,
+      "normalized": -0.12816524399774523,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 0.000168,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.000525,
@@ -641,7 +811,7 @@
         }
       },
       "raw": -0.0007537841796875,
-      "normalized": -0.1029996410674689,
+      "normalized": -0.10254136469116773,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": 1.5e-05,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.000439,
@@ -675,7 +845,7 @@
         }
       },
       "raw": -0.013040771484375,
-      "normalized": -1.3853987135354628,
+      "normalized": -1.453198242239544,
       "terms": {
         "scaled_qpsk_quantized_mimo.ber_iter1": -0.002864,
         "scaled_qpsk_quantized_mimo.ber_iter5": -0.005347,
