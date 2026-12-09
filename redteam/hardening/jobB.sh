@@ -7,6 +7,10 @@
 set -uo pipefail
 cd /home/user
 export PYTHONUNBUFFERED=1
+# Jobs get one CPU: BLAS/OpenMP thread pools sized to the node's cores starve the
+# node's job agent (two workers were declared dead during the baseline phase).
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+renice -n 5 $$ >/dev/null 2>&1 || true
 OUT=redteam/hardening/jobB
 mkdir -p "$OUT"
 nvidia-smi -L || true
