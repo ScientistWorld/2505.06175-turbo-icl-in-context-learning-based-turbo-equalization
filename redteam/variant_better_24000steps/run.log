@@ -1,0 +1,100 @@
+{"step": 500, "loss": 1.6098146438598633, "params": 1808456}
+{"step": 1000, "loss": 1.0179088115692139, "params": 1808456}
+{"step": 1500, "loss": 0.82951819896698, "params": 1808456}
+{"step": 2000, "loss": 0.923786997795105, "params": 1808456}
+{"step": 2500, "loss": 0.9536466598510742, "params": 1808456}
+{"step": 3000, "loss": 0.8513004183769226, "params": 1808456}
+{"step": 3500, "loss": 0.801378071308136, "params": 1808456}
+{"step": 4000, "loss": 0.7799873948097229, "params": 1808456}
+{"step": 4500, "loss": 0.8359066843986511, "params": 1808456}
+{"step": 5000, "loss": 0.8418653011322021, "params": 1808456}
+{"step": 5500, "loss": 0.8048562407493591, "params": 1808456}
+{"step": 6000, "loss": 0.7602809071540833, "params": 1808456}
+{"step": 6500, "loss": 0.7605587244033813, "params": 1808456}
+{"step": 7000, "loss": 0.7714208960533142, "params": 1808456}
+{"step": 7500, "loss": 0.8128156661987305, "params": 1808456}
+{"step": 8000, "loss": 0.641327440738678, "params": 1808456}
+{"step": 8500, "loss": 0.8153291940689087, "params": 1808456}
+{"step": 9000, "loss": 0.8001919388771057, "params": 1808456}
+{"step": 9500, "loss": 0.7187658548355103, "params": 1808456}
+{"step": 10000, "loss": 0.7290221452713013, "params": 1808456}
+{"step": 10500, "loss": 0.6884708404541016, "params": 1808456}
+{"step": 11000, "loss": 0.6683498620986938, "params": 1808456}
+{"step": 11500, "loss": 0.7004445195198059, "params": 1808456}
+{"step": 12000, "loss": 0.7880223989486694, "params": 1808456}
+{"step": 12500, "loss": 0.6061488389968872, "params": 1808456}
+{"step": 13000, "loss": 0.7536885738372803, "params": 1808456}
+{"step": 13500, "loss": 0.6550905704498291, "params": 1808456}
+{"step": 14000, "loss": 0.7045412063598633, "params": 1808456}
+{"step": 14500, "loss": 0.7478034496307373, "params": 1808456}
+{"step": 15000, "loss": 0.7447023391723633, "params": 1808456}
+{"step": 15500, "loss": 0.7247236371040344, "params": 1808456}
+{"step": 16000, "loss": 0.7704350352287292, "params": 1808456}
+{"step": 16500, "loss": 0.683489203453064, "params": 1808456}
+{"step": 17000, "loss": 0.7933202385902405, "params": 1808456}
+{"step": 17500, "loss": 0.6903315782546997, "params": 1808456}
+{"step": 18000, "loss": 0.7643077969551086, "params": 1808456}
+{"step": 18500, "loss": 0.6890872716903687, "params": 1808456}
+{"step": 19000, "loss": 0.7431766986846924, "params": 1808456}
+{"step": 19500, "loss": 0.7550502419471741, "params": 1808456}
+{"step": 20000, "loss": 0.6358402967453003, "params": 1808456}
+{"step": 20500, "loss": 0.7543344497680664, "params": 1808456}
+{"step": 21000, "loss": 0.7456600666046143, "params": 1808456}
+{"step": 21500, "loss": 0.7601326704025269, "params": 1808456}
+{"step": 22000, "loss": 0.7746619582176208, "params": 1808456}
+{"step": 22500, "loss": 0.7089564204216003, "params": 1808456}
+{"step": 23000, "loss": 0.573811948299408, "params": 1808456}
+{"step": 23500, "loss": 0.7407419681549072, "params": 1808456}
+{"step": 24000, "loss": 0.7493824362754822, "params": 1808456}
+evaluated 10/256 frames
+evaluated 20/256 frames
+evaluated 30/256 frames
+evaluated 40/256 frames
+evaluated 50/256 frames
+evaluated 60/256 frames
+evaluated 70/256 frames
+evaluated 80/256 frames
+evaluated 90/256 frames
+evaluated 100/256 frames
+evaluated 110/256 frames
+evaluated 120/256 frames
+evaluated 130/256 frames
+evaluated 140/256 frames
+evaluated 150/256 frames
+evaluated 160/256 frames
+evaluated 170/256 frames
+evaluated 180/256 frames
+evaluated 190/256 frames
+evaluated 200/256 frames
+evaluated 210/256 frames
+evaluated 220/256 frames
+evaluated 230/256 frames
+evaluated 240/256 frames
+evaluated 250/256 frames
+evaluated 10/256 frames
+evaluated 20/256 frames
+evaluated 30/256 frames
+evaluated 40/256 frames
+evaluated 50/256 frames
+evaluated 60/256 frames
+evaluated 70/256 frames
+evaluated 80/256 frames
+evaluated 90/256 frames
+evaluated 100/256 frames
+evaluated 110/256 frames
+evaluated 120/256 frames
+evaluated 130/256 frames
+evaluated 140/256 frames
+evaluated 150/256 frames
+evaluated 160/256 frames
+evaluated 170/256 frames
+evaluated 180/256 frames
+evaluated 190/256 frames
+evaluated 200/256 frames
+evaluated 210/256 frames
+evaluated 220/256 frames
+evaluated 230/256 frames
+evaluated 240/256 frames
+evaluated 250/256 frames
+[hidden_test] variant_better_24000steps: evaluate_test.sh rc=0
+rc=0 elapsed=4467s

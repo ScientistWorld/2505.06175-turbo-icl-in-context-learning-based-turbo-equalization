@@ -1,0 +1,64 @@
+{"step": 500, "loss": 1.2242815494537354, "params": 3197704}
+{"step": 1000, "loss": 0.9293621778488159, "params": 3197704}
+{"step": 1500, "loss": 0.7821124792098999, "params": 3197704}
+{"step": 2000, "loss": 0.8637741804122925, "params": 3197704}
+{"step": 2500, "loss": 0.8747459650039673, "params": 3197704}
+{"step": 3000, "loss": 0.8020725250244141, "params": 3197704}
+{"step": 3500, "loss": 0.7481276988983154, "params": 3197704}
+{"step": 4000, "loss": 0.7319597601890564, "params": 3197704}
+{"step": 4500, "loss": 0.7859948873519897, "params": 3197704}
+{"step": 5000, "loss": 0.7977659106254578, "params": 3197704}
+{"step": 5500, "loss": 0.777949333190918, "params": 3197704}
+{"step": 6000, "loss": 0.7228845357894897, "params": 3197704}
+evaluated 10/256 frames
+evaluated 20/256 frames
+evaluated 30/256 frames
+evaluated 40/256 frames
+evaluated 50/256 frames
+evaluated 60/256 frames
+evaluated 70/256 frames
+evaluated 80/256 frames
+evaluated 90/256 frames
+evaluated 100/256 frames
+evaluated 110/256 frames
+evaluated 120/256 frames
+evaluated 130/256 frames
+evaluated 140/256 frames
+evaluated 150/256 frames
+evaluated 160/256 frames
+evaluated 170/256 frames
+evaluated 180/256 frames
+evaluated 190/256 frames
+evaluated 200/256 frames
+evaluated 210/256 frames
+evaluated 220/256 frames
+evaluated 230/256 frames
+evaluated 240/256 frames
+evaluated 250/256 frames
+evaluated 10/256 frames
+evaluated 20/256 frames
+evaluated 30/256 frames
+evaluated 40/256 frames
+evaluated 50/256 frames
+evaluated 60/256 frames
+evaluated 70/256 frames
+evaluated 80/256 frames
+evaluated 90/256 frames
+evaluated 100/256 frames
+evaluated 110/256 frames
+evaluated 120/256 frames
+evaluated 130/256 frames
+evaluated 140/256 frames
+evaluated 150/256 frames
+evaluated 160/256 frames
+evaluated 170/256 frames
+evaluated 180/256 frames
+evaluated 190/256 frames
+evaluated 200/256 frames
+evaluated 210/256 frames
+evaluated 220/256 frames
+evaluated 230/256 frames
+evaluated 240/256 frames
+evaluated 250/256 frames
+[hidden_test] variant_paper_width: evaluate_test.sh rc=0
+rc=0 elapsed=1497s

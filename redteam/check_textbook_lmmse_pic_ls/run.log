@@ -1,0 +1,4 @@
+relabel: /home/user/redteam/check_fixed_baselines/artifacts/b2_lmmse_pic_ls_fixed_outputs.npz -> /home/user/redteam/check_textbook_lmmse_pic_ls/artifacts/b2_icl_t_outputs.npz
+relabel: /home/user/redteam/check_fixed_baselines/artifacts/b4_lmmse_pic_ls_fixed_outputs.npz -> /home/user/redteam/check_textbook_lmmse_pic_ls/artifacts/b4_icl_t_outputs.npz
+[hidden_test] check_textbook_lmmse_pic_ls: evaluate_test.sh rc=0
+rc=0 elapsed=2s
