@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "resubmit hardening job B with BLAS/OpenMP threads limited to the single CPU (previous workers were declared dead): official reference run, then the reference, variants, brute-force MAP and shortcut receivers through the hidden test and the train evaluator"
+notes: "Hardening finished (HARDENING.md). Receivers are scored by a fixed evaluator with hidden-test truth, a sandbox, fail-closed scoring and on-disk parameter counts. The reference is retrained at the paper's settings (4x4, 400k steps). On the hidden test it beats RLS-LMMSE-PIC and LMMSE-PIC at iteration 1 in all three experiments. The 6-layer variant outranks it (+0.21 vs +0.06 seed noise); weaker and ablated variants rank below; all evaluator shortcuts fail closed. Not fixed: a Bayesian brute-force MAP receiver outranks the reference (+0.75), and RLS beats it at iteration 5 with 16 pilots."
