@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "hardening job A: smoke test of the new evaluator, paper-setting ICL-T training (2x2/4x4, ref/better/weak/seed), setting-selection grid with baselines and brute-force receivers"
+notes: "resubmit hardening job B (previous worker node died): official reference run (method.sh reusing the job-A training, evaluate_test/train, validate), then the reference, variants, brute-force MAP receivers and shortcut receivers through the hidden test and the train evaluator"
