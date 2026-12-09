@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md). Hidden test trusts agent-written artifacts: copied/fake truth, negative/omitted param count, forged scores_test.json after a crash, wrong quantizer setting all score at/above reference; missing results are skipped (failed run ties reference). Better training ranks higher, but raw weights let param count dominate BER. Textbook LMMSE-PIC and 16-candidate MAP (0 params) beat the reference ICL: the gym's baselines are buggy and the 2x2 QPSK test is small enough for brute force."
+notes: ""
